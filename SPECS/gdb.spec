@@ -37,7 +37,7 @@ Version: 7.6.1
 
 # The release always contains a leading reserved number, start it at 1.
 # `upstream' is not a part of `name' to stay fully rpm dependencies compatible for the testing.
-Release: 45%{?dist}
+Release: 51%{?dist}
 
 License: GPLv3+ and GPLv3+ with exceptions and GPLv2+ and GPLv2+ with exceptions and GPL+ and LGPLv2+ and BSD and Public Domain
 Group: Development/Debuggers
@@ -592,6 +592,14 @@ Patch843: gdb-enable-count-crash.patch
 # RH BZ 1013453).
 Patch844: gdb-rhbz1013453-value-struct-elt-memory-leak.patch
 
+# Fix explicit Class:: inside class scope (BZ 874817, Keith Seitz).
+Patch845: gdb-implicit-this.patch
+
+# Fix crash of -readnow /usr/lib/debug/usr/bin/gnatbind.debug (BZ 1069211).
+Patch850: gdb-gnat-dwarf-crash-1of3.patch
+Patch851: gdb-gnat-dwarf-crash-2of3.patch
+Patch852: gdb-gnat-dwarf-crash-3of3.patch
+
 %if 0%{!?rhel:1} || 0%{?rhel} > 6
 # RL_STATE_FEDORA_GDB would not be found for:
 # Patch642: gdb-readline62-ask-more-rh.patch
@@ -658,7 +666,10 @@ ExclusiveArch: noarch i386 x86_64 ppc ppc64 ia64 s390 s390x
 
 BuildRequires: sharutils dejagnu
 # gcc-objc++ is not covered by the GDB testsuite.
-BuildRequires: gcc gcc-c++ gcc-gfortran gcc-java gcc-objc
+BuildRequires: gcc gcc-c++ gcc-gfortran gcc-objc
+%if 0%{!?rhel:1} || 0%{?rhel} < 7
+BuildRequires: gcc-java libgcj%{bits_local} libgcj%{bits_other}
+%endif
 %if 0%{!?rhel:1} || 0%{?rhel} > 6
 BuildRequires: gcc-go
 %endif
@@ -689,7 +700,6 @@ BuildRequires: glibc-devel%{bits_local} glibc-devel%{bits_other}
 BuildRequires: libgcc%{bits_local} libgcc%{bits_other}
 # libstdc++-devel of matching bits is required only for g++ -static.
 BuildRequires: libstdc++%{bits_local} libstdc++%{bits_other}
-BuildRequires: libgcj%{bits_local} libgcj%{bits_other}
 %if 0%{!?rhel:1} || 0%{?rhel} > 6
 BuildRequires: libgo-devel%{bits_local} libgo-devel%{bits_other}
 %endif
@@ -919,6 +929,10 @@ find -name "*.info*"|xargs rm -f
 %patch841 -p1
 %patch843 -p1
 %patch844 -p1
+%patch845 -p1
+%patch850 -p1
+%patch851 -p1
+%patch852 -p1
 
 %patch836 -p1
 %patch837 -p1
@@ -1066,6 +1080,7 @@ $(: It breaks RHEL-5 by %{_target_platform} being noarch-redhat-linux-gnu ) \
 %ifarch noarch
 	$(:)
 %else
+	--enable-targets=s390-linux-gnu,powerpc-linux-gnu	\
 	%{_target_platform}
 %endif
 %endif
@@ -1447,6 +1462,30 @@ fi
 %endif # 0%{!?el5:1} || "%{_target_cpu}" == "noarch"
 
 %changelog
+* Mon Feb 24 2014 Jan Kratochvil <jan.kratochvil@redhat.com> - 7.6.1-51.el7
+- Merge from Fedora 19.
+
+* Mon Feb 24 2014 Jan Kratochvil <jan.kratochvil@redhat.com> - 7.6.1-50.fc19
+- Fix crash of -readnow /usr/lib/debug/usr/bin/gnatbind.debug (BZ 1069211).
+
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 7.6.1-50.el7
+- Mass rebuild 2014-01-24
+
+* Thu Jan 23 2014 Jan Kratochvil <jan.kratochvil@redhat.com> - 7.6.1-49.fc19
+- [s390*,ppc*] Enable secondary targets s390* and ppc* (BZ 1056259).
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 7.6.1-46.el7
+- Mass rebuild 2013-12-27
+
+* Wed Dec 25 2013 Jan Kratochvil <jan.kratochvil@redhat.com> - 7.6.1-48.fc19
+- [aarch64] Backport two breakpoint/watchpoint fixes.
+
+* Mon Nov 18 2013 Jan Kratochvil <jan.kratochvil@redhat.com> - 7.6.1-47.fc19
+- [rhel7] [--with testsuite] Remove gcc-java&co. BuildRequires.
+
+* Sat Nov  9 2013 Jan Kratochvil <jan.kratochvil@redhat.com> - 7.6.1-46.fc19
+- Fix explicit Class:: inside class scope (BZ 874817, Keith Seitz).
+
 * Tue Nov  5 2013 Jan Kratochvil <jan.kratochvil@redhat.com> - 7.6.1-45.fc19
 - [aarch64] Backport two fixes (BZ 1026484).
 
