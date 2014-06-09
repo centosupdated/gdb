@@ -1,3 +1,2 @@
-eb6f62eeec66ce3a91388342b0bd9d16eb33ecbc SOURCES/gdb-6.5-bz190810-gdbserver-arch-advice.patch
-0b14aa05bd956d4ea4d01a0fc6a3cc950a5278bc SOURCES/gdb-libstdc++-v3-python-r155978.tar.bz2
 0e38633b3902070d9c6755e4c54602148a094361 SOURCES/gdb-7.6.1.tar.bz2
+0b14aa05bd956d4ea4d01a0fc6a3cc950a5278bc SOURCES/gdb-libstdc++-v3-python-r155978.tar.bz2
