@@ -37,7 +37,7 @@ Version: 7.6.1
 
 # The release always contains a leading reserved number, start it at 1.
 # `upstream' is not a part of `name' to stay fully rpm dependencies compatible for the testing.
-Release: 51%{?dist}
+Release: 64%{?dist}
 
 License: GPLv3+ and GPLv3+ with exceptions and GPLv2+ and GPLv2+ with exceptions and GPL+ and LGPLv2+ and BSD and Public Domain
 Group: Development/Debuggers
@@ -600,6 +600,72 @@ Patch850: gdb-gnat-dwarf-crash-1of3.patch
 Patch851: gdb-gnat-dwarf-crash-2of3.patch
 Patch852: gdb-gnat-dwarf-crash-3of3.patch
 
+# Port GDB to PPC64LE (ELFv2) (RH BZ 1125820).
+# Work mostly done by Ulrich Weigand and Alan Modra, from IBM.
+Patch928: gdb-rhbz1125820-ppc64le-enablement-01of37.patch
+Patch929: gdb-rhbz1125820-ppc64le-enablement-02of37.patch
+Patch930: gdb-rhbz1125820-ppc64le-enablement-03of37.patch
+Patch931: gdb-rhbz1125820-ppc64le-enablement-04of37.patch
+Patch932: gdb-rhbz1125820-ppc64le-enablement-05of37.patch
+Patch933: gdb-rhbz1125820-ppc64le-enablement-06of37.patch
+Patch934: gdb-rhbz1125820-ppc64le-enablement-07of37.patch
+Patch935: gdb-rhbz1125820-ppc64le-enablement-08of37.patch
+Patch936: gdb-rhbz1125820-ppc64le-enablement-09of37.patch
+Patch937: gdb-rhbz1125820-ppc64le-enablement-10of37.patch
+Patch938: gdb-rhbz1125820-ppc64le-enablement-11of37.patch
+Patch939: gdb-rhbz1125820-ppc64le-enablement-12of37.patch
+Patch940: gdb-rhbz1125820-ppc64le-enablement-13of37.patch
+Patch941: gdb-rhbz1125820-ppc64le-enablement-14of37.patch
+Patch942: gdb-rhbz1125820-ppc64le-enablement-15of37.patch
+Patch943: gdb-rhbz1125820-ppc64le-enablement-16of37.patch
+Patch944: gdb-rhbz1125820-ppc64le-enablement-17of37.patch
+Patch945: gdb-rhbz1125820-ppc64le-enablement-18of37.patch
+Patch946: gdb-rhbz1125820-ppc64le-enablement-19of37.patch
+Patch947: gdb-rhbz1125820-ppc64le-enablement-20of37.patch
+Patch948: gdb-rhbz1125820-ppc64le-enablement-21of37.patch
+Patch949: gdb-rhbz1125820-ppc64le-enablement-22of37.patch
+Patch950: gdb-rhbz1125820-ppc64le-enablement-23of37.patch
+Patch951: gdb-rhbz1125820-ppc64le-enablement-24of37.patch
+Patch952: gdb-rhbz1125820-ppc64le-enablement-25of37.patch
+Patch953: gdb-rhbz1125820-ppc64le-enablement-26of37.patch
+Patch954: gdb-rhbz1125820-ppc64le-enablement-27of37.patch
+Patch955: gdb-rhbz1125820-ppc64le-enablement-28of37.patch
+Patch956: gdb-rhbz1125820-ppc64le-enablement-29of37.patch
+Patch957: gdb-rhbz1125820-ppc64le-enablement-30of37.patch
+Patch958: gdb-rhbz1125820-ppc64le-enablement-31of37.patch
+Patch959: gdb-rhbz1125820-ppc64le-enablement-32of37.patch
+Patch960: gdb-rhbz1125820-ppc64le-enablement-33of37.patch
+Patch961: gdb-rhbz1125820-ppc64le-enablement-34of37.patch
+Patch962: gdb-rhbz1125820-ppc64le-enablement-35of37.patch
+Patch969: gdb-rhbz1125820-ppc64le-enablement-36of37.patch
+Patch974: gdb-rhbz1125820-ppc64le-enablement-37of37.patch
+
+# Fix 'incomplete backtraces from core dumps from crash in signal
+# handler' (RH BZ 1086894).
+Patch963: gdb-rhbz1086894-incomplete-bt-coredump-signal-handler.patch
+
+# Fix 'gdb for aarch64 needs the ability to single step through atomic
+# sequences' (RH BZ 1093259, Kyle McMartin).
+Patch964: gdb-rhbz1093259-aarch64-single-step-atomic-seq.patch
+
+# Fix '[RHEL7] Can't access TLS variables in statically linked
+# binaries' (RH BZ 1080657, Jan Kratochvil).
+Patch965: gdb-rhbz1080657-tls-variable-static-linked-binary-1of3.patch
+Patch966: gdb-rhbz1080657-tls-variable-static-linked-binary-2of3.patch
+Patch967: gdb-rhbz1080657-tls-variable-static-linked-binary-3of3.patch
+
+# Include testcase for 'Global variable nested by another dso shows up
+# incorrectly in gdb' (RH BZ 809179).  The fix for this bug is already
+# included in the RHEL-7.1 GDB.
+Patch968: gdb-rhbz809179-global-variable-nested-dso.patch
+
+# Fix 'Slow gstack performance' (RH BZ 1103894, Jan Kratochvil).
+Patch972: gdb-rhbz1103894-slow-gstack-performance.patch
+
+# Fix '[RFE] please add add-auto-load-scripts-directory command' (RH
+# BZ 1163339, Jan Kratochvil).
+Patch976: gdb-rhbz1163339-add-auto-load-scripts-directory.patch
+
 %if 0%{!?rhel:1} || 0%{?rhel} > 6
 # RL_STATE_FEDORA_GDB would not be found for:
 # Patch642: gdb-readline62-ask-more-rh.patch
@@ -933,6 +999,51 @@ find -name "*.info*"|xargs rm -f
 %patch850 -p1
 %patch851 -p1
 %patch852 -p1
+%patch928 -p1
+%patch929 -p1
+%patch930 -p1
+%patch931 -p1
+%patch932 -p1
+%patch933 -p1
+%patch934 -p1
+%patch935 -p1
+%patch936 -p1
+%patch937 -p1
+%patch938 -p1
+%patch939 -p1
+%patch940 -p1
+%patch941 -p1
+%patch942 -p1
+%patch943 -p1
+%patch944 -p1
+%patch945 -p1
+%patch946 -p1
+%patch947 -p1
+%patch948 -p1
+%patch949 -p1
+%patch950 -p1
+%patch951 -p1
+%patch952 -p1
+%patch953 -p1
+%patch954 -p1
+%patch955 -p1
+%patch956 -p1
+%patch957 -p1
+%patch958 -p1
+%patch959 -p1
+%patch960 -p1
+%patch961 -p1
+%patch962 -p1
+%patch969 -p1
+%patch974 -p1
+%patch963 -p1
+%patch964 -p1
+%patch965 -p1
+%patch966 -p1
+%patch967 -p1
+%patch968 -p1
+%patch972 -p1
+%patch976 -p1
 
 %patch836 -p1
 %patch837 -p1
@@ -1018,7 +1129,7 @@ export LDFLAGS="%{?__global_ldflags}"
 	--with-system-gdbinit=%{_sysconfdir}/gdbinit		\
 	--with-gdb-datadir=%{_datadir}/gdb			\
 	--enable-gdb-build-warnings=,-Wno-unused		\
-%ifnarch %{ix86} alpha ia64 ppc s390 s390x x86_64 ppc64 sparc sparcv9 sparc64
+%ifnarch %{ix86} alpha ia64 ppc s390 s390x x86_64 ppc64 ppc64le sparc sparcv9 sparc64
 	--disable-werror					\
 %else
 	--enable-werror						\
@@ -1080,7 +1191,7 @@ $(: It breaks RHEL-5 by %{_target_platform} being noarch-redhat-linux-gnu ) \
 %ifarch noarch
 	$(:)
 %else
-	--enable-targets=s390-linux-gnu,powerpc-linux-gnu	\
+	--enable-targets=s390-linux-gnu,powerpc-linux-gnu,powerpcle-linux-gnu	\
 	%{_target_platform}
 %endif
 %endif
@@ -1462,6 +1573,59 @@ fi
 %endif # 0%{!?el5:1} || "%{_target_cpu}" == "noarch"
 
 %changelog
+* Sat Nov 22 2014 Jan Kratochvil <jan.kratochvil@redhat.com> - 7.6.1-64.el7
+- Fix '[FJ7.0 Bug]: gdb: fail to refer to errno on a core dump file'
+  (RH BZ 1166549, Jan Kratochvil).
+
+* Fri Nov 14 2014 Sergio Durigan Junior <sergiodj@redhat.com> - 7.6.1-63.el7
+- Fix '[RFE] please add add-auto-load-scripts-directory command' (RH
+  BZ 1163339, Jan Kratochvil).
+
+* Wed Oct 15 2014 Sergio Durigan Junior <sergiodj@redhat.com> - 7.6.1-62.el7
+- Include patch to fix internal-error when stack pointer is invalid
+  (RH BZ 1125820, Edjunior Barbosa Machado).  Rename PPC64LE patches
+  to reflect the addition of the patch.
+
+* Fri Oct 03 2014 Sergio Durigan Junior <sergiodj@redhat.com> - 7.6.1-61.el7
+- Fix 'Slow gstack performance' (RH BZ 1103894, Jan Kratochvil).
+
+* Tue Sep 30 2014 Sergio Durigan Junior <sergiodj@redhat.com> - 7.6.1-60.el7
+- Adjust gdb-add-index script to work with binaries in the CWD (RH BZ
+  1104029).
+
+* Mon Sep 08 2014 Sergio Durigan Junior <sergiodj@redhat.com> - 7.6.1-59.el7
+- Adjust previous patch to build on GDB 7.6.1, where we do not have
+  multi-arch + multi-target on GDBserver yet (RH BZ 1125820).
+
+* Mon Sep 08 2014 Sergio Durigan Junior <sergiodj@redhat.com> - 7.6.1-58.el7
+- Include patch to fix ppc_collect/supply_ptrace_register GDBserver
+  functions, related to PPC64LE support (RH BZ 1125820, Edjunior
+  Barbosa Machado).  Rename PPC64LE patches to reflect the addition of
+  the patch.
+
+* Fri Sep 05 2014 Sergio Durigan Junior <sergiodj@redhat.com> - 7.6.1-57.el7
+- Include testcase for 'Global variable nested by another dso shows up
+  incorrectly in gdb' (RH BZ 809179).  The fix for this bug is already
+  included in the RHEL-7.1 GDB.
+
+* Wed Aug 27 2014 Sergio Durigan Junior <sergiodj@redhat.com> - 7.6.1-56.el7
+- Fix '[RHEL7] Can't access TLS variables in statically linked
+  binaries' (RH BZ 1080657, Jan Kratochvil).
+
+* Fri Aug 22 2014 Sergio Durigan Junior <sergiodj@redhat.com> - 7.6.1-55.el7
+- Fix 'gdb for aarch64 needs the ability to single step through atomic
+  sequences' (RH BZ 1093259, Kyle McMartin).
+
+* Thu Aug 21 2014 Sergio Durigan Junior <sergiodj@redhat.com> - 7.6.1-54.el7
+- Make sure the testcase from the last fix only runs on AArch64.
+
+* Thu Aug 21 2014 Sergio Durigan Junior <sergiodj@redhat.com> - 7.6.1-53.el7
+- Fix 'incomplete backtraces from core dumps from crash in signal
+  handler' (RH BZ 1086894, Hui Zhu and Yao Qi).
+
+* Mon Aug 18 2014 Sergio Durigan Junior <sergiodj@redhat.com> - 7.6.1-52.el7
+- Port PPC64LE to RHEL-7.1 GDB (RH BZ 1125820, Ulrich Weigand and Alan Modra)
+
 * Mon Feb 24 2014 Jan Kratochvil <jan.kratochvil@redhat.com> - 7.6.1-51.el7
 - Merge from Fedora 19.
 

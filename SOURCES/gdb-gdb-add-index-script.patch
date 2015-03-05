@@ -40,10 +40,10 @@ Subject: [PATCH 4/4] add gdb-add-index
  5 files changed, 57 insertions(+), 1 deletions(-)
  create mode 100755 gdb/gdb-add-index
 
-Index: gdb-7.5.91.20130407/gdb/Makefile.in
+Index: gdb-7.6.1/gdb/Makefile.in
 ===================================================================
---- gdb-7.5.91.20130407.orig/gdb/Makefile.in	2013-04-11 16:52:51.000000000 +0200
-+++ gdb-7.5.91.20130407/gdb/Makefile.in	2013-04-11 16:53:59.199279388 +0200
+--- gdb-7.6.1.orig/gdb/Makefile.in
++++ gdb-7.6.1/gdb/Makefile.in
 @@ -1053,6 +1053,15 @@ install-only: install-gstack $(CONFIG_IN
  		  $(INSTALL_PROGRAM) gcore \
  			  $(DESTDIR)$(bindir)/$$transformed_name; \
@@ -60,10 +60,10 @@ Index: gdb-7.5.91.20130407/gdb/Makefile.in
  	@$(MAKE) DO=install "DODIRS=$(SUBDIRS)" $(FLAGS_TO_PASS) subdir_do
  
  install-python:
-Index: gdb-7.5.91.20130407/gdb/doc/gdb.texinfo
+Index: gdb-7.6.1/gdb/doc/gdb.texinfo
 ===================================================================
---- gdb-7.5.91.20130407.orig/gdb/doc/gdb.texinfo	2013-04-11 16:53:00.000000000 +0200
-+++ gdb-7.5.91.20130407/gdb/doc/gdb.texinfo	2013-04-11 16:55:07.004278842 +0200
+--- gdb-7.6.1.orig/gdb/doc/gdb.texinfo
++++ gdb-7.6.1/gdb/doc/gdb.texinfo
 @@ -17159,6 +17159,14 @@ There are currently some limitation on i
  for DWARF debugging information, not stabs.  And, they do not
  currently work for programs using Ada.
@@ -79,7 +79,7 @@ Index: gdb-7.5.91.20130407/gdb/doc/gdb.texinfo
  @node Symbol Errors
  @section Errors Reading Symbol Files
  
-@@ -41730,6 +41738,7 @@ switch (die->tag)
+@@ -41738,6 +41746,7 @@ switch (die->tag)
  * gdbserver man::               Remote Server for the GNU Debugger man page
  * gcore man::                   Generate a core file of a running program
  * gdbinit man::                 gdbinit scripts
@@ -87,7 +87,7 @@ Index: gdb-7.5.91.20130407/gdb/doc/gdb.texinfo
  @end menu
  
  @node gdb man
-@@ -42382,6 +42391,54 @@ gdb(1), @code{info -f gdb -n Startup}
+@@ -42390,6 +42399,54 @@ gdb(1), @code{info -f gdb -n Startup}
  The full documentation for @value{GDBN} is maintained as a Texinfo manual.
  If the @code{info} and @code{gdb} programs and @value{GDBN}'s Texinfo
  documentation are properly installed at your site, the command
@@ -142,11 +142,11 @@ Index: gdb-7.5.91.20130407/gdb/doc/gdb.texinfo
  
  @smallexample
  info gdb
-Index: gdb-7.5.91.20130407/gdb/gdb-add-index
+Index: gdb-7.6.1/gdb/gdb-add-index
 ===================================================================
---- /dev/null	1970-01-01 00:00:00.000000000 +0000
-+++ gdb-7.5.91.20130407/gdb/gdb-add-index	2013-04-11 16:53:21.524279909 +0200
-@@ -0,0 +1,30 @@
+--- /dev/null
++++ gdb-7.6.1/gdb/gdb-add-index
+@@ -0,0 +1,31 @@
 +#! /bin/sh
 +
 +# Add a .gdb_index section to a file.
@@ -167,6 +167,7 @@ Index: gdb-7.5.91.20130407/gdb/gdb-add-index
 +
 +file="$1"
 +dir="${file%/*}"
++test "$dir" = "$file" && dir="."
 +
 +# We don't care if gdb gives an error.
 +gdb -nx -iex 'set auto-load no' --batch-silent -ex "file $file" -ex "save gdb-index $dir"
@@ -177,10 +178,10 @@ Index: gdb-7.5.91.20130407/gdb/gdb-add-index
 +fi
 +
 +exit 0
-Index: gdb-7.5.91.20130407/gdb/doc/Makefile.in
+Index: gdb-7.6.1/gdb/doc/Makefile.in
 ===================================================================
---- gdb-7.5.91.20130407.orig/gdb/doc/Makefile.in	2013-04-11 16:50:33.202286928 +0200
-+++ gdb-7.5.91.20130407/gdb/doc/Makefile.in	2013-04-11 16:55:06.993279304 +0200
+--- gdb-7.6.1.orig/gdb/doc/Makefile.in
++++ gdb-7.6.1/gdb/doc/Makefile.in
 @@ -177,7 +177,7 @@ POD2MAN5 = pod2man --center="GNU Develop
  		   --release="gdb-`sed q $(srcdir)/../version.in`" --section=5
  
