@@ -37,7 +37,7 @@ Version: 7.6.1
 
 # The release always contains a leading reserved number, start it at 1.
 # `upstream' is not a part of `name' to stay fully rpm dependencies compatible for the testing.
-Release: 64%{?dist}
+Release: 80%{?dist}
 
 License: GPLv3+ and GPLv3+ with exceptions and GPLv2+ and GPLv2+ with exceptions and GPL+ and LGPLv2+ and BSD and Public Domain
 Group: Development/Debuggers
@@ -666,6 +666,80 @@ Patch972: gdb-rhbz1103894-slow-gstack-performance.patch
 # BZ 1163339, Jan Kratochvil).
 Patch976: gdb-rhbz1163339-add-auto-load-scripts-directory.patch
 
+# Fix 'gdb/linux-nat.c:1411: internal-error:
+# linux_nat_post_attach_wait: Assertion `pid == new_pid' failed.'
+# (Pedro Alves, RH BZ 1210135).
+Patch994: gdb-rhbz1210135-internal-error-linux_nat_post_attach_wait.patch
+
+# Fix 'gdb internal error' [Threaded program calls clone, which
+# crashes GDB] (Pedro Alves, RH BZ 1210889).
+Patch995: gdb-rhbz1210889-thread-call-clone.patch
+
+# Fix '`catch syscall' doesn't work for parent after `fork' is called'
+# (Philippe Waroquiers, RH BZ 1149207).
+Patch996: gdb-rhbz1149207-catch-syscall-after-fork.patch
+
+# Fix 'ppc64: segv in `gdb -q
+# /lib/modules/3.10.0-215.el7.ppc64/kernel/fs/nfsd/nfsd.ko`' (Jan
+# Kratochvil, RH BZ 1190506).
+Patch997: gdb-rhbz1190506-segv-in-ko-ppc64.patch
+
+# Fix 'apply_frame_filter() wrong backport' (Tom Tromey, RH BZ
+# 1197665).
+Patch998: gdb-rhbz1197665-fix-applyframefilter-backport.patch
+
+# Implement '[7.2 FEAT] Enable reverse debugging support for PowerPC
+# on GDB' (Wei-cheng Wang, RH BZ 1218710, thanks to Edjunior Machado
+# for backporting).
+Patch999: gdb-rhbz1218710-reverse-debugging-ppc-1of7.patch
+Patch1000: gdb-rhbz1218710-reverse-debugging-ppc-2of7.patch
+Patch1001: gdb-rhbz1218710-reverse-debugging-ppc-3of7.patch
+Patch1002: gdb-rhbz1218710-reverse-debugging-ppc-4of7.patch
+Patch1003: gdb-rhbz1218710-reverse-debugging-ppc-5of7.patch
+Patch1004: gdb-rhbz1218710-reverse-debugging-ppc-6of7.patch
+Patch1005: gdb-rhbz1218710-reverse-debugging-ppc-7of7.patch
+
+# Fix 'gdb invoked oom-killer analyzing a vmcore on aarch64' (Pedro
+# Alves, Tom Tromey, RH BZ 1225569).
+Patch1006: gdb-rhbz1225569-oom-killer-aarch64-frame-same-id-1of8.patch
+Patch1007: gdb-rhbz1225569-oom-killer-aarch64-frame-same-id-2of8.patch
+Patch1008: gdb-rhbz1225569-oom-killer-aarch64-frame-same-id-3of8.patch
+Patch1009: gdb-rhbz1225569-oom-killer-aarch64-frame-same-id-4of8.patch
+Patch1010: gdb-rhbz1225569-oom-killer-aarch64-frame-same-id-5of8.patch
+Patch1011: gdb-rhbz1225569-oom-killer-aarch64-frame-same-id-6of8.patch
+Patch1012: gdb-rhbz1225569-oom-killer-aarch64-frame-same-id-7of8.patch
+Patch1013: gdb-rhbz1225569-oom-killer-aarch64-frame-same-id-8of8.patch
+
+# Fix 'gdb output a internal-error: Assertion `num_lwps (GET_PID
+# (inferior_ptid)) == 1' failed' (Pedro Alves, RH BZ 1184724).
+Patch1014: gdb-rhbz1184724-gdb-internal-error-num-lwps.patch
+
+# Fix '[7.2 FEAT] GDB Transactional Diagnostic Block support on System
+# z' (Andreas Arnez, RH BZ 1105165).
+Patch1015: gdb-rhbz1105165-ibm-tdb-support-system-z-1of9.patch
+Patch1016: gdb-rhbz1105165-ibm-tdb-support-system-z-2of9.patch
+Patch1017: gdb-rhbz1105165-ibm-tdb-support-system-z-3of9.patch
+Patch1018: gdb-rhbz1105165-ibm-tdb-support-system-z-4of9.patch
+Patch1019: gdb-rhbz1105165-ibm-tdb-support-system-z-5of9.patch
+Patch1020: gdb-rhbz1105165-ibm-tdb-support-system-z-6of9.patch
+Patch1021: gdb-rhbz1105165-ibm-tdb-support-system-z-7of9.patch
+Patch1022: gdb-rhbz1105165-ibm-tdb-support-system-z-8of9.patch
+Patch1023: gdb-rhbz1105165-ibm-tdb-support-system-z-9of9.patch
+
+# Fix '[ppc64] and [s390x] wrong prologue skip on -O2 -g code' (Jan
+# Kratochvil, RH BZ 1084404).
+Patch1024: gdb-rhbz1084404-ppc64-s390x-wrong-prologue-skip-O2-g-1of3.patch
+Patch1025: gdb-rhbz1084404-ppc64-s390x-wrong-prologue-skip-O2-g-2of3.patch
+Patch1026: gdb-rhbz1084404-ppc64-s390x-wrong-prologue-skip-O2-g-3of3.patch
+
+# Fix 'Backport upstream GDB AArch64 SDT probe support to RHEL GDB'
+# (Sergio Durigan Junior, RH BZ 1247107).
+Patch1027: gdb-rhbz1247107-backport-aarch64-stap-sdt-support-1of2.patch
+Patch1028: gdb-rhbz1247107-backport-aarch64-stap-sdt-support-2of2.patch
+
+# [ppc64le] Use skip_entrypoint for skip_trampoline_code (RH BZ 1260558).
+Patch1030: gdb-rhbz1260558-ppc64le-skip_trampoline_code.patch
+
 %if 0%{!?rhel:1} || 0%{?rhel} > 6
 # RL_STATE_FEDORA_GDB would not be found for:
 # Patch642: gdb-readline62-ask-more-rh.patch
@@ -737,7 +811,10 @@ BuildRequires: gcc gcc-c++ gcc-gfortran gcc-objc
 BuildRequires: gcc-java libgcj%{bits_local} libgcj%{bits_other}
 %endif
 %if 0%{!?rhel:1} || 0%{?rhel} > 6
+# These Fedoras do not yet have gcc-go built.
+%ifnarch ppc64le aarch64
 BuildRequires: gcc-go
+%endif
 %endif
 # archer-sergiodj-stap-patch-split
 BuildRequires: systemtap-sdt-devel
@@ -767,7 +844,10 @@ BuildRequires: libgcc%{bits_local} libgcc%{bits_other}
 # libstdc++-devel of matching bits is required only for g++ -static.
 BuildRequires: libstdc++%{bits_local} libstdc++%{bits_other}
 %if 0%{!?rhel:1} || 0%{?rhel} > 6
+# These Fedoras do not yet have gcc-go built.
+%ifnarch ppc64le aarch64
 BuildRequires: libgo-devel%{bits_local} libgo-devel%{bits_other}
+%endif
 %endif
 %if 0%{!?el5:1}
 BuildRequires: glibc-static%{bits_local}
@@ -1044,12 +1124,52 @@ find -name "*.info*"|xargs rm -f
 %patch968 -p1
 %patch972 -p1
 %patch976 -p1
+%patch994 -p1
+%patch995 -p1
+%patch996 -p1
+%patch997 -p1
 
 %patch836 -p1
 %patch837 -p1
+%patch998 -p1
+
+%patch999 -p1
+%patch1000 -p1
+%patch1001 -p1
+%patch1002 -p1
+%patch1003 -p1
+%patch1004 -p1
+%patch1005 -p1
+%patch1006 -p1
+%patch1007 -p1
+%patch1008 -p1
+%patch1009 -p1
+%patch1010 -p1
+%patch1011 -p1
+%patch1012 -p1
+%patch1013 -p1
+%patch1014 -p1
+
+%patch1015 -p1
+%patch1016 -p1
+%patch1017 -p1
+%patch1018 -p1
+%patch1019 -p1
+%patch1020 -p1
+%patch1021 -p1
+%patch1022 -p1
+%patch1023 -p1
+%patch1024 -p1
+%patch1025 -p1
+%patch1026 -p1
+%patch1027 -p1
+%patch1028 -p1
+%patch1030 -p1
+
 %if 0%{?scl:1}
 %patch836 -p1 -R
 %patch837 -p1 -R
+%patch998 -p1 -R
 %endif
 %patch393 -p1
 %if 0%{!?el5:1} || 0%{?scl:1}
@@ -1062,14 +1182,9 @@ find -name "*.info*"|xargs rm -f
 %patch642 -p1
 %if 0%{?rhel:1} && 0%{?rhel} <= 6
 %patch642 -p1 -R
-%endif
 %patch337 -p1
 %patch331 -p1
 %patch335 -p1
-%if 0%{!?rhel:1} || 0%{?rhel} > 6
-%patch335 -p1 -R
-%patch331 -p1 -R
-%patch337 -p1 -R
 %endif
 
 find -name "*.orig" | xargs rm -f
@@ -1573,6 +1688,74 @@ fi
 %endif # 0%{!?el5:1} || "%{_target_cpu}" == "noarch"
 
 %changelog
+* Fri Sep 11 2015 Jan Kratochvil <jan.kratochvil@redhat.com> - 7.6.1-80.el7
+- [testsuite] Fix gcc-go BuildRequires for --with testsuite.
+
+* Thu Sep 10 2015 Jan Kratochvil <jan.kratochvil@redhat.com> - 7.6.1-79.el7
+- [ppc64le] Use skip_entrypoint for skip_trampoline_code (RH BZ 1260558).
+
+* Wed Aug 19 2015 Sergio Durigan Junior <sergiodj@redhat.com> - 7.6.1-78.el7
+- Fix 'Backport upstream GDB AArch64 SDT probe support to RHEL GDB'
+  (Sergio Durigan Junior, RH BZ 1247107).
+
+* Tue Jul 07 2015 Sergio Durigan Junior <sergiodj@redhat.com> - 7.6.1-77.el7
+- Address issues from Coverity Scan related to '[7.2 FEAT] Enable
+  reverse debugging support for PowerPC on GDB' (RH BZ 1218710).
+
+* Wed Jul 01 2015 Sergio Durigan Junior <sergiodj@redhat.com> - 7.6.1-76.el7
+- Fix '[ppc64] and [s390x] wrong prologue skip on -O2 -g code' (Jan
+  Kratochvil, RH BZ 1084404).
+
+* Wed Jul 01 2015 Sergio Durigan Junior <sergiodj@redhat.com> - 7.6.1-75.el7
+- Fix typo/thinko on
+  'gdb-rhbz1105165-ibm-tdb-support-system-z-3of9.patch', where the
+  type of the 'hwcap' variable in the 's390_core_read_description'
+  function should be 'CORE_ADDR', and not 'unsigned log'.  This caused
+  a build breakage on s390 (31-bit) (RH BZ 1105165).
+
+* Tue Jun 30 2015 Sergio Durigan Junior <sergiodj@redhat.com> - 7.6.1-74.el7
+- Fix '[7.2 FEAT] GDB Transactional Diagnostic Block support on System
+  z' (Andreas Arnez, RH BZ 1105165).
+
+* Mon Jun 29 2015 Sergio Durigan Junior <sergiodj@redhat.com> - 7.6.1-73.el7
+- Remove wrongly backported patches (5of7, 6of7, 7of7) from RH BZ
+  1225569 backport.  Add new patches necessary to fix failures.
+
+* Fri Jun 19 2015 Sergio Durigan Junior <sergiodj@redhat.com> - 7.6.1-72.el7
+- Fix 'gdb output a internal-error: Assertion `num_lwps (GET_PID
+  (inferior_ptid)) == 1' failed' (Pedro Alves, RH BZ 1184724).
+
+* Fri Jun 19 2015 Sergio Durigan Junior <sergiodj@redhat.com> - 7.6.1-71.el7
+- Fix 'gdb invoked oom-killer analyzing a vmcore on aarch64' (Pedro
+  Alves, Tom Tromey, RH BZ 1225569).
+
+* Tue May 26 2015 Sergio Durigan Junior <sergiodj@redhat.com> - 7.6.1-70.el7
+- Implement '[7.2 FEAT] Enable reverse debugging support for PowerPC
+  on GDB' (Wei-cheng Wang, RH BZ 1218710, thanks to Edjunior Machado
+  for backporting).
+
+* Mon May 25 2015 Sergio Durigan Junior <sergiodj@redhat.com> - 7.6.1-69.el7
+- Fix 'apply_frame_filter() wrong backport' (Tom Tromey, RH BZ
+  1197665).
+
+* Fri May 08 2015 Sergio Durigan Junior <sergiodj@redhat.com> - 7.6.1-68.el7
+- Fix 'ppc64: segv in `gdb -q
+  /lib/modules/3.10.0-215.el7.ppc64/kernel/fs/nfsd/nfsd.ko`' (Jan
+  Kratochvil, RH BZ 1190506).
+
+* Thu May 07 2015 Sergio Durigan Junior <sergiodj@redhat.com> - 7.6.1-67.el7
+- Fix '`catch syscall' doesn't work for parent after `fork' is called'
+  (Philippe Waroquiers, RH BZ 1149207).
+
+* Wed May 06 2015 Sergio Durigan Junior <sergiodj@redhat.com> - 7.6.1-66.el7
+- Fix 'gdb internal error' [Threaded program calls clone, which
+  crashes GDB] (Pedro Alves, RH BZ 1210889).
+
+* Wed May 06 2015 Sergio Durigan Junior <sergiodj@redhat.com> - 7.6.1-65.el7
+- Fix 'gdb/linux-nat.c:1411: internal-error:
+  linux_nat_post_attach_wait: Assertion `pid == new_pid' failed.'
+  (Pedro Alves, RH BZ 1210135).
+
 * Sat Nov 22 2014 Jan Kratochvil <jan.kratochvil@redhat.com> - 7.6.1-64.el7
 - Fix '[FJ7.0 Bug]: gdb: fail to refer to errno on a core dump file'
   (RH BZ 1166549, Jan Kratochvil).
