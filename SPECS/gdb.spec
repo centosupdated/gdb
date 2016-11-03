@@ -1,5 +1,6 @@
 # rpmbuild parameters:
 # --with testsuite: Run the testsuite (biarch if possible).  Default is without.
+# --with buildisa: Use %%{?_isa} for BuildRequires
 # --without python: No python support.
 # --with profile: gcc -fprofile-generate / -fprofile-use: Before better
 #                 workload gets run it decreases the general performance now.
@@ -23,6 +24,7 @@
  %global _root_prefix %{_prefix}
  %global _root_datadir %{_datadir}
  %global _root_bindir %{_bindir}
+ %global _root_libdir %{_libdir}
 }
 
 Summary: A GNU source-level debugger for C, C++, Fortran, Go and other languages
@@ -37,7 +39,7 @@ Version: 7.6.1
 
 # The release always contains a leading reserved number, start it at 1.
 # `upstream' is not a part of `name' to stay fully rpm dependencies compatible for the testing.
-Release: 80%{?dist}
+Release: 94%{?dist}
 
 License: GPLv3+ and GPLv3+ with exceptions and GPLv2+ and GPLv2+ with exceptions and GPL+ and LGPLv2+ and BSD and Public Domain
 Group: Development/Debuggers
@@ -83,6 +85,20 @@ Provides: bundled(gnulib) = %{snapgnulib}
 Provides: bundled(binutils) = %{snapsrc}
 # https://fedorahosted.org/fpc/ticket/130
 Provides: bundled(md5-gcc) = %{snapsrc}
+
+# https://fedoraproject.org/wiki/Packaging:Guidelines#BuildRequires_and_.25.7B_isa.7D
+%global buildisa %{?_with_buildisa:%{?_isa}}
+
+%global librpmver 3
+%if 0%{?__isa_bits} == 64
+%global librpmname librpm.so.%{librpmver}()(64bit)
+%else
+%global librpmname librpm.so.%{librpmver}
+%endif
+BuildRequires: rpm-libs%{buildisa}
+%if 0%{?_with_buildisa:1}
+BuildRequires: %{librpmname}
+%endif
 
 # GDB patches have the format `gdb-<version>-bz<red-hat-bz-#>-<desc>.patch'.
 # They should be created using patch level 1: diff -up ./gdb (or gdb-6.3/gdb).
@@ -740,35 +756,112 @@ Patch1028: gdb-rhbz1247107-backport-aarch64-stap-sdt-support-2of2.patch
 # [ppc64le] Use skip_entrypoint for skip_trampoline_code (RH BZ 1260558).
 Patch1030: gdb-rhbz1260558-ppc64le-skip_trampoline_code.patch
 
+# Support for /proc/PID/coredump_filter (Sergio Durigan Junior, RH BZ 1265351).
+Patch1047: gdb-rhbz1085906-coredump_filter-1of2.patch
+Patch1048: gdb-rhbz1085906-coredump_filter-2of2.patch
+
+# Fix DWARF compatibility with icc (RH BZ 1268831).
+Patch1055: gdb-rhbz1268831-icc-compat.patch
+
+# Fix crash on Python frame filters with unreadable arg (RH BZ 1281351).
+Patch1057: gdb-rhbz1281351-python-unreadable-arg.patch
+
+# Add MPX instructions decoding (Intel, binutils RH BZ was 1138642).
+# Add clflushopt instruction decode (Intel, RH BZ 1262471).
+Patch1071: binutils-2.23.52.0.1-avx512-mpx-sha.patch
+Patch1072: gdb-opcodes-clflushopt.patch
+Patch1073: gdb-opcodes-clflushopt-test.patch
+
+# [aarch64] Fix hardware watchpoints (RH BZ 1261564).
+Patch1108: gdb-rhbz1261564-aarch64-hw-watchpoint-1of5.patch
+Patch1109: gdb-rhbz1261564-aarch64-hw-watchpoint-2of5.patch
+Patch1110: gdb-rhbz1261564-aarch64-hw-watchpoint-3of5.patch
+Patch1111: gdb-rhbz1261564-aarch64-hw-watchpoint-4of5.patch
+Patch1112: gdb-rhbz1261564-aarch64-hw-watchpoint-5of5.patch
+Patch1113: gdb-rhbz1261564-aarch64-hw-watchpoint-test.patch 
+
+# [s390] Import IBM z13 support (RH BZ 1182151).
+Patch1080: gdb-rhbz1182151-ibm-z13-01of22.patch
+Patch1081: gdb-rhbz1182151-ibm-z13-02of22.patch
+Patch1082: gdb-rhbz1182151-ibm-z13-03of22.patch
+Patch1083: gdb-rhbz1182151-ibm-z13-04of22.patch
+Patch1084: gdb-rhbz1182151-ibm-z13-05of22.patch
+Patch1085: gdb-rhbz1182151-ibm-z13-06of22.patch
+Patch1086: gdb-rhbz1182151-ibm-z13-07of22.patch
+Patch1087: gdb-rhbz1182151-ibm-z13-08of22.patch
+Patch1088: gdb-rhbz1182151-ibm-z13-09of22.patch
+Patch1089: gdb-rhbz1182151-ibm-z13-10of22.patch
+Patch1090: gdb-rhbz1182151-ibm-z13-11of22.patch
+Patch1091: gdb-rhbz1182151-ibm-z13-12of22.patch
+Patch1092: gdb-rhbz1182151-ibm-z13-13of22.patch
+Patch1093: gdb-rhbz1182151-ibm-z13-14of22.patch
+Patch1094: gdb-rhbz1182151-ibm-z13-15of22.patch
+Patch1095: gdb-rhbz1182151-ibm-z13-16of22.patch
+Patch1096: gdb-rhbz1182151-ibm-z13-17of22.patch
+Patch1097: gdb-rhbz1182151-ibm-z13-18of22.patch
+Patch1098: gdb-rhbz1182151-ibm-z13-19of22.patch
+Patch1099: gdb-rhbz1182151-ibm-z13-20of22.patch
+Patch1100: gdb-rhbz1182151-ibm-z13-21of22.patch
+Patch1101: gdb-rhbz1182151-ibm-z13-22of22.patch
+
+# Fix Python "Cannot locate object file for block." (Tom Tromey, RH BZ 1325795).
+patch1121: gdb-rhbz1325795-framefilters-1of2.patch
+patch1122: gdb-rhbz1325795-framefilters-2of2.patch
+patch1123: gdb-rhbz1325795-framefilters-test.patch
+
+# Never kill PID on: gdb exec PID (Jan Kratochvil, RH BZ 1326476).
+Patch1053: gdb-bz1326476-attach-kills.patch
+
+# Implement gdbserver support for containers (Gary Benson, RH BZ 1186918).
+Patch1103: gdb-rhbz1186918-gdbserver-in-container-1of8.patch
+Patch1104: gdb-rhbz1186918-gdbserver-in-container-2of8.patch
+Patch1105: gdb-rhbz1186918-gdbserver-in-container-3of8.patch
+Patch1106: gdb-rhbz1186918-gdbserver-in-container-4of8.patch
+Patch1114: gdb-rhbz1186918-gdbserver-in-container-5of8.patch
+Patch1115: gdb-rhbz1186918-gdbserver-in-container-6of8.patch
+Patch1116: gdb-rhbz1186918-gdbserver-in-container-7of8.patch
+Patch1118: gdb-rhbz1186918-gdbserver-in-container-8of8.patch
+
+# Import bare DW_TAG_lexical_block (RH BZ 1325396).
+Patch1128: gdb-bare-DW_TAG_lexical_block-1of2.patch
+Patch1129: gdb-bare-DW_TAG_lexical_block-2of2.patch
+
+# Fix 'info type-printers' Python error (Clem Dickey, RH BZ 1350436).
+Patch992: gdb-rhbz1350436-type-printers-error.patch
+
+# [aarch64] Fix ARMv8.1/v8.2 for hw watchpoint and breakpoint
+# (Andrew Pinski, RH BZ 1363635).
+Patch1141: gdb-rhbz1363635-aarch64-armv8182.patch
+
 %if 0%{!?rhel:1} || 0%{?rhel} > 6
 # RL_STATE_FEDORA_GDB would not be found for:
 # Patch642: gdb-readline62-ask-more-rh.patch
 # --with-system-readline
-BuildRequires: readline-devel%{?_isa} >= 6.2-4
+BuildRequires: readline-devel%{buildisa} >= 6.2-4
 %endif # 0%{!?rhel:1} || 0%{?rhel} > 6
 
-BuildRequires: ncurses-devel%{?_isa} texinfo gettext flex bison
-BuildRequires: expat-devel%{?_isa}
+BuildRequires: ncurses-devel%{buildisa} texinfo gettext flex bison
+BuildRequires: expat-devel%{buildisa}
 %if 0%{!?rhel:1} || 0%{?rhel} > 6
-BuildRequires: xz-devel%{?_isa}
+BuildRequires: xz-devel%{buildisa}
 %endif
 %if 0%{!?el5:1}
-# dlopen() no longer makes rpm-libs%{?_isa} (it's .so) a mandatory dependency.
-BuildRequires: rpm-devel%{?_isa}
+# dlopen() no longer makes rpm-libs%{buildisa} (it's .so) a mandatory dependency.
+BuildRequires: rpm-devel%{buildisa}
 %endif # 0%{!?el5:1}
-BuildRequires: zlib-devel%{?_isa} libselinux-devel%{?_isa}
+BuildRequires: zlib-devel%{buildisa} libselinux-devel%{buildisa}
 %if 0%{!?_without_python:1}
 %if 0%{?el5:1}
 # This RHEL-5.6 python version got split out python-libs for ppc64.
 # RHEL-5 rpm does not support .%{_arch} dependencies.
 Requires: python-libs-%{_arch} >= 2.4.3-32.el5
 %endif
-BuildRequires: python-devel%{?_isa}
+BuildRequires: python-devel%{buildisa}
 %if 0%{?rhel:1} && 0%{?rhel} <= 6
 # Temporarily before python files get moved to libstdc++.rpm
 # libstdc++%{bits_other} is not present in Koji, the .spec script generating
 # gdb/python/libstdcxx/ also does not depend on the %{bits_other} files.
-BuildRequires: libstdc++%{?_isa}
+BuildRequires: libstdc++%{buildisa}
 %endif # 0%{?rhel:1} && 0%{?rhel} <= 6
 %endif # 0%{!?_without_python:1}
 # gdb-doc in PDF:
@@ -1124,6 +1217,7 @@ find -name "*.info*"|xargs rm -f
 %patch968 -p1
 %patch972 -p1
 %patch976 -p1
+%patch992 -p1
 %patch994 -p1
 %patch995 -p1
 %patch996 -p1
@@ -1165,6 +1259,56 @@ find -name "*.info*"|xargs rm -f
 %patch1027 -p1
 %patch1028 -p1
 %patch1030 -p1
+%patch1047 -p1
+%patch1048 -p1
+%patch1055 -p1
+%patch1057 -p1
+%patch1071 -p1
+%patch1072 -p1
+%patch1073 -p1
+%patch1108 -p1
+%patch1109 -p1
+%patch1110 -p1
+%patch1111 -p1
+%patch1112 -p1
+%patch1113 -p1
+%patch1080 -p1
+%patch1081 -p1
+%patch1082 -p1
+%patch1083 -p1
+%patch1084 -p1
+%patch1085 -p1
+%patch1086 -p1
+%patch1087 -p1
+%patch1088 -p1
+%patch1089 -p1
+%patch1090 -p1
+%patch1091 -p1
+%patch1092 -p1
+%patch1093 -p1
+%patch1094 -p1
+%patch1095 -p1
+%patch1096 -p1
+%patch1097 -p1
+%patch1098 -p1
+%patch1099 -p1
+%patch1100 -p1
+%patch1101 -p1
+%patch1121 -p1
+%patch1122 -p1
+%patch1123 -p1
+%patch1053 -p1
+%patch1103 -p1
+%patch1104 -p1
+%patch1105 -p1
+%patch1106 -p1
+%patch1114 -p1
+%patch1115 -p1
+%patch1116 -p1
+%patch1118 -p1
+%patch1128 -p1
+%patch1129 -p1
+%patch1141 -p1
 
 %if 0%{?scl:1}
 %patch836 -p1 -R
@@ -1218,6 +1362,8 @@ mv -f readline-doc readline/doc
 
 %build
 rm -rf %{buildroot}
+
+test -e %{_root_libdir}/librpm.so.%{librpmver}
 
 # Identify the build directory with the version of gdb as well as the
 # architecture, to allow for mutliple versions to be installed and
@@ -1688,6 +1834,53 @@ fi
 %endif # 0%{!?el5:1} || "%{_target_cpu}" == "noarch"
 
 %changelog
+* Wed Aug  3 2016 Jan Kratochvil <jan.kratochvil@redhat.com> - 7.6.1-94.el7
+- [aarch64] Fix ARMv8.1/v8.2 for hw watchpoint and breakpoint
+  (Andrew Pinski, RH BZ 1363635).
+
+* Mon Jun 27 2016 Jan Kratochvil <jan.kratochvil@redhat.com> - 7.6.1-93.el7
+- Fix 'info type-printers' Python error (Clem Dickey, RH BZ 1350436).
+
+* Mon May 30 2016 Jan Kratochvil <jan.kratochvil@redhat.com> - 7.6.1-92.el7
+- Import bare DW_TAG_lexical_block (RH BZ 1325396).
+
+* Tue May  3 2016 Jan Kratochvil <jan.kratochvil@redhat.com> - 7.6.1-91.el7
+- Fix messages suggesting more recent RHEL gdbserver (RH BZ 1186918).
+
+* Sun May  1 2016 Jan Kratochvil <jan.kratochvil@redhat.com> - 7.6.1-90.el7
+- Implement gdbserver support for containers (upstream patches by Gary Benson,
+  RH BZ 1186918).
+
+* Sat Apr 23 2016 Jan Kratochvil <jan.kratochvil@redhat.com> - 7.6.1-89.el7
+- Never kill PID on: gdb exec PID (Jan Kratochvil, RH BZ 1326476).
+
+* Fri Apr 22 2016 Jan Kratochvil <jan.kratochvil@redhat.com> - 7.6.1-88.el7
+- Fix Python "Cannot locate object file for block." (Tom Tromey, RH BZ 1325795).
+
+* Sat Mar 19 2016 Jan Kratochvil <jan.kratochvil@redhat.com> - 7.6.1-87.el7
+- [s390] Import IBM z13 support (RH BZ 1182151,
+  backport fix up by Andreas Arnez, IBM).
+
+* Tue Mar 15 2016 Jan Kratochvil <jan.kratochvil@redhat.com> - 7.6.1-86.el7
+- [aarch64] Fix hardware watchpoints (RH BZ 1261564).
+
+* Thu Feb 18 2016 Jan Kratochvil <jan.kratochvil@redhat.com> - 7.6.1-85.el7
+- Add --with buildisa, remove %%{?_isa} from BuildRequires (RH BZ 1286777):
+  https://github.com/msimacek/koschei/issues/54
+
+* Sat Jan 16 2016 Jan Kratochvil <jan.kratochvil@redhat.com> - 7.6.1-84.el7
+- Add MPX instructions decoding (Intel, binutils RH BZ was 1138642).
+- Add clflushopt instruction decode (Intel, RH BZ 1262471).
+
+* Fri Nov 27 2015 Jan Kratochvil <jan.kratochvil@redhat.com> - 7.6.1-83.el7
+- Support for /proc/PID/coredump_filter (Sergio Durigan Junior, RH BZ 1265351).
+
+* Fri Nov 27 2015 Jan Kratochvil <jan.kratochvil@redhat.com> - 7.6.1-82.el7
+- Fix crash on Python frame filters with unreadable arg (RH BZ 1281351).
+
+* Thu Oct 29 2015 Jan Kratochvil <jan.kratochvil@redhat.com> - 7.6.1-81.el7
+- Fix DWARF compatibility with icc (RH BZ 1268831).
+
 * Fri Sep 11 2015 Jan Kratochvil <jan.kratochvil@redhat.com> - 7.6.1-80.el7
 - [testsuite] Fix gcc-go BuildRequires for --with testsuite.
 

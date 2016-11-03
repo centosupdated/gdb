@@ -465,9 +465,9 @@ Content-Disposition: attachment; filename=bitpos-main.patch
 
 Index: gdb-7.6.1/gdb/ada-lang.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/ada-lang.c	2013-08-30 21:54:18.725367534 +0200
-+++ gdb-7.6.1/gdb/ada-lang.c	2013-08-30 21:54:20.446368186 +0200
-@@ -80,7 +80,7 @@ static struct type *desc_bounds_type (st
+--- gdb-7.6.1.orig/gdb/ada-lang.c	2016-03-13 22:01:55.836942272 +0100
++++ gdb-7.6.1/gdb/ada-lang.c	2016-03-13 22:01:57.807956423 +0100
+@@ -80,7 +80,7 @@
  
  static struct value *desc_bounds (struct value *);
  
@@ -476,7 +476,7 @@ Index: gdb-7.6.1/gdb/ada-lang.c
  
  static int fat_pntr_bounds_bitsize (struct type *);
  
-@@ -88,13 +88,13 @@ static struct type *desc_data_target_typ
+@@ -88,13 +88,13 @@
  
  static struct value *desc_data (struct value *);
  
@@ -492,7 +492,7 @@ Index: gdb-7.6.1/gdb/ada-lang.c
  
  static int desc_bound_bitsize (struct type *, int, int);
  
-@@ -174,7 +174,7 @@ static struct type *static_unwrap_type (
+@@ -174,7 +174,7 @@
  
  static struct value *unwrap_value (struct value *);
  
@@ -501,7 +501,7 @@ Index: gdb-7.6.1/gdb/ada-lang.c
  
  static struct type *decode_constrained_packed_array_type (struct type *);
  
-@@ -189,7 +189,8 @@ static int ada_is_unconstrained_packed_a
+@@ -189,7 +189,8 @@
  static struct value *value_subscript_packed (struct value *, int,
                                               struct value **);
  
@@ -511,7 +511,7 @@ Index: gdb-7.6.1/gdb/ada-lang.c
  
  static struct value *coerce_unspec_val_to_type (struct value *,
                                                  struct type *);
-@@ -217,14 +218,14 @@ static struct value *value_val_atr (stru
+@@ -217,14 +218,14 @@
  static struct symbol *standard_lookup (const char *, const struct block *,
                                         domain_enum);
  
@@ -530,7 +530,7 @@ Index: gdb-7.6.1/gdb/ada-lang.c
  
  static struct value *ada_to_fixed_value_create (struct type *, CORE_ADDR,
                                                  struct value *);
-@@ -240,7 +241,7 @@ static void ada_language_arch_info (stru
+@@ -240,7 +241,7 @@
  
  static void check_size (const struct type *);
  
@@ -539,7 +539,7 @@ Index: gdb-7.6.1/gdb/ada-lang.c
  					     struct type *);
  
  static struct value *assign_aggregate (struct value *, struct value *, 
-@@ -587,7 +588,7 @@ coerce_unspec_val_to_type (struct value
+@@ -587,7 +588,7 @@
  }
  
  static const gdb_byte *
@@ -548,7 +548,7 @@ Index: gdb-7.6.1/gdb/ada-lang.c
  {
    if (valaddr == NULL)
      return NULL;
-@@ -596,7 +597,7 @@ cond_offset_host (const gdb_byte *valadd
+@@ -596,7 +597,7 @@
  }
  
  static CORE_ADDR
@@ -557,7 +557,7 @@ Index: gdb-7.6.1/gdb/ada-lang.c
  {
    if (address == 0)
      return 0;
-@@ -1602,7 +1603,7 @@ desc_bounds (struct value *arr)
+@@ -1602,7 +1603,7 @@
  /* If TYPE is the type of an array-descriptor (fat pointer),  the bit
     position of the field containing the address of the bounds data.  */
  
@@ -566,7 +566,7 @@ Index: gdb-7.6.1/gdb/ada-lang.c
  fat_pntr_bounds_bitpos (struct type *type)
  {
    return TYPE_FIELD_BITPOS (desc_base_type (type), 1);
-@@ -1668,7 +1669,7 @@ desc_data (struct value *arr)
+@@ -1668,7 +1669,7 @@
  /* If TYPE is the type of an array-descriptor (fat pointer), the bit
     position of the field containing the address of the data.  */
  
@@ -575,7 +575,7 @@ Index: gdb-7.6.1/gdb/ada-lang.c
  fat_pntr_data_bitpos (struct type *type)
  {
    return TYPE_FIELD_BITPOS (desc_base_type (type), 0);
-@@ -1703,7 +1704,7 @@ desc_one_bound (struct value *bounds, in
+@@ -1703,7 +1704,7 @@
     of the Ith lower bound stored in it, if WHICH is 0, and the Ith upper
     bound, if WHICH is 1.  The first bound is I=1.  */
  
@@ -584,7 +584,7 @@ Index: gdb-7.6.1/gdb/ada-lang.c
  desc_bound_bitpos (struct type *type, int i, int which)
  {
    return TYPE_FIELD_BITPOS (desc_base_type (type), 2 * i + which - 2);
-@@ -1893,7 +1894,7 @@ ada_type_of_array (struct value *arr, in
+@@ -1893,7 +1894,7 @@
  	         zero, and does not need to be recomputed.  */
  	      if (lo < hi)
  		{
@@ -593,7 +593,7 @@ Index: gdb-7.6.1/gdb/ada-lang.c
  		        (hi - lo + 1) * TYPE_FIELD_BITSIZE (elt_type, 0);
  
  		  TYPE_LENGTH (array_type) = (array_bitsize + 7) / 8;
-@@ -2045,7 +2046,7 @@ decode_packed_array_bitsize (struct type
+@@ -2045,7 +2046,7 @@
     in bits.  */
  
  static struct type *
@@ -602,7 +602,7 @@ Index: gdb-7.6.1/gdb/ada-lang.c
  {
    struct type *new_elt_type;
    struct type *new_type;
-@@ -2097,7 +2098,7 @@ decode_constrained_packed_array_type (st
+@@ -2097,7 +2098,7 @@
    char *name;
    const char *tail;
    struct type *shadow_type;
@@ -611,7 +611,7 @@ Index: gdb-7.6.1/gdb/ada-lang.c
  
    if (!raw_name)
      raw_name = ada_type_name (desc_base_type (type));
-@@ -2168,7 +2169,8 @@ decode_constrained_packed_array (struct
+@@ -2168,7 +2169,8 @@
   	 array with no wrapper.  In order to interpret the value through
   	 the (left-justified) packed array type we just built, we must
   	 first left-justify it.  */
@@ -621,7 +621,7 @@ Index: gdb-7.6.1/gdb/ada-lang.c
        ULONGEST mod;
  
        mod = ada_modulus (value_type (arr)) - 1;
-@@ -2269,15 +2271,16 @@ has_negatives (struct type *type)
+@@ -2269,15 +2271,16 @@
  
  struct value *
  ada_value_primitive_packed_val (struct value *obj, const gdb_byte *valaddr,
@@ -644,7 +644,7 @@ Index: gdb-7.6.1/gdb/ada-lang.c
                                     byte of source that are unused */
      accumSize;                  /* Number of meaningful bits in accum */
    unsigned char *bytes;         /* First byte containing data to unpack */
-@@ -2310,7 +2313,7 @@ ada_value_primitive_packed_val (struct v
+@@ -2310,7 +2313,7 @@
  
    if (obj != NULL)
      {
@@ -653,7 +653,7 @@ Index: gdb-7.6.1/gdb/ada-lang.c
  
        set_value_component_location (v, obj);
        set_value_bitpos (v, bit_offset + value_bitpos (obj));
-@@ -2427,7 +2430,7 @@ ada_value_primitive_packed_val (struct v
+@@ -2427,7 +2430,7 @@
     not overlap.  */
  static void
  move_bits (gdb_byte *target, int targ_offset, const gdb_byte *source,
@@ -662,7 +662,7 @@ Index: gdb-7.6.1/gdb/ada-lang.c
  {
    unsigned int accum, mask;
    int accum_bits, chunk_size;
-@@ -2517,7 +2520,7 @@ ada_value_assign (struct value *toval, s
+@@ -2517,7 +2520,7 @@
      {
        int len = (value_bitpos (toval)
  		 + bits + HOST_CHAR_BIT - 1) / HOST_CHAR_BIT;
@@ -671,7 +671,7 @@ Index: gdb-7.6.1/gdb/ada-lang.c
        char *buffer = (char *) alloca (len);
        struct value *val;
        CORE_ADDR to_addr = value_address (toval);
-@@ -2562,7 +2565,7 @@ value_assign_to_component (struct value
+@@ -2562,7 +2565,7 @@
      (LONGEST)  (value_address (component) - value_address (container));
    int bit_offset_in_container = 
      value_bitpos (component) - value_bitpos (container);
@@ -680,7 +680,7 @@ Index: gdb-7.6.1/gdb/ada-lang.c
    
    val = value_cast (value_type (component), val);
  
-@@ -4083,7 +4086,7 @@ ensure_lval (struct value *val)
+@@ -4083,7 +4086,7 @@
    if (VALUE_LVAL (val) == not_lval
        || VALUE_LVAL (val) == lval_internalvar)
      {
@@ -689,7 +689,7 @@ Index: gdb-7.6.1/gdb/ada-lang.c
        const CORE_ADDR addr =
          value_as_long (value_allocate_space_in_inferior (len));
  
-@@ -4157,7 +4160,7 @@ static CORE_ADDR
+@@ -4157,7 +4160,7 @@
  value_pointer (struct value *value, struct type *type)
  {
    struct gdbarch *gdbarch = get_type_arch (type);
@@ -698,7 +698,7 @@ Index: gdb-7.6.1/gdb/ada-lang.c
    gdb_byte *buf = alloca (len);
    CORE_ADDR addr;
  
-@@ -6077,7 +6080,7 @@ value_tag_from_contents_and_address (str
+@@ -6077,7 +6080,7 @@
  				     const gdb_byte *valaddr,
                                       CORE_ADDR address)
  {
@@ -707,7 +707,7 @@ Index: gdb-7.6.1/gdb/ada-lang.c
    struct type *tag_type;
  
    if (find_struct_field ("_tag", type, 0, &tag_type, &tag_byte_offset,
-@@ -6542,7 +6545,7 @@ ada_in_variant (LONGEST val, struct type
+@@ -6542,7 +6545,7 @@
     only in that it can handle packed values of arbitrary type.  */
  
  static struct value *
@@ -716,7 +716,7 @@ Index: gdb-7.6.1/gdb/ada-lang.c
                             struct type *arg_type)
  {
    struct type *type;
-@@ -6554,7 +6557,7 @@ ada_value_primitive_field (struct value
+@@ -6554,7 +6557,7 @@
  
    if (TYPE_FIELD_BITSIZE (arg_type, fieldno) != 0)
      {
@@ -725,7 +725,7 @@ Index: gdb-7.6.1/gdb/ada-lang.c
        int bit_size = TYPE_FIELD_BITSIZE (arg_type, fieldno);
  
        return ada_value_primitive_packed_val (arg1, value_contents (arg1),
-@@ -6581,9 +6584,9 @@ ada_value_primitive_field (struct value
+@@ -6581,9 +6584,9 @@
     Returns 1 if found, 0 otherwise.  */
  
  static int
@@ -737,7 +737,7 @@ Index: gdb-7.6.1/gdb/ada-lang.c
  		   int *index_p)
  {
    int i;
-@@ -6601,8 +6604,8 @@ find_struct_field (const char *name, str
+@@ -6601,8 +6604,8 @@
  
    for (i = 0; i < TYPE_NFIELDS (type); i += 1)
      {
@@ -748,7 +748,7 @@ Index: gdb-7.6.1/gdb/ada-lang.c
        const char *t_field_name = TYPE_FIELD_NAME (type, i);
  
        if (t_field_name == NULL)
-@@ -6672,7 +6675,7 @@ num_visible_fields (struct type *type)
+@@ -6672,7 +6675,7 @@
     Searches recursively through wrapper fields (e.g., '_parent').  */
  
  static struct value *
@@ -757,7 +757,7 @@ Index: gdb-7.6.1/gdb/ada-lang.c
                           struct type *type)
  {
    int i;
-@@ -6705,7 +6708,7 @@ ada_search_struct_field (char *name, str
+@@ -6705,7 +6708,7 @@
            int j;
            struct type *field_type = ada_check_typedef (TYPE_FIELD_TYPE (type,
  									i));
@@ -766,7 +766,7 @@ Index: gdb-7.6.1/gdb/ada-lang.c
  
            for (j = 0; j < TYPE_NFIELDS (field_type); j += 1)
              {
-@@ -6723,8 +6726,8 @@ ada_search_struct_field (char *name, str
+@@ -6723,8 +6726,8 @@
    return NULL;
  }
  
@@ -777,7 +777,7 @@ Index: gdb-7.6.1/gdb/ada-lang.c
  
  
  /* Return field #INDEX in ARG, where the index is that returned by
-@@ -6733,7 +6736,7 @@ static struct value *ada_index_struct_fi
+@@ -6733,7 +6736,7 @@
   * If found, return value, else return NULL.  */
  
  static struct value *
@@ -786,7 +786,7 @@ Index: gdb-7.6.1/gdb/ada-lang.c
  			struct type *type)
  {
    return ada_index_struct_field_1 (&index, arg, offset, type);
-@@ -6745,7 +6748,7 @@ ada_index_struct_field (int index, struc
+@@ -6745,7 +6748,7 @@
   * *INDEX_P.  */
  
  static struct value *
@@ -795,7 +795,7 @@ Index: gdb-7.6.1/gdb/ada-lang.c
  			  struct type *type)
  {
    int i;
-@@ -6835,7 +6838,8 @@ ada_value_struct_elt (struct value *arg,
+@@ -6835,7 +6838,8 @@
      v = ada_search_struct_field (name, arg, 0, t);
    else
      {
@@ -805,7 +805,7 @@ Index: gdb-7.6.1/gdb/ada-lang.c
        struct type *field_type;
        CORE_ADDR address;
  
-@@ -7148,8 +7152,8 @@ ada_coerce_ref (struct value *val0)
+@@ -7148,8 +7152,8 @@
  /* Return OFF rounded upward if necessary to a multiple of
     ALIGNMENT (a power of 2).  */
  
@@ -816,7 +816,7 @@ Index: gdb-7.6.1/gdb/ada-lang.c
  {
    return (off + alignment - 1) & ~(alignment - 1);
  }
-@@ -7528,10 +7532,9 @@ ada_template_to_fixed_record_type_1 (str
+@@ -7528,10 +7532,9 @@
    struct value *mark = value_mark ();
    struct value *dval;
    struct type *rtype;
@@ -829,7 +829,7 @@ Index: gdb-7.6.1/gdb/ada-lang.c
    int f;
  
    /* Compute the number of fields in this record type that are going
-@@ -7602,7 +7605,7 @@ ada_template_to_fixed_record_type_1 (str
+@@ -7602,7 +7605,7 @@
  	     that follow this one.  */
  	  if (ada_is_aligner_type (field_type))
  	    {
@@ -838,7 +838,7 @@ Index: gdb-7.6.1/gdb/ada-lang.c
  
  	      field_valaddr = cond_offset_host (field_valaddr, field_offset);
  	      field_address = cond_offset_target (field_address, field_offset);
-@@ -7731,11 +7734,11 @@ ada_template_to_fixed_record_type_1 (str
+@@ -7731,11 +7734,11 @@
    if (TYPE_LENGTH (type) <= 0)
      {
        if (TYPE_NAME (rtype))
@@ -854,7 +854,7 @@ Index: gdb-7.6.1/gdb/ada-lang.c
      }
    else
      {
-@@ -8072,7 +8075,8 @@ to_fixed_array_type (struct type *type0,
+@@ -8072,7 +8075,8 @@
  	 type was a regular (non-packed) array type.  As a result, the
  	 bitsize of the array elements needs to be set again, and the array
  	 length needs to be recomputed based on that bitsize.  */
@@ -866,9 +866,9 @@ Index: gdb-7.6.1/gdb/ada-lang.c
        TYPE_FIELD_BITSIZE (result, 0) = TYPE_FIELD_BITSIZE (type0, 0);
 Index: gdb-7.6.1/gdb/ada-lang.h
 ===================================================================
---- gdb-7.6.1.orig/gdb/ada-lang.h	2013-08-30 21:54:18.727367534 +0200
-+++ gdb-7.6.1/gdb/ada-lang.h	2013-08-30 21:54:20.446368186 +0200
-@@ -169,7 +169,7 @@ extern void ada_print_type (struct type
+--- gdb-7.6.1.orig/gdb/ada-lang.h	2013-03-05 22:15:34.000000000 +0100
++++ gdb-7.6.1/gdb/ada-lang.h	2016-03-13 22:01:57.807956423 +0100
+@@ -169,7 +169,7 @@
  extern void ada_print_typedef (struct type *type, struct symbol *new_symbol,
  			       struct ui_file *stream);
  
@@ -877,7 +877,7 @@ Index: gdb-7.6.1/gdb/ada-lang.h
  			   struct ui_file *, int,
  			   const struct value *,
  			   const struct value_print_options *);
-@@ -184,7 +184,7 @@ extern void ada_emit_char (int, struct t
+@@ -184,7 +184,7 @@
  extern void ada_printchar (int, struct type *, struct ui_file *);
  
  extern void ada_printstr (struct ui_file *, struct type *, const gdb_byte *,
@@ -886,7 +886,7 @@ Index: gdb-7.6.1/gdb/ada-lang.h
  			  const struct value_print_options *);
  
  struct value *ada_convert_actual (struct value *actual,
-@@ -257,7 +257,7 @@ extern int ada_is_constrained_packed_arr
+@@ -257,7 +257,7 @@
  
  extern struct value *ada_value_primitive_packed_val (struct value *,
  						     const gdb_byte *,
@@ -897,9 +897,9 @@ Index: gdb-7.6.1/gdb/ada-lang.h
  extern struct type *ada_coerce_to_simple_array_type (struct type *);
 Index: gdb-7.6.1/gdb/ada-typeprint.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/ada-typeprint.c	2013-08-30 21:54:18.727367534 +0200
-+++ gdb-7.6.1/gdb/ada-typeprint.c	2013-08-30 21:54:20.447368187 +0200
-@@ -829,8 +829,8 @@ ada_print_type (struct type *type0, cons
+--- gdb-7.6.1.orig/gdb/ada-typeprint.c	2013-01-01 07:32:37.000000000 +0100
++++ gdb-7.6.1/gdb/ada-typeprint.c	2016-03-13 22:01:57.808956430 +0100
+@@ -829,8 +829,8 @@
  	    const char *name = ada_type_name (type);
  
  	    if (!ada_is_range_type_name (name))
@@ -910,7 +910,7 @@ Index: gdb-7.6.1/gdb/ada-typeprint.c
  	    else
  	      {
  		fprintf_filtered (stream, "range ");
-@@ -851,7 +851,8 @@ ada_print_type (struct type *type0, cons
+@@ -851,7 +851,8 @@
  	  }
  	break;
        case TYPE_CODE_FLT:
@@ -922,9 +922,9 @@ Index: gdb-7.6.1/gdb/ada-typeprint.c
  	if (show < 0)
 Index: gdb-7.6.1/gdb/ada-valprint.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/ada-valprint.c	2013-08-30 21:54:18.728367535 +0200
-+++ gdb-7.6.1/gdb/ada-valprint.c	2013-08-30 21:54:20.447368187 +0200
-@@ -41,16 +41,16 @@ static void print_record (struct type *,
+--- gdb-7.6.1.orig/gdb/ada-valprint.c	2013-02-01 21:08:45.000000000 +0100
++++ gdb-7.6.1/gdb/ada-valprint.c	2016-03-13 22:01:57.808956430 +0100
+@@ -41,16 +41,16 @@
  			  const struct value_print_options *);
  
  static int print_field_values (struct type *, const gdb_byte *,
@@ -945,7 +945,7 @@ Index: gdb-7.6.1/gdb/ada-valprint.c
  			     const struct value *,
  			     const struct value_print_options *);
  
-@@ -143,7 +143,7 @@ val_print_packed_array_elements (struct
+@@ -143,7 +143,7 @@
    unsigned int things_printed = 0;
    unsigned len;
    struct type *elttype, *index_type;
@@ -954,7 +954,7 @@ Index: gdb-7.6.1/gdb/ada-valprint.c
    unsigned long bitsize = TYPE_FIELD_BITSIZE (type, 0);
    struct value *mark = value_mark ();
    LONGEST low = 0;
-@@ -292,7 +292,7 @@ ada_emit_char (int c, struct type *type,
+@@ -292,7 +292,7 @@
     of a character.  */
  
  static int
@@ -963,7 +963,7 @@ Index: gdb-7.6.1/gdb/ada-valprint.c
  	 enum bfd_endian byte_order)
  {
    if (type_len == 1)
-@@ -462,11 +462,11 @@ ada_print_scalar (struct type *type, LON
+@@ -462,11 +462,11 @@
  
  static void
  printstr (struct ui_file *stream, struct type *elttype, const gdb_byte *string,
@@ -977,7 +977,7 @@ Index: gdb-7.6.1/gdb/ada-valprint.c
    unsigned int things_printed = 0;
    int in_quotes = 0;
    int need_comma = 0;
-@@ -481,9 +481,9 @@ printstr (struct ui_file *stream, struct
+@@ -481,9 +481,9 @@
      {
        /* Position of the character we are examining
           to see whether it is repeated.  */
@@ -989,7 +989,7 @@ Index: gdb-7.6.1/gdb/ada-valprint.c
  
        QUIT;
  
-@@ -514,7 +514,8 @@ printstr (struct ui_file *stream, struct
+@@ -514,7 +514,8 @@
  	  ada_emit_char (char_at (string, i, type_len, byte_order),
  			 elttype, stream, '\'', type_len);
  	  fputs_filtered ("'", stream);
@@ -999,7 +999,7 @@ Index: gdb-7.6.1/gdb/ada-valprint.c
  	  i = rep1 - 1;
  	  things_printed += options->repeat_count_threshold;
  	  need_comma = 1;
-@@ -542,7 +543,7 @@ printstr (struct ui_file *stream, struct
+@@ -542,7 +543,7 @@
  
  void
  ada_printstr (struct ui_file *stream, struct type *type,
@@ -1008,7 +1008,7 @@ Index: gdb-7.6.1/gdb/ada-valprint.c
  	      const char *encoding, int force_ellipses,
  	      const struct value_print_options *options)
  {
-@@ -556,7 +557,7 @@ ada_printstr (struct ui_file *stream, st
+@@ -556,7 +557,7 @@
  
  void
  ada_val_print (struct type *type, const gdb_byte *valaddr,
@@ -1017,7 +1017,7 @@ Index: gdb-7.6.1/gdb/ada-valprint.c
  	       struct ui_file *stream, int recurse,
  	       const struct value *val,
  	       const struct value_print_options *options)
-@@ -588,8 +589,8 @@ ada_val_print_array (struct type *type,
+@@ -588,8 +589,8 @@
      {
        enum bfd_endian byte_order = gdbarch_byte_order (get_type_arch (type));
        struct type *elttype = TYPE_TARGET_TYPE (type);
@@ -1028,7 +1028,7 @@ Index: gdb-7.6.1/gdb/ada-valprint.c
  
        /* We know that ELTTYPE cannot possibly be null, because we found
  	 that TYPE is a string-like type.  Similarly, the size of ELTTYPE
-@@ -607,7 +608,7 @@ ada_val_print_array (struct type *type,
+@@ -607,7 +608,7 @@
           elements up to it.  */
        if (options->stop_print_at_null)
          {
@@ -1037,7 +1037,7 @@ Index: gdb-7.6.1/gdb/ada-valprint.c
  
            /* Look for a NULL char.  */
            for (temp_len = 0;
-@@ -640,7 +641,7 @@ ada_val_print_array (struct type *type,
+@@ -640,7 +641,7 @@
  
  static void
  ada_val_print_1 (struct type *type, const gdb_byte *valaddr,
@@ -1046,7 +1046,7 @@ Index: gdb-7.6.1/gdb/ada-valprint.c
  		 struct ui_file *stream, int recurse,
  		 const struct value *original_value,
  		 const struct value_print_options *options)
-@@ -915,12 +916,12 @@ ada_val_print_1 (struct type *type, cons
+@@ -915,12 +916,12 @@
  
  static int
  print_variant_part (struct type *type, int field_num,
@@ -1061,7 +1061,7 @@ Index: gdb-7.6.1/gdb/ada-valprint.c
  {
    struct type *var_type = TYPE_FIELD_TYPE (type, field_num);
    int which = ada_which_variant_applies (var_type, outer_type,
-@@ -1027,11 +1028,11 @@ print_record (struct type *type, const g
+@@ -1027,11 +1028,11 @@
  
  static int
  print_field_values (struct type *type, const gdb_byte *valaddr,
@@ -1075,7 +1075,7 @@ Index: gdb-7.6.1/gdb/ada-valprint.c
  {
    int i, len;
  
-@@ -1097,7 +1098,7 @@ print_field_values (struct type *type, c
+@@ -1097,7 +1098,7 @@
  	    }
  	  else
  	    {
@@ -1086,9 +1086,9 @@ Index: gdb-7.6.1/gdb/ada-valprint.c
  
 Index: gdb-7.6.1/gdb/annotate.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/annotate.c	2013-08-30 21:54:18.728367535 +0200
-+++ gdb-7.6.1/gdb/annotate.c	2013-08-30 21:54:20.447368187 +0200
-@@ -523,21 +523,21 @@ annotate_frame_end (void)
+--- gdb-7.6.1.orig/gdb/annotate.c	2013-01-22 21:22:38.000000000 +0100
++++ gdb-7.6.1/gdb/annotate.c	2016-03-13 22:01:57.809956437 +0100
+@@ -523,21 +523,21 @@
  }
  
  void
@@ -1116,9 +1116,9 @@ Index: gdb-7.6.1/gdb/annotate.c
  void
 Index: gdb-7.6.1/gdb/annotate.h
 ===================================================================
---- gdb-7.6.1.orig/gdb/annotate.h	2013-08-30 21:54:18.728367535 +0200
-+++ gdb-7.6.1/gdb/annotate.h	2013-08-30 21:54:20.448368187 +0200
-@@ -92,8 +92,8 @@ extern void annotate_frame_source_end (v
+--- gdb-7.6.1.orig/gdb/annotate.h	2013-01-22 21:19:38.000000000 +0100
++++ gdb-7.6.1/gdb/annotate.h	2016-03-13 22:01:57.809956437 +0100
+@@ -92,8 +92,8 @@
  extern void annotate_frame_where (void);
  extern void annotate_frame_end (void);
  
@@ -1131,9 +1131,9 @@ Index: gdb-7.6.1/gdb/annotate.h
  extern void annotate_array_section_end (void);
 Index: gdb-7.6.1/gdb/arm-linux-nat.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/arm-linux-nat.c	2013-08-30 21:54:18.729367535 +0200
-+++ gdb-7.6.1/gdb/arm-linux-nat.c	2013-08-30 21:54:20.448368187 +0200
-@@ -1073,7 +1073,7 @@ arm_linux_remove_hw_breakpoint (struct g
+--- gdb-7.6.1.orig/gdb/arm-linux-nat.c	2013-01-01 07:32:38.000000000 +0100
++++ gdb-7.6.1/gdb/arm-linux-nat.c	2016-03-13 22:29:09.740663243 +0100
+@@ -1073,7 +1073,7 @@
  /* Are we able to use a hardware watchpoint for the LEN bytes starting at 
     ADDR?  */
  static int
@@ -1144,9 +1144,9 @@ Index: gdb-7.6.1/gdb/arm-linux-nat.c
    CORE_ADDR max_wp_length, aligned_addr;
 Index: gdb-7.6.1/gdb/ax-gdb.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/ax-gdb.c	2013-08-30 21:54:18.730367536 +0200
-+++ gdb-7.6.1/gdb/ax-gdb.c	2013-08-30 21:54:20.449368188 +0200
-@@ -83,12 +83,12 @@ static void gen_traced_pop (struct gdbar
+--- gdb-7.6.1.orig/gdb/ax-gdb.c	2013-03-12 18:39:43.000000000 +0100
++++ gdb-7.6.1/gdb/ax-gdb.c	2016-03-13 22:01:57.810956444 +0100
+@@ -83,12 +83,12 @@
  static void gen_sign_extend (struct agent_expr *, struct type *);
  static void gen_extend (struct agent_expr *, struct type *);
  static void gen_fetch (struct agent_expr *, struct type *);
@@ -1161,7 +1161,7 @@ Index: gdb-7.6.1/gdb/ax-gdb.c
  static void gen_sym_offset (struct agent_expr *, struct symbol *);
  static void gen_var_ref (struct gdbarch *, struct agent_expr *ax,
  			 struct axs_value *value, struct symbol *var);
-@@ -136,15 +136,16 @@ static void gen_deref (struct agent_expr
+@@ -136,15 +136,16 @@
  static void gen_address_of (struct agent_expr *, struct axs_value *);
  static void gen_bitfield_ref (struct expression *exp, struct agent_expr *ax,
  			      struct axs_value *value,
@@ -1181,7 +1181,7 @@ Index: gdb-7.6.1/gdb/ax-gdb.c
  				     struct type *type);
  static void gen_struct_ref (struct expression *exp, struct agent_expr *ax,
  			    struct axs_value *value,
-@@ -569,7 +570,7 @@ gen_fetch (struct agent_expr *ax, struct
+@@ -569,7 +570,7 @@
     right shift it by -DISTANCE bits if DISTANCE < 0.  This generates
     unsigned (logical) right shifts.  */
  static void
@@ -1190,7 +1190,7 @@ Index: gdb-7.6.1/gdb/ax-gdb.c
  {
    if (distance > 0)
      {
-@@ -623,7 +624,7 @@ gen_frame_locals_address (struct gdbarch
+@@ -623,7 +624,7 @@
     programming in ML, it would be clearer why these are the same
     thing.  */
  static void
@@ -1199,7 +1199,7 @@ Index: gdb-7.6.1/gdb/ax-gdb.c
  {
    /* It would suffice to simply push the offset and add it, but this
       makes it easier to read positive and negative offsets in the
-@@ -1279,7 +1280,7 @@ gen_address_of (struct agent_expr *ax, s
+@@ -1279,7 +1280,7 @@
  static void
  gen_bitfield_ref (struct expression *exp, struct agent_expr *ax,
  		  struct axs_value *value, struct type *type,
@@ -1208,7 +1208,7 @@ Index: gdb-7.6.1/gdb/ax-gdb.c
  {
    /* Note that ops[i] fetches 8 << i bits.  */
    static enum agent_op ops[]
-@@ -1314,13 +1315,13 @@ gen_bitfield_ref (struct expression *exp
+@@ -1314,13 +1315,13 @@
  
    /* The first and one-after-last bits in the field, but rounded down
       and up to byte boundaries.  */
@@ -1227,7 +1227,7 @@ Index: gdb-7.6.1/gdb/ax-gdb.c
  
    /* The index in ops of the opcode we're considering.  */
    int op;
-@@ -1439,7 +1440,7 @@ gen_bitfield_ref (struct expression *exp
+@@ -1439,7 +1440,7 @@
  static void
  gen_primitive_field (struct expression *exp,
  		     struct agent_expr *ax, struct axs_value *value,
@@ -1236,7 +1236,7 @@ Index: gdb-7.6.1/gdb/ax-gdb.c
  {
    /* Is this a bitfield?  */
    if (TYPE_FIELD_PACKED (type, fieldno))
-@@ -1464,7 +1465,7 @@ gen_primitive_field (struct expression *
+@@ -1464,7 +1465,7 @@
  static int
  gen_struct_ref_recursive (struct expression *exp, struct agent_expr *ax,
  			  struct axs_value *value,
@@ -1247,9 +1247,9 @@ Index: gdb-7.6.1/gdb/ax-gdb.c
    int nbases = TYPE_N_BASECLASSES (type);
 Index: gdb-7.6.1/gdb/ax-general.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/ax-general.c	2013-08-30 21:54:18.730367536 +0200
-+++ gdb-7.6.1/gdb/ax-general.c	2013-08-30 21:54:20.449368188 +0200
-@@ -192,7 +192,7 @@ ax_zero_ext (struct agent_expr *x, int n
+--- gdb-7.6.1.orig/gdb/ax-general.c	2013-03-07 01:48:25.000000000 +0100
++++ gdb-7.6.1/gdb/ax-general.c	2016-03-13 22:01:57.810956444 +0100
+@@ -192,7 +192,7 @@
  
  /* Append a trace_quick instruction to EXPR, to record N bytes.  */
  void
@@ -1260,9 +1260,9 @@ Index: gdb-7.6.1/gdb/ax-general.c
    if (n < 0 || n > 255)
 Index: gdb-7.6.1/gdb/ax.h
 ===================================================================
---- gdb-7.6.1.orig/gdb/ax.h	2013-08-30 21:54:18.730367536 +0200
-+++ gdb-7.6.1/gdb/ax.h	2013-08-30 21:54:20.449368188 +0200
-@@ -190,7 +190,7 @@ extern void ax_ext (struct agent_expr *E
+--- gdb-7.6.1.orig/gdb/ax.h	2013-03-07 01:48:25.000000000 +0100
++++ gdb-7.6.1/gdb/ax.h	2016-03-13 22:01:57.811956451 +0100
+@@ -190,7 +190,7 @@
  extern void ax_zero_ext (struct agent_expr *EXPR, int N);
  
  /* Append a trace_quick instruction to EXPR, to record N bytes.  */
@@ -1273,9 +1273,9 @@ Index: gdb-7.6.1/gdb/ax.h
     aop_if_goto).  We assume we don't know the target offset yet,
 Index: gdb-7.6.1/gdb/breakpoint.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/breakpoint.c	2013-08-30 21:54:18.733367537 +0200
-+++ gdb-7.6.1/gdb/breakpoint.c	2013-08-30 21:54:20.453368189 +0200
-@@ -6677,7 +6677,7 @@ breakpoint_address_match (struct address
+--- gdb-7.6.1.orig/gdb/breakpoint.c	2016-03-13 22:01:57.611955015 +0100
++++ gdb-7.6.1/gdb/breakpoint.c	2016-03-13 22:29:09.282659972 +0100
+@@ -6677,7 +6677,7 @@
  
  static int
  breakpoint_address_match_range (struct address_space *aspace1, CORE_ADDR addr1,
@@ -1284,7 +1284,7 @@ Index: gdb-7.6.1/gdb/breakpoint.c
  				CORE_ADDR addr2)
  {
    return ((gdbarch_has_global_breakpoints (target_gdbarch ())
-@@ -11216,7 +11216,7 @@ can_use_hardware_watchpoint (struct valu
+@@ -11216,7 +11216,7 @@
  		      && TYPE_CODE (vtype) != TYPE_CODE_ARRAY))
  		{
  		  CORE_ADDR vaddr = value_address (v);
@@ -1295,9 +1295,9 @@ Index: gdb-7.6.1/gdb/breakpoint.c
  		  len = (target_exact_watchpoints
 Index: gdb-7.6.1/gdb/breakpoint.h
 ===================================================================
---- gdb-7.6.1.orig/gdb/breakpoint.h	2013-08-30 21:54:18.734367537 +0200
-+++ gdb-7.6.1/gdb/breakpoint.h	2013-08-30 21:54:20.454368190 +0200
-@@ -250,7 +250,7 @@ struct bp_target_info
+--- gdb-7.6.1.orig/gdb/breakpoint.h	2016-03-13 22:01:57.602954951 +0100
++++ gdb-7.6.1/gdb/breakpoint.h	2016-03-13 22:01:57.815956480 +0100
+@@ -250,7 +250,7 @@
  
    /* If this is a ranged breakpoint, then this field contains the
       length of the range that will be watched for execution.  */
@@ -1306,7 +1306,7 @@ Index: gdb-7.6.1/gdb/breakpoint.h
  
    /* If the breakpoint lives in memory and reading that memory would
       give back the breakpoint, instead of the original contents, then
-@@ -419,7 +419,7 @@ struct bp_location
+@@ -419,7 +419,7 @@
    /* For hardware watchpoints, the size of the memory region being
       watched.  For hardware ranged breakpoints, the size of the
       breakpoint range.  */
@@ -1317,9 +1317,9 @@ Index: gdb-7.6.1/gdb/breakpoint.h
    enum target_hw_bp_type watchpoint_type;
 Index: gdb-7.6.1/gdb/c-lang.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/c-lang.c	2013-08-30 21:54:18.734367537 +0200
-+++ gdb-7.6.1/gdb/c-lang.c	2013-08-30 21:54:20.454368190 +0200
-@@ -188,7 +188,7 @@ c_printchar (int c, struct type *type, s
+--- gdb-7.6.1.orig/gdb/c-lang.c	2013-03-07 20:24:32.000000000 +0100
++++ gdb-7.6.1/gdb/c-lang.c	2016-03-13 22:01:57.815956480 +0100
+@@ -188,7 +188,7 @@
  
  void
  c_printstr (struct ui_file *stream, struct type *type, 
@@ -1328,7 +1328,7 @@ Index: gdb-7.6.1/gdb/c-lang.c
  	    const char *user_encoding, int force_ellipses,
  	    const struct value_print_options *options)
  {
-@@ -663,7 +663,7 @@ evaluate_subexp_c (struct type *expect_t
+@@ -663,7 +663,7 @@
  	  }
  	else
  	  {
@@ -1337,7 +1337,7 @@ Index: gdb-7.6.1/gdb/c-lang.c
  
  	    /* Write the terminating character.  */
  	    for (i = 0; i < TYPE_LENGTH (type); ++i)
-@@ -672,7 +672,7 @@ evaluate_subexp_c (struct type *expect_t
+@@ -672,7 +672,7 @@
  	    if (satisfy_expected)
  	      {
  		LONGEST low_bound, high_bound;
@@ -1348,9 +1348,9 @@ Index: gdb-7.6.1/gdb/c-lang.c
  					 &low_bound, &high_bound) < 0)
 Index: gdb-7.6.1/gdb/c-lang.h
 ===================================================================
---- gdb-7.6.1.orig/gdb/c-lang.h	2013-08-30 21:54:18.734367537 +0200
-+++ gdb-7.6.1/gdb/c-lang.h	2013-08-30 21:54:20.454368190 +0200
-@@ -73,7 +73,7 @@ extern void c_print_typedef (struct type
+--- gdb-7.6.1.orig/gdb/c-lang.h	2013-01-01 07:32:40.000000000 +0100
++++ gdb-7.6.1/gdb/c-lang.h	2016-03-13 22:01:57.816956487 +0100
+@@ -73,7 +73,7 @@
  			     struct ui_file *);
  
  extern void c_val_print (struct type *, const gdb_byte *,
@@ -1359,7 +1359,7 @@ Index: gdb-7.6.1/gdb/c-lang.h
  			 struct ui_file *, int,
  			 const struct value *,
  			 const struct value_print_options *);
-@@ -93,7 +93,7 @@ extern void c_printchar (int, struct typ
+@@ -93,7 +93,7 @@
  extern void c_printstr (struct ui_file * stream,
  			struct type *elttype,
  			const gdb_byte *string,
@@ -1368,7 +1368,7 @@ Index: gdb-7.6.1/gdb/c-lang.h
  			const char *user_encoding,
  			int force_ellipses,
  			const struct value_print_options *options);
-@@ -119,14 +119,14 @@ extern void cp_print_class_member (const
+@@ -119,14 +119,14 @@
  				   struct ui_file *, char *);
  
  extern void cp_print_value_fields (struct type *, struct type *,
@@ -1387,9 +1387,9 @@ Index: gdb-7.6.1/gdb/c-lang.h
  					const struct value_print_options *,
 Index: gdb-7.6.1/gdb/c-valprint.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/c-valprint.c	2013-08-30 21:54:18.735367537 +0200
-+++ gdb-7.6.1/gdb/c-valprint.c	2013-08-30 21:54:20.455368190 +0200
-@@ -132,7 +132,7 @@ static const struct generic_val_print_de
+--- gdb-7.6.1.orig/gdb/c-valprint.c	2013-01-01 07:32:40.000000000 +0100
++++ gdb-7.6.1/gdb/c-valprint.c	2016-03-13 22:01:57.816956487 +0100
+@@ -132,7 +132,7 @@
  
  void
  c_val_print (struct type *type, const gdb_byte *valaddr,
@@ -1398,7 +1398,7 @@ Index: gdb-7.6.1/gdb/c-valprint.c
  	     struct ui_file *stream, int recurse,
  	     const struct value *original_value,
  	     const struct value_print_options *options)
-@@ -143,7 +143,7 @@ c_val_print (struct type *type, const gd
+@@ -143,7 +143,7 @@
    unsigned len;
    struct type *elttype, *unresolved_elttype;
    struct type *unresolved_type = type;
@@ -1407,7 +1407,7 @@ Index: gdb-7.6.1/gdb/c-valprint.c
    CORE_ADDR addr;
  
    CHECK_TYPEDEF (type);
-@@ -379,9 +379,9 @@ c_val_print (struct type *type, const gd
+@@ -379,9 +379,9 @@
  	  /* Print vtable entry - we only get here if NOT using
  	     -fvtable_thunks.  (Otherwise, look under
  	     TYPE_CODE_PTR.)  */
@@ -1420,7 +1420,7 @@ Index: gdb-7.6.1/gdb/c-valprint.c
  	  struct type *field_type = TYPE_FIELD_TYPE (type,
  						     VTBL_FNADDR_OFFSET);
  	  CORE_ADDR addr
-@@ -460,7 +460,8 @@ c_value_print (struct value *val, struct
+@@ -460,7 +460,8 @@
  	       const struct value_print_options *options)
  {
    struct type *type, *real_type, *val_type;
@@ -1432,9 +1432,9 @@ Index: gdb-7.6.1/gdb/c-valprint.c
    opts.deref_ref = 1;
 Index: gdb-7.6.1/gdb/cp-abi.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/cp-abi.c	2013-08-30 21:54:18.735367537 +0200
-+++ gdb-7.6.1/gdb/cp-abi.c	2013-08-30 21:54:20.455368190 +0200
-@@ -68,13 +68,13 @@ is_operator_name (const char *name)
+--- gdb-7.6.1.orig/gdb/cp-abi.c	2013-01-17 21:26:14.000000000 +0100
++++ gdb-7.6.1/gdb/cp-abi.c	2016-03-13 22:01:57.816956487 +0100
+@@ -68,13 +68,13 @@
    return (*current_cp_abi.is_operator_name) (name);
  }
  
@@ -1451,7 +1451,7 @@ Index: gdb-7.6.1/gdb/cp-abi.c
  
    gdb_assert (current_cp_abi.baseclass_offset != NULL);
  
-@@ -98,7 +98,7 @@ baseclass_offset (struct type *type, int
+@@ -98,7 +98,7 @@
  struct value *
  value_virtual_fn_field (struct value **arg1p,
  			struct fn_field *f, int j,
@@ -1460,7 +1460,7 @@ Index: gdb-7.6.1/gdb/cp-abi.c
  {
    if ((current_cp_abi.virtual_fn_field) == NULL)
      return NULL;
-@@ -108,7 +108,7 @@ value_virtual_fn_field (struct value **a
+@@ -108,7 +108,7 @@
  
  struct type *
  value_rtti_type (struct value *v, int *full,
@@ -1471,9 +1471,9 @@ Index: gdb-7.6.1/gdb/cp-abi.c
    volatile struct gdb_exception e;
 Index: gdb-7.6.1/gdb/cp-abi.h
 ===================================================================
---- gdb-7.6.1.orig/gdb/cp-abi.h	2013-08-30 21:54:18.735367537 +0200
-+++ gdb-7.6.1/gdb/cp-abi.h	2013-08-30 21:54:20.455368190 +0200
-@@ -108,7 +108,7 @@ extern struct value *value_virtual_fn_fi
+--- gdb-7.6.1.orig/gdb/cp-abi.h	2013-01-01 07:32:40.000000000 +0100
++++ gdb-7.6.1/gdb/cp-abi.h	2016-03-13 22:01:57.816956487 +0100
+@@ -108,7 +108,7 @@
  					     struct fn_field *f,
  					     int j,
  					     struct type *type,
@@ -1482,7 +1482,7 @@ Index: gdb-7.6.1/gdb/cp-abi.h
  
  
  /* Try to find the run-time type of VALUE, using C++ run-time type
-@@ -135,7 +135,7 @@ extern struct value *value_virtual_fn_fi
+@@ -135,7 +135,7 @@
     FULL, TOP, and USING_ENC can each be zero, in which case we don't
     provide the corresponding piece of information.  */
  extern struct type *value_rtti_type (struct value *value,
@@ -1491,7 +1491,7 @@ Index: gdb-7.6.1/gdb/cp-abi.h
  				     int *using_enc);
  
  /* Compute the offset of the baseclass which is the INDEXth baseclass
-@@ -144,11 +144,11 @@ extern struct type *value_rtti_type (str
+@@ -144,11 +144,11 @@
     contents of VAL.  The result is the offset of the baseclass value
     relative to (the address of)(ARG) + OFFSET.  */
  
@@ -1508,7 +1508,7 @@ Index: gdb-7.6.1/gdb/cp-abi.h
  
  /* Describe the target of a pointer to method.  CONTENTS is the byte
     pattern representing the pointer to method.  TYPE is the pointer to
-@@ -204,12 +204,13 @@ struct cp_abi_ops
+@@ -204,12 +204,13 @@
    struct value *(*virtual_fn_field) (struct value **arg1p,
  				     struct fn_field * f,
  				     int j, struct type * type,
@@ -1529,9 +1529,9 @@ Index: gdb-7.6.1/gdb/cp-abi.h
  			    struct ui_file *stream);
 Index: gdb-7.6.1/gdb/cp-valprint.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/cp-valprint.c	2013-08-30 21:54:18.736367538 +0200
-+++ gdb-7.6.1/gdb/cp-valprint.c	2013-08-30 21:54:20.456368190 +0200
-@@ -82,7 +82,7 @@ static void cp_print_static_field (struc
+--- gdb-7.6.1.orig/gdb/cp-valprint.c	2013-01-07 17:40:36.000000000 +0100
++++ gdb-7.6.1/gdb/cp-valprint.c	2016-03-13 22:29:09.785663564 +0100
+@@ -82,7 +82,7 @@
  				   const struct value_print_options *);
  
  static void cp_print_value (struct type *, struct type *,
@@ -1540,7 +1540,7 @@ Index: gdb-7.6.1/gdb/cp-valprint.c
  			    CORE_ADDR, struct ui_file *,
  			    int, const struct value *,
  			    const struct value_print_options *,
-@@ -156,7 +156,7 @@ cp_is_vtbl_member (struct type *type)
+@@ -156,7 +156,7 @@
  
  void
  cp_print_value_fields (struct type *type, struct type *real_type,
@@ -1549,7 +1549,7 @@ Index: gdb-7.6.1/gdb/cp-valprint.c
  		       CORE_ADDR address, struct ui_file *stream,
  		       int recurse, const struct value *val,
  		       const struct value_print_options *options,
-@@ -342,7 +342,7 @@ cp_print_value_fields (struct type *type
+@@ -342,7 +342,7 @@
  		}
  	      else if (i == vptr_fieldno && type == vptr_basetype)
  		{
@@ -1558,7 +1558,7 @@ Index: gdb-7.6.1/gdb/cp-valprint.c
  		  struct type *i_type = TYPE_FIELD_TYPE (type, i);
  
  		  if (valprint_check_validity (stream, i_type, i_offset, val))
-@@ -425,7 +425,7 @@ cp_print_value_fields (struct type *type
+@@ -425,7 +425,7 @@
  
  void
  cp_print_value_fields_rtti (struct type *type,
@@ -1567,7 +1567,7 @@ Index: gdb-7.6.1/gdb/cp-valprint.c
  			    CORE_ADDR address,
  			    struct ui_file *stream, int recurse,
  			    const struct value *val,
-@@ -441,7 +441,8 @@ cp_print_value_fields_rtti (struct type
+@@ -441,7 +441,8 @@
  			TARGET_CHAR_BIT * TYPE_LENGTH (type)))
      {
        struct value *value;
@@ -1577,7 +1577,7 @@ Index: gdb-7.6.1/gdb/cp-valprint.c
  
        /* Ugh, we have to convert back to a value here.  */
        value = value_from_contents_and_address (type, valaddr + offset,
-@@ -465,7 +466,7 @@ cp_print_value_fields_rtti (struct type
+@@ -465,7 +466,7 @@
  
  static void
  cp_print_value (struct type *type, struct type *real_type,
@@ -1586,7 +1586,7 @@ Index: gdb-7.6.1/gdb/cp-valprint.c
  		CORE_ADDR address, struct ui_file *stream,
  		int recurse, const struct value *val,
  		const struct value_print_options *options,
-@@ -475,7 +476,7 @@ cp_print_value (struct type *type, struc
+@@ -475,7 +476,7 @@
      = (struct type **) obstack_next_free (&dont_print_vb_obstack);
    struct obstack tmp_obstack = dont_print_vb_obstack;
    int i, n_baseclasses = TYPE_N_BASECLASSES (type);
@@ -1595,7 +1595,7 @@ Index: gdb-7.6.1/gdb/cp-valprint.c
    struct type *thistype;
  
    if (dont_print_vb == 0)
-@@ -489,7 +490,7 @@ cp_print_value (struct type *type, struc
+@@ -489,7 +490,7 @@
  
    for (i = 0; i < n_baseclasses; i++)
      {
@@ -1606,8 +1606,8 @@ Index: gdb-7.6.1/gdb/cp-valprint.c
        const char *basename = TYPE_NAME (baseclass);
 Index: gdb-7.6.1/gdb/d-lang.h
 ===================================================================
---- gdb-7.6.1.orig/gdb/d-lang.h	2013-08-30 21:54:18.736367538 +0200
-+++ gdb-7.6.1/gdb/d-lang.h	2013-08-30 21:54:20.456368190 +0200
+--- gdb-7.6.1.orig/gdb/d-lang.h	2013-01-01 07:32:41.000000000 +0100
++++ gdb-7.6.1/gdb/d-lang.h	2016-03-13 22:01:57.817956494 +0100
 @@ -25,7 +25,7 @@
  extern char *d_demangle (const char *mangled, int options);
  
@@ -1619,8 +1619,8 @@ Index: gdb-7.6.1/gdb/d-lang.h
  			 const struct value_print_options *options);
 Index: gdb-7.6.1/gdb/d-valprint.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/d-valprint.c	2013-08-30 21:54:18.736367538 +0200
-+++ gdb-7.6.1/gdb/d-valprint.c	2013-08-30 21:54:20.456368190 +0200
+--- gdb-7.6.1.orig/gdb/d-valprint.c	2013-01-01 07:32:41.000000000 +0100
++++ gdb-7.6.1/gdb/d-valprint.c	2016-03-13 22:01:57.817956494 +0100
 @@ -29,7 +29,7 @@
  
  static int
@@ -1630,7 +1630,7 @@ Index: gdb-7.6.1/gdb/d-valprint.c
  		    struct ui_file *stream, int recurse,
  		    const struct value *val,
  		    const struct value_print_options *options)
-@@ -71,9 +71,9 @@ dynamic_array_type (struct type *type, c
+@@ -71,9 +71,9 @@
  
  /* Implements the la_val_print routine for language D.  */
  void
@@ -1645,9 +1645,9 @@ Index: gdb-7.6.1/gdb/d-valprint.c
    int ret;
 Index: gdb-7.6.1/gdb/doublest.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/doublest.c	2013-08-30 21:54:18.736367538 +0200
-+++ gdb-7.6.1/gdb/doublest.c	2013-08-30 21:54:20.456368190 +0200
-@@ -791,7 +791,7 @@ floatformat_from_doublest (const struct
+--- gdb-7.6.1.orig/gdb/doublest.c	2013-01-01 07:32:41.000000000 +0100
++++ gdb-7.6.1/gdb/doublest.c	2016-03-13 22:29:08.834656773 +0100
+@@ -791,7 +791,7 @@
     but not passed on by GDB.  This should be fixed.  */
  
  static const struct floatformat *
@@ -1656,7 +1656,7 @@ Index: gdb-7.6.1/gdb/doublest.c
  {
    const struct floatformat *format;
  
-@@ -819,8 +819,8 @@ floatformat_from_length (struct gdbarch
+@@ -819,8 +819,8 @@
    else
      format = NULL;
    if (format == NULL)
@@ -1669,9 +1669,9 @@ Index: gdb-7.6.1/gdb/doublest.c
  
 Index: gdb-7.6.1/gdb/dwarf2loc.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/dwarf2loc.c	2013-08-30 21:54:18.738367539 +0200
-+++ gdb-7.6.1/gdb/dwarf2loc.c	2013-08-30 21:54:20.458368191 +0200
-@@ -1680,19 +1680,19 @@ insert_bits (unsigned int datum,
+--- gdb-7.6.1.orig/gdb/dwarf2loc.c	2016-03-13 22:01:55.854942401 +0100
++++ gdb-7.6.1/gdb/dwarf2loc.c	2016-03-13 22:29:09.785663564 +0100
+@@ -1680,19 +1680,19 @@
     BITS_BIG_ENDIAN is taken directly from gdbarch.  */
  
  static void
@@ -1697,7 +1697,7 @@ Index: gdb-7.6.1/gdb/dwarf2loc.c
  
    dest_avail = 8 - dest_offset_bits % 8;
  
-@@ -1730,13 +1730,13 @@ static void
+@@ -1730,13 +1730,13 @@
  read_pieced_value (struct value *v)
  {
    int i;
@@ -1713,7 +1713,7 @@ Index: gdb-7.6.1/gdb/dwarf2loc.c
    size_t buffer_size = 0;
    char *buffer = NULL;
    struct cleanup *cleanup;
-@@ -1763,8 +1763,8 @@ read_pieced_value (struct value *v)
+@@ -1763,8 +1763,8 @@
    for (i = 0; i < c->n_pieces && offset < type_len; i++)
      {
        struct dwarf_expr_piece *p = &c->pieces[i];
@@ -1724,7 +1724,7 @@ Index: gdb-7.6.1/gdb/dwarf2loc.c
        const gdb_byte *intermediate_buffer;
  
        /* Compute size, source, and destination offsets for copying, in
-@@ -1913,13 +1913,13 @@ static void
+@@ -1913,13 +1913,13 @@
  write_pieced_value (struct value *to, struct value *from)
  {
    int i;
@@ -1740,7 +1740,7 @@ Index: gdb-7.6.1/gdb/dwarf2loc.c
    size_t buffer_size = 0;
    char *buffer = NULL;
    struct cleanup *cleanup;
-@@ -1947,8 +1947,8 @@ write_pieced_value (struct value *to, st
+@@ -1947,8 +1947,8 @@
    for (i = 0; i < c->n_pieces && offset < type_len; i++)
      {
        struct dwarf_expr_piece *p = &c->pieces[i];
@@ -1751,7 +1751,7 @@ Index: gdb-7.6.1/gdb/dwarf2loc.c
        int need_bitwise;
        const gdb_byte *source_buffer;
  
-@@ -2077,8 +2077,8 @@ write_pieced_value (struct value *to, st
+@@ -2077,8 +2077,8 @@
     implicit pointer.  */
  
  static int
@@ -1762,7 +1762,7 @@ Index: gdb-7.6.1/gdb/dwarf2loc.c
  			 enum dwarf_value_location check_for)
  {
    struct piece_closure *c
-@@ -2094,7 +2094,7 @@ check_pieced_value_bits (const struct va
+@@ -2094,7 +2094,7 @@
    for (i = 0; i < c->n_pieces && bit_length > 0; i++)
      {
        struct dwarf_expr_piece *p = &c->pieces[i];
@@ -1771,7 +1771,7 @@ Index: gdb-7.6.1/gdb/dwarf2loc.c
  
        if (bit_offset > 0)
  	{
-@@ -2132,8 +2132,8 @@ check_pieced_value_bits (const struct va
+@@ -2132,8 +2132,8 @@
  }
  
  static int
@@ -1782,7 +1782,7 @@ Index: gdb-7.6.1/gdb/dwarf2loc.c
  {
    return check_pieced_value_bits (value, bit_offset, bit_length,
  				  DWARF_VALUE_MEMORY);
-@@ -2151,8 +2151,8 @@ check_pieced_value_invalid (const struct
+@@ -2151,8 +2151,8 @@
     a synthetic pointer.  */
  
  static int
@@ -1793,7 +1793,7 @@ Index: gdb-7.6.1/gdb/dwarf2loc.c
  {
    return check_pieced_value_bits (value, bit_offset, bit_length,
  				  DWARF_VALUE_IMPLICIT_POINTER);
-@@ -2177,9 +2177,10 @@ indirect_pieced_value (struct value *val
+@@ -2177,9 +2177,10 @@
    struct type *type;
    struct frame_info *frame;
    struct dwarf2_locexpr_baton baton;
@@ -1806,7 +1806,7 @@ Index: gdb-7.6.1/gdb/dwarf2loc.c
  
    type = check_typedef (value_type (value));
    if (TYPE_CODE (type) != TYPE_CODE_PTR)
-@@ -2193,7 +2194,7 @@ indirect_pieced_value (struct value *val
+@@ -2193,7 +2194,7 @@
    for (i = 0; i < c->n_pieces && bit_length > 0; i++)
      {
        struct dwarf_expr_piece *p = &c->pieces[i];
@@ -1815,7 +1815,7 @@ Index: gdb-7.6.1/gdb/dwarf2loc.c
  
        if (bit_offset > 0)
  	{
-@@ -2409,7 +2410,7 @@ dwarf2_evaluate_loc_desc_full (struct ty
+@@ -2409,7 +2410,7 @@
  	    struct value *value = dwarf_expr_fetch (ctx, 0);
  	    gdb_byte *contents;
  	    const gdb_byte *val_bytes;
@@ -1826,9 +1826,9 @@ Index: gdb-7.6.1/gdb/dwarf2loc.c
  	      invalid_synthetic_pointer ();
 Index: gdb-7.6.1/gdb/dwarf2read.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/dwarf2read.c	2013-08-30 21:54:18.741367540 +0200
-+++ gdb-7.6.1/gdb/dwarf2read.c	2013-08-30 21:54:20.460368192 +0200
-@@ -1227,12 +1227,12 @@ dwarf2_complex_location_expr_complaint (
+--- gdb-7.6.1.orig/gdb/dwarf2read.c	2016-03-13 22:01:57.755956049 +0100
++++ gdb-7.6.1/gdb/dwarf2read.c	2016-03-13 22:29:09.144658987 +0100
+@@ -1227,12 +1227,12 @@
  }
  
  static void
@@ -1845,7 +1845,7 @@ Index: gdb-7.6.1/gdb/dwarf2read.c
  }
  
  static void
-@@ -10647,8 +10647,8 @@ dwarf2_add_field (struct field_info *fip
+@@ -10647,8 +10647,8 @@
  	         object, and then subtract off the number of bits of
  	         the field itself.  The result is the bit offset of
  	         the LSB of the field.  */
@@ -1858,9 +1858,9 @@ Index: gdb-7.6.1/gdb/dwarf2read.c
  	      if (attr)
 Index: gdb-7.6.1/gdb/eval.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/eval.c	2013-08-30 21:54:18.743367540 +0200
-+++ gdb-7.6.1/gdb/eval.c	2013-08-30 21:54:20.461368192 +0200
-@@ -294,7 +294,8 @@ evaluate_struct_tuple (struct value *str
+--- gdb-7.6.1.orig/gdb/eval.c	2016-03-13 22:01:55.860942444 +0100
++++ gdb-7.6.1/gdb/eval.c	2016-03-13 22:01:57.824956545 +0100
+@@ -294,7 +294,8 @@
    while (--nargs >= 0)
      {
        struct value *val = NULL;
@@ -1870,7 +1870,7 @@ Index: gdb-7.6.1/gdb/eval.c
        bfd_byte *addr;
  
        fieldno++;
-@@ -356,7 +357,7 @@ init_array_element (struct value *array,
+@@ -356,7 +357,7 @@
  		    enum noside noside, LONGEST low_bound, LONGEST high_bound)
  {
    LONGEST index;
@@ -1879,7 +1879,7 @@ Index: gdb-7.6.1/gdb/eval.c
  
    if (exp->elts[*pos].opcode == BINOP_COMMA)
      {
-@@ -709,11 +710,11 @@ binop_promote (const struct language_def
+@@ -709,11 +710,11 @@
      /* FIXME: Also mixed integral/booleans, with result an integer.  */
      {
        const struct builtin_type *builtin = builtin_type (gdbarch);
@@ -1894,7 +1894,7 @@ Index: gdb-7.6.1/gdb/eval.c
        int unsigned_operation;
  
        /* Determine type length and signedness after promotion for
-@@ -896,7 +897,7 @@ evaluate_subexp_standard (struct type *e
+@@ -896,7 +897,7 @@
    struct value **argvec;
    int code;
    int ix;
@@ -1903,7 +1903,7 @@ Index: gdb-7.6.1/gdb/eval.c
    struct type **arg_types;
    int save_pos1;
    struct symbol *function = NULL;
-@@ -1076,7 +1077,7 @@ evaluate_subexp_standard (struct type *e
+@@ -1076,7 +1077,7 @@
  	  struct type *range_type = TYPE_INDEX_TYPE (type);
  	  struct type *element_type = TYPE_TARGET_TYPE (type);
  	  struct value *array = allocate_value (expect_type);
@@ -1912,7 +1912,7 @@ Index: gdb-7.6.1/gdb/eval.c
  	  LONGEST low_bound, high_bound, index;
  
  	  if (get_discrete_bounds (range_type, &low_bound, &high_bound) < 0)
-@@ -2078,7 +2079,8 @@ evaluate_subexp_standard (struct type *e
+@@ -2078,7 +2079,8 @@
        {
          struct type *type = value_type (arg1);
          struct type *real_type;
@@ -1924,9 +1924,9 @@ Index: gdb-7.6.1/gdb/eval.c
  	get_user_print_options (&opts);
 Index: gdb-7.6.1/gdb/f-lang.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/f-lang.c	2013-08-30 21:54:18.743367540 +0200
-+++ gdb-7.6.1/gdb/f-lang.c	2013-08-30 21:54:20.461368192 +0200
-@@ -103,7 +103,7 @@ f_printchar (int c, struct type *type, s
+--- gdb-7.6.1.orig/gdb/f-lang.c	2013-01-01 07:32:42.000000000 +0100
++++ gdb-7.6.1/gdb/f-lang.c	2016-03-13 22:01:57.824956545 +0100
+@@ -103,7 +103,7 @@
  
  static void
  f_printstr (struct ui_file *stream, struct type *type, const gdb_byte *string,
@@ -1937,9 +1937,9 @@ Index: gdb-7.6.1/gdb/f-lang.c
    const char *type_encoding = f_get_encoding (type);
 Index: gdb-7.6.1/gdb/f-lang.h
 ===================================================================
---- gdb-7.6.1.orig/gdb/f-lang.h	2013-08-30 21:54:18.743367540 +0200
-+++ gdb-7.6.1/gdb/f-lang.h	2013-08-30 21:54:20.461368192 +0200
-@@ -33,7 +33,7 @@ extern const char *f_object_address_data
+--- gdb-7.6.1.orig/gdb/f-lang.h	2016-03-13 22:01:55.861942451 +0100
++++ gdb-7.6.1/gdb/f-lang.h	2016-03-13 22:29:09.645662565 +0100
+@@ -33,7 +33,7 @@
    (struct type *type, struct ui_file *stream);
  extern void f_object_address_data_valid_or_error (struct type *type);
  
@@ -1950,9 +1950,9 @@ Index: gdb-7.6.1/gdb/f-lang.h
  			 const struct value_print_options *);
 Index: gdb-7.6.1/gdb/f-valprint.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/f-valprint.c	2013-08-30 21:54:18.744367541 +0200
-+++ gdb-7.6.1/gdb/f-valprint.c	2013-08-30 21:54:20.461368192 +0200
-@@ -43,7 +43,7 @@ static void f77_create_arrayprint_offset
+--- gdb-7.6.1.orig/gdb/f-valprint.c	2016-03-13 22:01:55.861942451 +0100
++++ gdb-7.6.1/gdb/f-valprint.c	2016-03-13 22:29:09.645662565 +0100
+@@ -43,7 +43,7 @@
  					      struct ui_file *);
  static void f77_get_dynamic_length_of_aggregate (struct type *);
  
@@ -1961,7 +1961,7 @@ Index: gdb-7.6.1/gdb/f-valprint.c
  
  /* Array which holds offsets to be applied to get a row's elements
     for a given array.  Array also holds the size of each subarray.  */
-@@ -126,7 +126,7 @@ static void
+@@ -126,7 +126,7 @@
  f77_create_arrayprint_offset_tbl (struct type *type, struct ui_file *stream)
  {
    struct type *tmp_type;
@@ -1970,7 +1970,7 @@ Index: gdb-7.6.1/gdb/f-valprint.c
    int ndimen = 1;
    int upper, lower;
  
-@@ -171,13 +171,13 @@ f77_create_arrayprint_offset_tbl (struct
+@@ -171,13 +171,13 @@
  static void
  f77_print_array_1 (int nss, int ndimensions, struct type *type,
  		   const gdb_byte *valaddr,
@@ -1986,7 +1986,7 @@ Index: gdb-7.6.1/gdb/f-valprint.c
  
    if (nss != ndimensions)
      {
-@@ -220,7 +220,7 @@ f77_print_array_1 (int nss, int ndimensi
+@@ -220,7 +220,7 @@
  
  static void
  f77_print_array (struct type *type, const gdb_byte *valaddr,
@@ -1995,7 +1995,7 @@ Index: gdb-7.6.1/gdb/f-valprint.c
  		 CORE_ADDR address, struct ui_file *stream,
  		 int recurse,
  		 const struct value *val,
-@@ -263,8 +263,9 @@ static const struct generic_val_print_de
+@@ -263,8 +263,9 @@
     function; they are identical.  */
  
  void
@@ -2007,7 +2007,7 @@ Index: gdb-7.6.1/gdb/f-valprint.c
  	     const struct value *original_value,
  	     const struct value_print_options *options)
  {
-@@ -389,7 +390,7 @@ f_val_print (struct type *type, const gd
+@@ -389,7 +390,7 @@
        fprintf_filtered (stream, "( ");
        for (index = 0; index < TYPE_NFIELDS (type); index++)
          {
@@ -2018,9 +2018,9 @@ Index: gdb-7.6.1/gdb/f-valprint.c
  		     embedded_offset + offset,
 Index: gdb-7.6.1/gdb/findvar.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/findvar.c	2013-08-30 21:54:18.744367541 +0200
-+++ gdb-7.6.1/gdb/findvar.c	2013-08-30 21:54:20.462368193 +0200
-@@ -644,7 +644,7 @@ default_value_from_register (struct type
+--- gdb-7.6.1.orig/gdb/findvar.c	2016-03-13 22:01:55.862942458 +0100
++++ gdb-7.6.1/gdb/findvar.c	2016-03-13 22:01:57.825956552 +0100
+@@ -644,7 +644,7 @@
  			     struct frame_info *frame)
  {
    struct gdbarch *gdbarch = get_frame_arch (frame);
@@ -2029,7 +2029,7 @@ Index: gdb-7.6.1/gdb/findvar.c
    struct value *value = allocate_value (type);
  
    VALUE_LVAL (value) = lval_register;
-@@ -677,10 +677,10 @@ void
+@@ -677,10 +677,10 @@
  read_frame_register_value (struct value *value, struct frame_info *frame)
  {
    struct gdbarch *gdbarch = get_frame_arch (frame);
@@ -2043,7 +2043,7 @@ Index: gdb-7.6.1/gdb/findvar.c
  
    gdb_assert (VALUE_LVAL (value) == lval_register);
  
-@@ -695,7 +695,7 @@ read_frame_register_value (struct value
+@@ -695,7 +695,7 @@
    while (len > 0)
      {
        struct value *regval = get_frame_register_value (frame, regnum);
@@ -2054,9 +2054,9 @@ Index: gdb-7.6.1/gdb/findvar.c
  	{
 Index: gdb-7.6.1/gdb/frame.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/frame.c	2013-08-30 21:54:18.744367541 +0200
-+++ gdb-7.6.1/gdb/frame.c	2013-08-30 21:54:20.462368193 +0200
-@@ -1113,7 +1113,7 @@ deprecated_frame_register_read (struct f
+--- gdb-7.6.1.orig/gdb/frame.c	2013-02-16 09:57:48.000000000 +0100
++++ gdb-7.6.1/gdb/frame.c	2016-03-13 22:29:06.551640469 +0100
+@@ -1113,7 +1113,7 @@
  
  int
  get_frame_register_bytes (struct frame_info *frame, int regnum,
@@ -2065,7 +2065,7 @@ Index: gdb-7.6.1/gdb/frame.c
  			  int *optimizedp, int *unavailablep)
  {
    struct gdbarch *gdbarch = get_frame_arch (frame);
-@@ -1142,7 +1142,7 @@ get_frame_register_bytes (struct frame_i
+@@ -1142,7 +1142,7 @@
      }
    if (len > maxsize)
      error (_("Bad debug information detected: "
@@ -2076,9 +2076,9 @@ Index: gdb-7.6.1/gdb/frame.c
    while (len > 0)
 Index: gdb-7.6.1/gdb/frame.h
 ===================================================================
---- gdb-7.6.1.orig/gdb/frame.h	2013-08-30 21:54:18.745367541 +0200
-+++ gdb-7.6.1/gdb/frame.h	2013-08-30 21:54:20.462368193 +0200
-@@ -532,7 +532,7 @@ extern void put_frame_register (struct f
+--- gdb-7.6.1.orig/gdb/frame.h	2013-08-14 13:53:11.000000000 +0200
++++ gdb-7.6.1/gdb/frame.h	2016-03-13 22:29:06.407639441 +0100
+@@ -532,7 +532,7 @@
     contents are optimized out or unavailable, set *OPTIMIZEDP,
     *UNAVAILABLEP accordingly.  */
  extern int get_frame_register_bytes (struct frame_info *frame, int regnum,
@@ -2089,9 +2089,9 @@ Index: gdb-7.6.1/gdb/frame.h
  
 Index: gdb-7.6.1/gdb/gdbtypes.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/gdbtypes.c	2013-08-30 21:54:18.746367542 +0200
-+++ gdb-7.6.1/gdb/gdbtypes.c	2013-08-30 21:54:20.463368193 +0200
-@@ -2090,7 +2090,7 @@ allocate_gnat_aux_type (struct type *typ
+--- gdb-7.6.1.orig/gdb/gdbtypes.c	2016-03-13 22:01:55.863942465 +0100
++++ gdb-7.6.1/gdb/gdbtypes.c	2016-03-13 22:29:08.834656773 +0100
+@@ -2090,7 +2090,7 @@
     least as long as OBJFILE.  */
  
  struct type *
@@ -2100,7 +2100,7 @@ Index: gdb-7.6.1/gdb/gdbtypes.c
  	   const char *name, struct objfile *objfile)
  {
    struct type *type;
-@@ -2321,8 +2321,8 @@ is_public_ancestor (struct type *base, s
+@@ -2321,8 +2321,8 @@
  
  static int
  is_unique_ancestor_worker (struct type *base, struct type *dclass,
@@ -2111,7 +2111,7 @@ Index: gdb-7.6.1/gdb/gdbtypes.c
  			   CORE_ADDR address, struct value *val)
  {
    int i, count = 0;
-@@ -2333,7 +2333,7 @@ is_unique_ancestor_worker (struct type *
+@@ -2333,7 +2333,7 @@
    for (i = 0; i < TYPE_N_BASECLASSES (dclass) && count < 2; ++i)
      {
        struct type *iter;
@@ -2120,7 +2120,7 @@ Index: gdb-7.6.1/gdb/gdbtypes.c
  
        iter = check_typedef (TYPE_BASECLASS (dclass, i));
  
-@@ -2374,7 +2374,7 @@ is_unique_ancestor_worker (struct type *
+@@ -2374,7 +2374,7 @@
  int
  is_unique_ancestor (struct type *base, struct value *val)
  {
@@ -2129,7 +2129,7 @@ Index: gdb-7.6.1/gdb/gdbtypes.c
  
    return is_unique_ancestor_worker (base, value_type (val), &offset,
  				    value_contents_for_printing (val),
-@@ -3283,7 +3283,7 @@ recursive_dump_type (struct type *type,
+@@ -3283,7 +3283,7 @@
        break;
      }
    puts_filtered ("\n");
@@ -2138,7 +2138,7 @@ Index: gdb-7.6.1/gdb/gdbtypes.c
    if (TYPE_OBJFILE_OWNED (type))
      {
        printfi_filtered (spaces, "objfile ");
-@@ -3407,8 +3407,8 @@ recursive_dump_type (struct type *type,
+@@ -3407,8 +3407,8 @@
  			  idx, plongest (TYPE_FIELD_ENUMVAL (type, idx)));
        else
  	printfi_filtered (spaces + 2,
@@ -2149,7 +2149,7 @@ Index: gdb-7.6.1/gdb/gdbtypes.c
  			  TYPE_FIELD_BITSIZE (type, idx));
        gdb_print_host_address (TYPE_FIELD_TYPE (type, idx), gdb_stdout);
        printf_filtered (" name '%s' (",
-@@ -3922,7 +3922,7 @@ copy_type (const struct type *type)
+@@ -3922,7 +3922,7 @@
  
  struct type *
  arch_type (struct gdbarch *gdbarch,
@@ -2160,9 +2160,9 @@ Index: gdb-7.6.1/gdb/gdbtypes.c
  
 Index: gdb-7.6.1/gdb/gdbtypes.h
 ===================================================================
---- gdb-7.6.1.orig/gdb/gdbtypes.h	2013-08-30 21:54:18.747367542 +0200
-+++ gdb-7.6.1/gdb/gdbtypes.h	2013-08-30 21:54:20.463368193 +0200
-@@ -606,7 +606,7 @@ struct main_type
+--- gdb-7.6.1.orig/gdb/gdbtypes.h	2016-03-13 22:01:57.179951914 +0100
++++ gdb-7.6.1/gdb/gdbtypes.h	2016-03-13 22:01:57.828956573 +0100
+@@ -606,7 +606,7 @@
  	   gdbarch_bits_big_endian=0 targets, it is the bit offset to
  	   the LSB.  */
  
@@ -2171,7 +2171,7 @@ Index: gdb-7.6.1/gdb/gdbtypes.h
  
  	/* Enum value.  */
  	LONGEST enumval;
-@@ -798,7 +798,7 @@ struct type
+@@ -798,7 +798,7 @@
       HOST_CHAR_BIT.  However, this would still fail to address
       machines based on a ternary or decimal representation.  */
    
@@ -2180,7 +2180,7 @@ Index: gdb-7.6.1/gdb/gdbtypes.h
  
    /* Core type, shared by a group of qualified types.  */
    struct main_type *main_type;
-@@ -1542,11 +1542,12 @@ extern struct type *alloc_type_copy (con
+@@ -1542,11 +1542,12 @@
  extern struct gdbarch *get_type_arch (const struct type *);
  
  /* Helper function to construct objfile-owned types.  */
@@ -2197,9 +2197,9 @@ Index: gdb-7.6.1/gdb/gdbtypes.h
  extern struct type *arch_boolean_type (struct gdbarch *, int, int, char *);
 Index: gdb-7.6.1/gdb/gnu-v2-abi.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/gnu-v2-abi.c	2013-08-30 21:54:18.747367542 +0200
-+++ gdb-7.6.1/gdb/gnu-v2-abi.c	2013-08-30 21:54:20.464368193 +0200
-@@ -85,7 +85,7 @@ gnuv2_is_operator_name (const char *name
+--- gdb-7.6.1.orig/gdb/gnu-v2-abi.c	2013-01-21 18:29:39.000000000 +0100
++++ gdb-7.6.1/gdb/gnu-v2-abi.c	2016-03-13 22:01:57.828956573 +0100
+@@ -85,7 +85,7 @@
     TYPE is the type in which F is located.  */
  static struct value *
  gnuv2_virtual_fn_field (struct value **arg1p, struct fn_field * f, int j,
@@ -2208,7 +2208,7 @@ Index: gdb-7.6.1/gdb/gnu-v2-abi.c
  {
    struct value *arg1 = *arg1p;
    struct type *type1 = check_typedef (value_type (arg1));
-@@ -186,7 +186,8 @@ gnuv2_virtual_fn_field (struct value **a
+@@ -186,7 +186,8 @@
  
  
  static struct type *
@@ -2218,7 +2218,7 @@ Index: gdb-7.6.1/gdb/gnu-v2-abi.c
  {
    struct type *known_type;
    struct type *rtti_type;
-@@ -341,9 +342,9 @@ vb_match (struct type *type, int index,
+@@ -341,9 +342,9 @@
     target).  The result is the offset of the baseclass value relative
     to (the address of)(ARG) + OFFSET.  */
  
@@ -2230,7 +2230,7 @@ Index: gdb-7.6.1/gdb/gnu-v2-abi.c
  			CORE_ADDR address, const struct value *val)
  {
    struct type *basetype = TYPE_BASECLASS (type, index);
-@@ -361,8 +362,8 @@ gnuv2_baseclass_offset (struct type *typ
+@@ -361,8 +362,8 @@
  	  if (vb_match (type, i, basetype))
  	    {
  	      struct type *field_type;
@@ -2241,7 +2241,7 @@ Index: gdb-7.6.1/gdb/gnu-v2-abi.c
  	      CORE_ADDR addr;
  
  	      field_type = check_typedef (TYPE_FIELD_TYPE (type, i));
-@@ -386,7 +387,7 @@ gnuv2_baseclass_offset (struct type *typ
+@@ -386,7 +387,7 @@
  	  /* Don't go through baseclass_offset, as that wraps
  	     exceptions, thus, inner exceptions would be wrapped more
  	     than once.  */
@@ -2252,9 +2252,9 @@ Index: gdb-7.6.1/gdb/gnu-v2-abi.c
  
 Index: gdb-7.6.1/gdb/gnu-v3-abi.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/gnu-v3-abi.c	2013-08-30 21:54:18.747367542 +0200
-+++ gdb-7.6.1/gdb/gnu-v3-abi.c	2013-08-30 21:54:20.464368193 +0200
-@@ -106,7 +106,7 @@ build_gdb_vtable_type (struct gdbarch *a
+--- gdb-7.6.1.orig/gdb/gnu-v3-abi.c	2013-01-31 19:37:37.000000000 +0100
++++ gdb-7.6.1/gdb/gnu-v3-abi.c	2016-03-13 22:01:57.828956573 +0100
+@@ -106,7 +106,7 @@
  {
    struct type *t;
    struct field *field_list, *field;
@@ -2263,7 +2263,7 @@ Index: gdb-7.6.1/gdb/gnu-v3-abi.c
  
    struct type *void_ptr_type
      = builtin_type (arch)->builtin_data_ptr;
-@@ -182,7 +182,7 @@ vtable_ptrdiff_type (struct gdbarch *gdb
+@@ -182,7 +182,7 @@
  /* Return the offset from the start of the imaginary `struct
     gdb_gnu_v3_abi_vtable' object to the vtable's "address point"
     (i.e., where objects' virtual table pointers point).  */
@@ -2272,7 +2272,7 @@ Index: gdb-7.6.1/gdb/gnu-v3-abi.c
  vtable_address_point_offset (struct gdbarch *gdbarch)
  {
    struct type *vtable_type = gdbarch_data (gdbarch, vtable_type_gdbarch_data);
-@@ -273,7 +273,7 @@ gnuv3_get_vtable (struct gdbarch *gdbarc
+@@ -273,7 +273,7 @@
  
  static struct type *
  gnuv3_rtti_type (struct value *value,
@@ -2281,7 +2281,7 @@ Index: gdb-7.6.1/gdb/gnu-v3-abi.c
  {
    struct gdbarch *gdbarch;
    struct type *values_type = check_typedef (value_type (value));
-@@ -385,7 +385,7 @@ gnuv3_get_virtual_fn (struct gdbarch *gd
+@@ -385,7 +385,7 @@
  static struct value *
  gnuv3_virtual_fn_field (struct value **value_p,
                          struct fn_field *f, int j,
@@ -2290,7 +2290,7 @@ Index: gdb-7.6.1/gdb/gnu-v3-abi.c
  {
    struct type *values_type = check_typedef (value_type (*value_p));
    struct gdbarch *gdbarch;
-@@ -415,16 +415,16 @@ gnuv3_virtual_fn_field (struct value **v
+@@ -415,16 +415,16 @@
  
     -1 is returned on error.  */
  
@@ -2310,7 +2310,7 @@ Index: gdb-7.6.1/gdb/gnu-v3-abi.c
  
    /* Determine architecture.  */
    gdbarch = get_type_arch (type);
-@@ -448,7 +448,7 @@ gnuv3_baseclass_offset (struct type *typ
+@@ -448,7 +448,7 @@
    cur_base_offset = cur_base_offset + vtable_address_point_offset (gdbarch);
    if ((- cur_base_offset) % TYPE_LENGTH (ptr_type) != 0)
      error (_("Misaligned vbase offset."));
@@ -2319,7 +2319,7 @@ Index: gdb-7.6.1/gdb/gnu-v3-abi.c
  
    vtable = gnuv3_get_vtable (gdbarch, type, address + embedded_offset);
    gdb_assert (vtable != NULL);
-@@ -492,7 +492,7 @@ gnuv3_find_method_in (struct type *domai
+@@ -492,7 +492,7 @@
       we're out of luck.  */
    for (i = 0; i < TYPE_N_BASECLASSES (domain); i++)
      {
@@ -2330,9 +2330,9 @@ Index: gdb-7.6.1/gdb/gnu-v3-abi.c
        if (BASETYPE_VIA_VIRTUAL (domain, i))
 Index: gdb-7.6.1/gdb/go-lang.h
 ===================================================================
---- gdb-7.6.1.orig/gdb/go-lang.h	2013-08-30 21:54:18.748367542 +0200
-+++ gdb-7.6.1/gdb/go-lang.h	2013-08-30 21:54:20.464368193 +0200
-@@ -83,7 +83,7 @@ extern void go_print_type (struct type *
+--- gdb-7.6.1.orig/gdb/go-lang.h	2013-01-01 07:32:44.000000000 +0100
++++ gdb-7.6.1/gdb/go-lang.h	2016-03-13 22:01:57.828956573 +0100
+@@ -83,7 +83,7 @@
  /* Defined in go-valprint.c.  */
  
  extern void go_val_print (struct type *type, const gdb_byte *valaddr,
@@ -2343,8 +2343,8 @@ Index: gdb-7.6.1/gdb/go-lang.h
  			  const struct value_print_options *options);
 Index: gdb-7.6.1/gdb/go-valprint.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/go-valprint.c	2013-08-30 21:54:18.748367542 +0200
-+++ gdb-7.6.1/gdb/go-valprint.c	2013-08-30 21:54:20.464368193 +0200
+--- gdb-7.6.1.orig/gdb/go-valprint.c	2013-01-01 07:32:44.000000000 +0100
++++ gdb-7.6.1/gdb/go-valprint.c	2016-03-13 22:01:57.829956580 +0100
 @@ -37,7 +37,7 @@
  
  static void
@@ -2354,7 +2354,7 @@ Index: gdb-7.6.1/gdb/go-valprint.c
  		 struct ui_file *stream, int recurse,
  		 const struct value *val,
  		 const struct value_print_options *options)
-@@ -86,9 +86,9 @@ print_go_string (struct type *type, cons
+@@ -86,9 +86,9 @@
  /* Implements the la_val_print routine for language Go.  */
  
  void
@@ -2369,9 +2369,9 @@ Index: gdb-7.6.1/gdb/go-valprint.c
    CHECK_TYPEDEF (type);
 Index: gdb-7.6.1/gdb/i386-nat.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/i386-nat.c	2013-08-30 21:54:18.748367542 +0200
-+++ gdb-7.6.1/gdb/i386-nat.c	2013-08-30 21:54:20.465368194 +0200
-@@ -290,7 +290,7 @@ static int i386_remove_aligned_watchpoin
+--- gdb-7.6.1.orig/gdb/i386-nat.c	2013-02-13 15:59:49.000000000 +0100
++++ gdb-7.6.1/gdb/i386-nat.c	2016-03-13 22:29:09.740663243 +0100
+@@ -290,7 +290,7 @@
     valid value, bombs through internal_error.  */
  static int i386_handle_nonaligned_watchpoint (struct i386_debug_reg_state *state,
  					      i386_wp_op_t what,
@@ -2380,7 +2380,7 @@ Index: gdb-7.6.1/gdb/i386-nat.c
  					      enum target_hw_bp_type type);
  
  /* Implementation.  */
-@@ -501,8 +501,8 @@ i386_remove_aligned_watchpoint (struct i
+@@ -501,8 +501,8 @@
  
  static int
  i386_handle_nonaligned_watchpoint (struct i386_debug_reg_state *state,
@@ -2391,7 +2391,7 @@ Index: gdb-7.6.1/gdb/i386-nat.c
  {
    int retval = 0;
    int max_wp_len = TARGET_HAS_DR_LEN_8 ? 8 : 4;
-@@ -662,7 +662,7 @@ i386_remove_watchpoint (CORE_ADDR addr,
+@@ -662,7 +662,7 @@
     address ADDR and whose length is LEN bytes.  */
  
  static int
@@ -2402,9 +2402,9 @@ Index: gdb-7.6.1/gdb/i386-nat.c
      = i386_debug_reg_state (ptid_get_pid (inferior_ptid));
 Index: gdb-7.6.1/gdb/inf-ttrace.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/inf-ttrace.c	2013-08-30 21:54:18.748367542 +0200
-+++ gdb-7.6.1/gdb/inf-ttrace.c	2013-08-30 21:54:20.465368194 +0200
-@@ -364,7 +364,7 @@ inf_ttrace_can_use_hw_breakpoint (int ty
+--- gdb-7.6.1.orig/gdb/inf-ttrace.c	2013-01-01 07:32:45.000000000 +0100
++++ gdb-7.6.1/gdb/inf-ttrace.c	2016-03-13 22:29:09.740663243 +0100
+@@ -364,7 +364,7 @@
  }
  
  static int
@@ -2415,9 +2415,9 @@ Index: gdb-7.6.1/gdb/inf-ttrace.c
  }
 Index: gdb-7.6.1/gdb/jv-lang.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/jv-lang.c	2013-08-30 21:54:18.749367543 +0200
-+++ gdb-7.6.1/gdb/jv-lang.c	2013-08-30 21:54:20.465368194 +0200
-@@ -437,7 +437,7 @@ java_link_class_type (struct gdbarch *gd
+--- gdb-7.6.1.orig/gdb/jv-lang.c	2016-03-13 22:01:57.180951921 +0100
++++ gdb-7.6.1/gdb/jv-lang.c	2016-03-13 22:01:57.830956588 +0100
+@@ -437,7 +437,7 @@
    for (i = TYPE_N_BASECLASSES (type); i < nfields; i++)
      {
        int accflags;
@@ -2426,7 +2426,7 @@ Index: gdb-7.6.1/gdb/jv-lang.c
  
        if (fields == NULL)
  	{
-@@ -887,7 +887,7 @@ java_printchar (int c, struct type *type
+@@ -887,7 +887,7 @@
  static void
  java_printstr (struct ui_file *stream, struct type *type,
  	       const gdb_byte *string,
@@ -2437,9 +2437,9 @@ Index: gdb-7.6.1/gdb/jv-lang.c
    const char *type_encoding = java_get_encoding (type);
 Index: gdb-7.6.1/gdb/jv-lang.h
 ===================================================================
---- gdb-7.6.1.orig/gdb/jv-lang.h	2013-08-30 21:54:18.749367543 +0200
-+++ gdb-7.6.1/gdb/jv-lang.h	2013-08-30 21:54:20.465368194 +0200
-@@ -42,8 +42,8 @@ struct builtin_java_type
+--- gdb-7.6.1.orig/gdb/jv-lang.h	2013-01-01 07:32:46.000000000 +0100
++++ gdb-7.6.1/gdb/jv-lang.h	2016-03-13 22:01:57.830956588 +0100
+@@ -42,8 +42,8 @@
  
  extern const struct builtin_java_type *builtin_java_type (struct gdbarch *);
  
@@ -2452,9 +2452,9 @@ Index: gdb-7.6.1/gdb/jv-lang.h
  
 Index: gdb-7.6.1/gdb/jv-valprint.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/jv-valprint.c	2013-08-30 21:54:18.749367543 +0200
-+++ gdb-7.6.1/gdb/jv-valprint.c	2013-08-30 21:54:20.466368194 +0200
-@@ -266,7 +266,7 @@ java_value_print (struct value *val, str
+--- gdb-7.6.1.orig/gdb/jv-valprint.c	2013-01-31 19:37:37.000000000 +0100
++++ gdb-7.6.1/gdb/jv-valprint.c	2016-03-13 22:01:57.830956588 +0100
+@@ -266,7 +266,7 @@
  
  static void
  java_print_value_fields (struct type *type, const gdb_byte *valaddr,
@@ -2463,7 +2463,7 @@ Index: gdb-7.6.1/gdb/jv-valprint.c
  			 CORE_ADDR address, struct ui_file *stream,
  			 int recurse,
  			 const struct value *val,
-@@ -465,7 +465,7 @@ java_print_value_fields (struct type *ty
+@@ -465,7 +465,7 @@
  
  void
  java_val_print (struct type *type, const gdb_byte *valaddr,
@@ -2474,9 +2474,9 @@ Index: gdb-7.6.1/gdb/jv-valprint.c
  		const struct value_print_options *options)
 Index: gdb-7.6.1/gdb/language.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/language.c	2013-08-30 21:54:18.749367543 +0200
-+++ gdb-7.6.1/gdb/language.c	2013-08-30 21:54:20.466368194 +0200
-@@ -720,7 +720,7 @@ unk_lang_printchar (int c, struct type *
+--- gdb-7.6.1.orig/gdb/language.c	2013-01-01 07:32:46.000000000 +0100
++++ gdb-7.6.1/gdb/language.c	2016-03-13 22:01:57.830956588 +0100
+@@ -720,7 +720,7 @@
  
  static void
  unk_lang_printstr (struct ui_file *stream, struct type *type,
@@ -2485,7 +2485,7 @@ Index: gdb-7.6.1/gdb/language.c
  		   const char *encoding, int force_ellipses,
  		   const struct value_print_options *options)
  {
-@@ -739,7 +739,7 @@ unk_lang_print_type (struct type *type,
+@@ -739,7 +739,7 @@
  
  static void
  unk_lang_val_print (struct type *type, const gdb_byte *valaddr,
@@ -2496,9 +2496,9 @@ Index: gdb-7.6.1/gdb/language.c
  		    const struct value_print_options *options)
 Index: gdb-7.6.1/gdb/language.h
 ===================================================================
---- gdb-7.6.1.orig/gdb/language.h	2013-08-30 21:54:18.750367543 +0200
-+++ gdb-7.6.1/gdb/language.h	2013-08-30 21:54:20.466368194 +0200
-@@ -175,7 +175,7 @@ struct language_defn
+--- gdb-7.6.1.orig/gdb/language.h	2013-03-05 22:15:34.000000000 +0100
++++ gdb-7.6.1/gdb/language.h	2016-03-13 22:01:57.831956595 +0100
+@@ -175,7 +175,7 @@
  			  struct ui_file * stream);
  
      void (*la_printstr) (struct ui_file * stream, struct type *elttype,
@@ -2507,7 +2507,7 @@ Index: gdb-7.6.1/gdb/language.h
  			 const char *encoding, int force_ellipses,
  			 const struct value_print_options *);
  
-@@ -217,7 +217,7 @@ struct language_defn
+@@ -217,7 +217,7 @@
  
      void (*la_val_print) (struct type *type,
  			  const gdb_byte *contents,
@@ -2518,9 +2518,9 @@ Index: gdb-7.6.1/gdb/language.h
  			  const struct value_print_options *options);
 Index: gdb-7.6.1/gdb/m2-lang.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/m2-lang.c	2013-08-30 21:54:18.750367543 +0200
-+++ gdb-7.6.1/gdb/m2-lang.c	2013-08-30 21:54:20.466368194 +0200
-@@ -103,10 +103,10 @@ m2_printchar (int c, struct type *type,
+--- gdb-7.6.1.orig/gdb/m2-lang.c	2013-01-07 17:40:36.000000000 +0100
++++ gdb-7.6.1/gdb/m2-lang.c	2016-03-13 22:01:57.831956595 +0100
+@@ -103,10 +103,10 @@
  
  static void
  m2_printstr (struct ui_file *stream, struct type *type, const gdb_byte *string,
@@ -2533,7 +2533,7 @@ Index: gdb-7.6.1/gdb/m2-lang.c
    unsigned int things_printed = 0;
    int in_quotes = 0;
    int need_comma = 0;
-@@ -121,9 +121,9 @@ m2_printstr (struct ui_file *stream, str
+@@ -121,9 +121,9 @@
      {
        /* Position of the character we are examining
           to see whether it is repeated.  */
@@ -2545,7 +2545,7 @@ Index: gdb-7.6.1/gdb/m2-lang.c
  
        QUIT;
  
-@@ -149,7 +149,7 @@ m2_printstr (struct ui_file *stream, str
+@@ -149,7 +149,7 @@
  	      in_quotes = 0;
  	    }
  	  m2_printchar (string[i], type, stream);
@@ -2556,9 +2556,9 @@ Index: gdb-7.6.1/gdb/m2-lang.c
  	  need_comma = 1;
 Index: gdb-7.6.1/gdb/m2-lang.h
 ===================================================================
---- gdb-7.6.1.orig/gdb/m2-lang.h	2013-08-30 21:54:18.750367543 +0200
-+++ gdb-7.6.1/gdb/m2-lang.h	2013-08-30 21:54:20.466368194 +0200
-@@ -33,7 +33,7 @@ extern void m2_print_typedef (struct typ
+--- gdb-7.6.1.orig/gdb/m2-lang.h	2013-01-01 07:32:46.000000000 +0100
++++ gdb-7.6.1/gdb/m2-lang.h	2016-03-13 22:01:57.831956595 +0100
+@@ -33,7 +33,7 @@
  extern int m2_is_long_set (struct type *type);
  extern int m2_is_unbounded_array (struct type *type);
  
@@ -2569,9 +2569,9 @@ Index: gdb-7.6.1/gdb/m2-lang.h
  			  const struct value_print_options *);
 Index: gdb-7.6.1/gdb/m2-typeprint.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/m2-typeprint.c	2013-08-30 21:54:18.750367543 +0200
-+++ gdb-7.6.1/gdb/m2-typeprint.c	2013-08-30 21:54:20.466368194 +0200
-@@ -233,9 +233,12 @@ static void m2_array (struct type *type,
+--- gdb-7.6.1.orig/gdb/m2-typeprint.c	2013-01-31 19:37:37.000000000 +0100
++++ gdb-7.6.1/gdb/m2-typeprint.c	2016-03-13 22:01:57.831956595 +0100
+@@ -233,9 +233,12 @@
  	  m2_print_bounds (TYPE_INDEX_TYPE (type), stream, show, -1, 1);
  	}
        else
@@ -2589,9 +2589,9 @@ Index: gdb-7.6.1/gdb/m2-typeprint.c
    m2_print_type (TYPE_TARGET_TYPE (type), "", stream, show, level, flags);
 Index: gdb-7.6.1/gdb/m2-valprint.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/m2-valprint.c	2013-08-30 21:54:18.751367544 +0200
-+++ gdb-7.6.1/gdb/m2-valprint.c	2013-08-30 21:54:20.467368194 +0200
-@@ -35,7 +35,7 @@ static int print_unpacked_pointer (struc
+--- gdb-7.6.1.orig/gdb/m2-valprint.c	2013-01-01 07:32:46.000000000 +0100
++++ gdb-7.6.1/gdb/m2-valprint.c	2016-03-13 22:01:57.832956602 +0100
+@@ -35,7 +35,7 @@
  				   struct ui_file *stream);
  static void
  m2_print_array_contents (struct type *type, const gdb_byte *valaddr,
@@ -2600,7 +2600,7 @@ Index: gdb-7.6.1/gdb/m2-valprint.c
  			 struct ui_file *stream, int recurse,
  			 const struct value *val,
  			 const struct value_print_options *options,
-@@ -67,7 +67,7 @@ get_long_set_bounds (struct type *type,
+@@ -67,7 +67,7 @@
  
  static void
  m2_print_long_set (struct type *type, const gdb_byte *valaddr,
@@ -2609,7 +2609,7 @@ Index: gdb-7.6.1/gdb/m2-valprint.c
  		   struct ui_file *stream)
  {
    int empty_set        = 1;
-@@ -158,7 +158,7 @@ m2_print_long_set (struct type *type, co
+@@ -158,7 +158,7 @@
  
  static void
  m2_print_unbounded_array (struct type *type, const gdb_byte *valaddr,
@@ -2618,7 +2618,7 @@ Index: gdb-7.6.1/gdb/m2-valprint.c
  			  struct ui_file *stream, int recurse,
  			  const struct value_print_options *options)
  {
-@@ -262,7 +262,7 @@ print_variable_at_address (struct type *
+@@ -262,7 +262,7 @@
  
  static void
  m2_print_array_contents (struct type *type, const gdb_byte *valaddr,
@@ -2627,7 +2627,7 @@ Index: gdb-7.6.1/gdb/m2-valprint.c
  			 struct ui_file *stream, int recurse,
  			 const struct value *val,
  			 const struct value_print_options *options,
-@@ -308,14 +308,15 @@ static const struct generic_val_print_de
+@@ -308,14 +308,15 @@
     function; they are identical.  */
  
  void
@@ -2647,7 +2647,7 @@ Index: gdb-7.6.1/gdb/m2-valprint.c
    struct type *elttype;
    CORE_ADDR addr;
  
-@@ -340,7 +341,7 @@ m2_val_print (struct type *type, const g
+@@ -340,7 +341,7 @@
  	         elements up to it.  */
  	      if (options->stop_print_at_null)
  		{
@@ -2658,8 +2658,8 @@ Index: gdb-7.6.1/gdb/m2-valprint.c
  		  for (temp_len = 0;
 Index: gdb-7.6.1/gdb/memrange.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/memrange.c	2013-08-30 21:54:18.751367544 +0200
-+++ gdb-7.6.1/gdb/memrange.c	2013-08-30 21:54:20.467368194 +0200
+--- gdb-7.6.1.orig/gdb/memrange.c	2013-01-01 07:32:47.000000000 +0100
++++ gdb-7.6.1/gdb/memrange.c	2016-03-13 22:01:57.832956602 +0100
 @@ -21,8 +21,8 @@
  #include "memrange.h"
  
@@ -2673,9 +2673,9 @@ Index: gdb-7.6.1/gdb/memrange.c
  
 Index: gdb-7.6.1/gdb/memrange.h
 ===================================================================
---- gdb-7.6.1.orig/gdb/memrange.h	2013-08-30 21:54:18.751367544 +0200
-+++ gdb-7.6.1/gdb/memrange.h	2013-08-30 21:54:20.467368194 +0200
-@@ -30,7 +30,7 @@ struct mem_range
+--- gdb-7.6.1.orig/gdb/memrange.h	2013-01-01 07:32:47.000000000 +0100
++++ gdb-7.6.1/gdb/memrange.h	2016-03-13 22:01:57.832956602 +0100
+@@ -30,7 +30,7 @@
    CORE_ADDR start;
  
    /* Length of the range.  */
@@ -2684,7 +2684,7 @@ Index: gdb-7.6.1/gdb/memrange.h
  };
  
  typedef struct mem_range mem_range_s;
-@@ -40,8 +40,8 @@ DEF_VEC_O(mem_range_s);
+@@ -40,8 +40,8 @@
  /* Returns true if the ranges defined by [start1, start1+len1) and
     [start2, start2+len2) overlap.  */
  
@@ -2697,9 +2697,9 @@ Index: gdb-7.6.1/gdb/memrange.h
     overlapping ranges.  */
 Index: gdb-7.6.1/gdb/mips-linux-nat.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/mips-linux-nat.c	2013-08-30 21:54:18.751367544 +0200
-+++ gdb-7.6.1/gdb/mips-linux-nat.c	2013-08-30 21:54:20.467368194 +0200
-@@ -938,7 +938,7 @@ try_one_watch (struct pt_watch_regs *reg
+--- gdb-7.6.1.orig/gdb/mips-linux-nat.c	2013-02-19 08:50:30.000000000 +0100
++++ gdb-7.6.1/gdb/mips-linux-nat.c	2016-03-13 22:29:09.740663243 +0100
+@@ -938,7 +938,7 @@
     the specified region can be covered by the watch registers.  */
  
  static int
@@ -2710,9 +2710,9 @@ Index: gdb-7.6.1/gdb/mips-linux-nat.c
    int i;
 Index: gdb-7.6.1/gdb/opencl-lang.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/opencl-lang.c	2013-08-30 21:54:18.752367544 +0200
-+++ gdb-7.6.1/gdb/opencl-lang.c	2013-08-30 21:54:20.468368195 +0200
-@@ -80,11 +80,11 @@ builtin_opencl_type (struct gdbarch *gdb
+--- gdb-7.6.1.orig/gdb/opencl-lang.c	2013-01-25 18:16:40.000000000 +0100
++++ gdb-7.6.1/gdb/opencl-lang.c	2016-03-13 22:01:57.833956609 +0100
+@@ -80,11 +80,11 @@
  
  static struct type *
  lookup_opencl_vector_type (struct gdbarch *gdbarch, enum type_code code,
@@ -2726,7 +2726,7 @@ Index: gdb-7.6.1/gdb/opencl-lang.c
    struct type *type = NULL;
    struct type **types = builtin_opencl_type (gdbarch);
  
-@@ -174,9 +174,9 @@ lval_func_read (struct value *v)
+@@ -174,9 +174,9 @@
    struct lval_closure *c = (struct lval_closure *) value_computed_closure (v);
    struct type *type = check_typedef (value_type (v));
    struct type *eltype = TYPE_TARGET_TYPE (check_typedef (value_type (c->val)));
@@ -2739,7 +2739,7 @@ Index: gdb-7.6.1/gdb/opencl-lang.c
    LONGEST lowb = 0;
    LONGEST highb = 0;
  
-@@ -203,9 +203,9 @@ lval_func_write (struct value *v, struct
+@@ -203,9 +203,9 @@
    struct lval_closure *c = (struct lval_closure *) value_computed_closure (v);
    struct type *type = check_typedef (value_type (v));
    struct type *eltype = TYPE_TARGET_TYPE (check_typedef (value_type (c->val)));
@@ -2752,7 +2752,7 @@ Index: gdb-7.6.1/gdb/opencl-lang.c
    LONGEST lowb = 0;
    LONGEST highb = 0;
  
-@@ -243,17 +243,18 @@ lval_func_write (struct value *v, struct
+@@ -243,17 +243,18 @@
  /* Return nonzero if all bits in V within OFFSET and LENGTH are valid.  */
  
  static int
@@ -2779,7 +2779,7 @@ Index: gdb-7.6.1/gdb/opencl-lang.c
  
    if (endrest)
      end++;
-@@ -263,8 +264,8 @@ lval_func_check_validity (const struct v
+@@ -263,8 +264,8 @@
  
    for (i = start; i < end; i++)
      {
@@ -2790,7 +2790,7 @@ Index: gdb-7.6.1/gdb/opencl-lang.c
  
        if (!value_bits_valid (c->val, c->indices[i] * elsize + comp_offset,
  			     comp_length))
-@@ -281,8 +282,8 @@ lval_func_check_any_valid (const struct
+@@ -281,8 +282,8 @@
  {
    struct lval_closure *c = (struct lval_closure *) value_computed_closure (v);
    /* Size of the target type in bits.  */
@@ -2801,7 +2801,7 @@ Index: gdb-7.6.1/gdb/opencl-lang.c
    int i;
  
    for (i = 0; i < c->n; i++)
-@@ -297,17 +298,17 @@ lval_func_check_any_valid (const struct
+@@ -297,17 +298,17 @@
  
  static int
  lval_func_check_synthetic_pointer (const struct value *v,
@@ -2827,7 +2827,7 @@ Index: gdb-7.6.1/gdb/opencl-lang.c
  
    if (endrest)
      end++;
-@@ -317,8 +318,8 @@ lval_func_check_synthetic_pointer (const
+@@ -317,8 +318,8 @@
  
    for (i = start; i < end; i++)
      {
@@ -2840,9 +2840,9 @@ Index: gdb-7.6.1/gdb/opencl-lang.c
  					 c->indices[i] * elsize + comp_offset,
 Index: gdb-7.6.1/gdb/p-lang.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/p-lang.c	2013-08-30 21:54:18.752367544 +0200
-+++ gdb-7.6.1/gdb/p-lang.c	2013-08-30 21:54:20.468368195 +0200
-@@ -95,8 +95,8 @@ pascal_main_name (void)
+--- gdb-7.6.1.orig/gdb/p-lang.c	2013-01-07 17:40:36.000000000 +0100
++++ gdb-7.6.1/gdb/p-lang.c	2016-03-13 22:01:57.833956609 +0100
+@@ -95,8 +95,8 @@
     are not multiple of TARGET_CHAR_BIT then the results are wrong
     but this does not happen for Free Pascal nor for GPC.  */
  int
@@ -2853,7 +2853,7 @@ Index: gdb-7.6.1/gdb/p-lang.c
  		       struct type **char_type,
  		       const char **arrayname)
  {
-@@ -216,12 +216,12 @@ pascal_printchar (int c, struct type *ty
+@@ -216,12 +216,12 @@
  
  void
  pascal_printstr (struct ui_file *stream, struct type *type,
@@ -2868,7 +2868,7 @@ Index: gdb-7.6.1/gdb/p-lang.c
    unsigned int things_printed = 0;
    int in_quotes = 0;
    int need_comma = 0;
-@@ -249,9 +249,9 @@ pascal_printstr (struct ui_file *stream,
+@@ -249,9 +249,9 @@
      {
        /* Position of the character we are examining
           to see whether it is repeated.  */
@@ -2880,7 +2880,7 @@ Index: gdb-7.6.1/gdb/p-lang.c
        unsigned long int current_char;
  
        QUIT;
-@@ -283,7 +283,7 @@ pascal_printstr (struct ui_file *stream,
+@@ -283,7 +283,7 @@
  	      in_quotes = 0;
  	    }
  	  pascal_printchar (current_char, type, stream);
@@ -2891,9 +2891,9 @@ Index: gdb-7.6.1/gdb/p-lang.c
  	  need_comma = 1;
 Index: gdb-7.6.1/gdb/p-lang.h
 ===================================================================
---- gdb-7.6.1.orig/gdb/p-lang.h	2013-08-30 21:54:18.752367544 +0200
-+++ gdb-7.6.1/gdb/p-lang.h	2013-08-30 21:54:20.468368195 +0200
-@@ -35,7 +35,7 @@ extern void pascal_print_type (struct ty
+--- gdb-7.6.1.orig/gdb/p-lang.h	2013-01-01 07:32:47.000000000 +0100
++++ gdb-7.6.1/gdb/p-lang.h	2016-03-13 22:01:57.833956609 +0100
+@@ -35,7 +35,7 @@
  extern void pascal_print_typedef (struct type *, struct symbol *,
  				  struct ui_file *);
  
@@ -2902,7 +2902,7 @@ Index: gdb-7.6.1/gdb/p-lang.h
  			      CORE_ADDR, struct ui_file *, int,
  			      const struct value *,
  			      const struct value_print_options *);
-@@ -49,13 +49,13 @@ extern void pascal_type_print_method_arg
+@@ -49,13 +49,13 @@
  /* These are in p-lang.c: */
  
  extern int
@@ -2918,7 +2918,7 @@ Index: gdb-7.6.1/gdb/p-lang.h
  			     const struct value_print_options *);
  
  extern struct type **const (pascal_builtin_types[]);
-@@ -71,7 +71,7 @@ extern void
+@@ -71,7 +71,7 @@
  				    const struct type_print_options *);
  
  extern void pascal_object_print_value_fields (struct type *, const gdb_byte *,
@@ -2929,9 +2929,9 @@ Index: gdb-7.6.1/gdb/p-lang.h
  					      const struct value *,
 Index: gdb-7.6.1/gdb/p-valprint.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/p-valprint.c	2013-08-30 21:54:18.753367544 +0200
-+++ gdb-7.6.1/gdb/p-valprint.c	2013-08-30 21:54:20.468368195 +0200
-@@ -58,7 +58,7 @@ static const struct generic_val_print_de
+--- gdb-7.6.1.orig/gdb/p-valprint.c	2016-03-13 22:01:55.865942480 +0100
++++ gdb-7.6.1/gdb/p-valprint.c	2016-03-13 22:29:09.785663564 +0100
+@@ -58,7 +58,7 @@
  
  void
  pascal_val_print (struct type *type, const gdb_byte *valaddr,
@@ -2940,7 +2940,7 @@ Index: gdb-7.6.1/gdb/p-valprint.c
  		  struct ui_file *stream, int recurse,
  		  const struct value *original_value,
  		  const struct value_print_options *options)
-@@ -69,8 +69,8 @@ pascal_val_print (struct type *type, con
+@@ -69,8 +69,8 @@
    unsigned len;
    LONGEST low_bound, high_bound;
    struct type *elttype;
@@ -2951,7 +2951,7 @@ Index: gdb-7.6.1/gdb/p-valprint.c
    struct type *char_type;
    CORE_ADDR addr;
    int want_space = 0;
-@@ -493,7 +493,7 @@ static void pascal_object_print_static_f
+@@ -493,7 +493,7 @@
  					      const struct value_print_options *);
  
  static void pascal_object_print_value (struct type *, const gdb_byte *,
@@ -2960,7 +2960,7 @@ Index: gdb-7.6.1/gdb/p-valprint.c
  				       CORE_ADDR, struct ui_file *, int,
  				       const struct value *,
  				       const struct value_print_options *,
-@@ -552,7 +552,7 @@ pascal_object_is_vtbl_member (struct typ
+@@ -552,7 +552,7 @@
  
  void
  pascal_object_print_value_fields (struct type *type, const gdb_byte *valaddr,
@@ -2969,7 +2969,7 @@ Index: gdb-7.6.1/gdb/p-valprint.c
  				  CORE_ADDR address, struct ui_file *stream,
  				  int recurse,
  				  const struct value *val,
-@@ -728,7 +728,7 @@ pascal_object_print_value_fields (struct
+@@ -728,7 +728,7 @@
  
  static void
  pascal_object_print_value (struct type *type, const gdb_byte *valaddr,
@@ -2978,7 +2978,7 @@ Index: gdb-7.6.1/gdb/p-valprint.c
  			   CORE_ADDR address, struct ui_file *stream,
  			   int recurse,
  			   const struct value *val,
-@@ -751,11 +751,11 @@ pascal_object_print_value (struct type *
+@@ -751,11 +751,11 @@
  
    for (i = 0; i < n_baseclasses; i++)
      {
@@ -2994,9 +2994,9 @@ Index: gdb-7.6.1/gdb/p-valprint.c
  
 Index: gdb-7.6.1/gdb/ppc-linux-nat.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/ppc-linux-nat.c	2013-08-30 21:54:18.753367544 +0200
-+++ gdb-7.6.1/gdb/ppc-linux-nat.c	2013-08-30 21:54:20.469368195 +0200
-@@ -1492,7 +1492,7 @@ ppc_linux_can_use_hw_breakpoint (int typ
+--- gdb-7.6.1.orig/gdb/ppc-linux-nat.c	2016-03-13 22:01:55.928942932 +0100
++++ gdb-7.6.1/gdb/ppc-linux-nat.c	2016-03-13 22:29:09.740663243 +0100
+@@ -1492,7 +1492,7 @@
  }
  
  static int
@@ -3007,9 +3007,9 @@ Index: gdb-7.6.1/gdb/ppc-linux-nat.c
    if (len <= 0)
 Index: gdb-7.6.1/gdb/printcmd.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/printcmd.c	2013-08-30 21:54:18.754367545 +0200
-+++ gdb-7.6.1/gdb/printcmd.c	2013-08-30 21:54:20.469368195 +0200
-@@ -290,7 +290,7 @@ print_formatted (struct value *val, int
+--- gdb-7.6.1.orig/gdb/printcmd.c	2016-03-13 22:01:56.371946113 +0100
++++ gdb-7.6.1/gdb/printcmd.c	2016-03-13 22:01:57.835956624 +0100
+@@ -290,7 +290,7 @@
  		 struct ui_file *stream)
  {
    struct type *type = check_typedef (value_type (val));
@@ -3018,7 +3018,7 @@ Index: gdb-7.6.1/gdb/printcmd.c
  
    if (VALUE_LVAL (val) == lval_memory)
      next_address = value_address (val) + len;
-@@ -368,7 +368,7 @@ print_scalar_formatted (const void *vala
+@@ -368,7 +368,7 @@
  {
    struct gdbarch *gdbarch = get_type_arch (type);
    LONGEST val_long = 0;
@@ -3029,9 +3029,9 @@ Index: gdb-7.6.1/gdb/printcmd.c
    /* String printing should go through val_print_scalar_formatted.  */
 Index: gdb-7.6.1/gdb/procfs.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/procfs.c	2013-08-30 21:54:18.755367545 +0200
-+++ gdb-7.6.1/gdb/procfs.c	2013-08-30 21:54:20.470368196 +0200
-@@ -4926,7 +4926,7 @@ procfs_remove_watchpoint (CORE_ADDR addr
+--- gdb-7.6.1.orig/gdb/procfs.c	2013-01-01 07:32:49.000000000 +0100
++++ gdb-7.6.1/gdb/procfs.c	2016-03-13 22:29:09.740663243 +0100
+@@ -4926,7 +4926,7 @@
  }
  
  static int
@@ -3042,9 +3042,9 @@ Index: gdb-7.6.1/gdb/procfs.c
       system can support "thousands" of hardware watchpoints, but gives
 Index: gdb-7.6.1/gdb/python/py-prettyprint.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/python/py-prettyprint.c	2013-08-30 21:54:18.755367545 +0200
-+++ gdb-7.6.1/gdb/python/py-prettyprint.c	2013-08-30 21:54:20.470368196 +0200
-@@ -689,7 +689,7 @@ print_children (PyObject *printer, const
+--- gdb-7.6.1.orig/gdb/python/py-prettyprint.c	2013-01-01 07:33:01.000000000 +0100
++++ gdb-7.6.1/gdb/python/py-prettyprint.c	2016-03-13 22:01:57.836956631 +0100
+@@ -689,7 +689,7 @@
  
  int
  apply_val_pretty_printer (struct type *type, const gdb_byte *valaddr,
@@ -3053,7 +3053,7 @@ Index: gdb-7.6.1/gdb/python/py-prettyprint.c
  			  struct ui_file *stream, int recurse,
  			  const struct value *val,
  			  const struct value_print_options *options,
-@@ -837,7 +837,7 @@ gdbpy_default_visualizer (PyObject *self
+@@ -837,7 +837,7 @@
  
  int
  apply_val_pretty_printer (struct type *type, const gdb_byte *valaddr,
@@ -3064,9 +3064,9 @@ Index: gdb-7.6.1/gdb/python/py-prettyprint.c
  			  const struct value_print_options *options,
 Index: gdb-7.6.1/gdb/python/python.h
 ===================================================================
---- gdb-7.6.1.orig/gdb/python/python.h	2013-08-30 21:54:18.755367545 +0200
-+++ gdb-7.6.1/gdb/python/python.h	2013-08-30 21:54:20.470368196 +0200
-@@ -37,7 +37,7 @@ void source_python_script (FILE *file, c
+--- gdb-7.6.1.orig/gdb/python/python.h	2016-03-13 22:01:55.868942501 +0100
++++ gdb-7.6.1/gdb/python/python.h	2016-03-13 22:29:06.600640819 +0100
+@@ -37,7 +37,7 @@
  void run_python_script (int argc, char **argv);
  
  int apply_val_pretty_printer (struct type *type, const gdb_byte *valaddr,
@@ -3077,9 +3077,9 @@ Index: gdb-7.6.1/gdb/python/python.h
  			      const struct value_print_options *options,
 Index: gdb-7.6.1/gdb/regcache.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/regcache.c	2013-08-30 21:54:18.756367545 +0200
-+++ gdb-7.6.1/gdb/regcache.c	2013-08-30 21:54:20.471368196 +0200
-@@ -899,7 +899,7 @@ typedef void (regcache_write_ftype) (str
+--- gdb-7.6.1.orig/gdb/regcache.c	2013-03-07 19:59:54.000000000 +0100
++++ gdb-7.6.1/gdb/regcache.c	2016-03-13 22:01:57.837956638 +0100
+@@ -899,7 +899,7 @@
  
  static enum register_status
  regcache_xfer_part (struct regcache *regcache, int regnum,
@@ -3088,7 +3088,7 @@ Index: gdb-7.6.1/gdb/regcache.c
  		    enum register_status (*read) (struct regcache *regcache,
  						  int regnum,
  						  gdb_byte *buf),
-@@ -943,7 +943,7 @@ regcache_xfer_part (struct regcache *reg
+@@ -943,7 +943,7 @@
  
  enum register_status
  regcache_raw_read_part (struct regcache *regcache, int regnum,
@@ -3097,7 +3097,7 @@ Index: gdb-7.6.1/gdb/regcache.c
  {
    struct regcache_descr *descr = regcache->descr;
  
-@@ -954,7 +954,7 @@ regcache_raw_read_part (struct regcache
+@@ -954,7 +954,7 @@
  
  void
  regcache_raw_write_part (struct regcache *regcache, int regnum,
@@ -3106,7 +3106,7 @@ Index: gdb-7.6.1/gdb/regcache.c
  {
    struct regcache_descr *descr = regcache->descr;
  
-@@ -965,7 +965,7 @@ regcache_raw_write_part (struct regcache
+@@ -965,7 +965,7 @@
  
  enum register_status
  regcache_cooked_read_part (struct regcache *regcache, int regnum,
@@ -3115,7 +3115,7 @@ Index: gdb-7.6.1/gdb/regcache.c
  {
    struct regcache_descr *descr = regcache->descr;
  
-@@ -976,7 +976,7 @@ regcache_cooked_read_part (struct regcac
+@@ -976,7 +976,7 @@
  
  void
  regcache_cooked_write_part (struct regcache *regcache, int regnum,
@@ -3126,9 +3126,9 @@ Index: gdb-7.6.1/gdb/regcache.c
  
 Index: gdb-7.6.1/gdb/regcache.h
 ===================================================================
---- gdb-7.6.1.orig/gdb/regcache.h	2013-08-30 21:54:18.756367545 +0200
-+++ gdb-7.6.1/gdb/regcache.h	2013-08-30 21:54:20.471368196 +0200
-@@ -89,9 +89,9 @@ extern void regcache_raw_write_unsigned
+--- gdb-7.6.1.orig/gdb/regcache.h	2013-01-01 07:32:49.000000000 +0100
++++ gdb-7.6.1/gdb/regcache.h	2016-03-13 22:01:57.837956638 +0100
+@@ -89,9 +89,9 @@
  
  extern enum register_status
    regcache_raw_read_part (struct regcache *regcache, int regnum,
@@ -3140,7 +3140,7 @@ Index: gdb-7.6.1/gdb/regcache.h
  
  void regcache_invalidate (struct regcache *regcache, int regnum);
  
-@@ -128,10 +128,11 @@ extern void regcache_cooked_write_unsign
+@@ -128,10 +128,11 @@
     write style operations.  */
  
  enum register_status regcache_cooked_read_part (struct regcache *regcache,
@@ -3157,9 +3157,9 @@ Index: gdb-7.6.1/gdb/regcache.h
  
 Index: gdb-7.6.1/gdb/remote.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/remote.c	2013-08-30 21:54:18.758367546 +0200
-+++ gdb-7.6.1/gdb/remote.c	2013-08-30 21:54:20.472368196 +0200
-@@ -8272,7 +8272,7 @@ int remote_hw_watchpoint_length_limit =
+--- gdb-7.6.1.orig/gdb/remote.c	2016-03-13 22:01:57.584954821 +0100
++++ gdb-7.6.1/gdb/remote.c	2016-03-13 22:29:09.740663243 +0100
+@@ -8272,7 +8272,7 @@
  int remote_hw_breakpoint_limit = -1;
  
  static int
@@ -3170,9 +3170,9 @@ Index: gdb-7.6.1/gdb/remote.c
      return 0;
 Index: gdb-7.6.1/gdb/s390-nat.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/s390-nat.c	2013-08-30 21:54:18.759367547 +0200
-+++ gdb-7.6.1/gdb/s390-nat.c	2013-08-30 21:54:20.473368197 +0200
-@@ -571,7 +571,7 @@ s390_can_use_hw_breakpoint (int type, in
+--- gdb-7.6.1.orig/gdb/s390-nat.c	2013-01-01 07:32:50.000000000 +0100
++++ gdb-7.6.1/gdb/s390-nat.c	2016-03-13 22:29:09.740663243 +0100
+@@ -571,7 +571,7 @@
  }
  
  static int
@@ -3183,9 +3183,9 @@ Index: gdb-7.6.1/gdb/s390-nat.c
  }
 Index: gdb-7.6.1/gdb/spu-multiarch.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/spu-multiarch.c	2013-08-30 21:54:18.759367547 +0200
-+++ gdb-7.6.1/gdb/spu-multiarch.c	2013-08-30 21:54:20.473368197 +0200
-@@ -118,7 +118,7 @@ spu_thread_architecture (struct target_o
+--- gdb-7.6.1.orig/gdb/spu-multiarch.c	2013-03-01 16:38:26.000000000 +0100
++++ gdb-7.6.1/gdb/spu-multiarch.c	2016-03-13 22:01:57.840956660 +0100
+@@ -118,7 +118,7 @@
  
  /* Override the to_region_ok_for_hw_watchpoint routine.  */
  static int
@@ -3196,9 +3196,9 @@ Index: gdb-7.6.1/gdb/spu-multiarch.c
    while (ops_beneath && !ops_beneath->to_region_ok_for_hw_watchpoint)
 Index: gdb-7.6.1/gdb/stack.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/stack.c	2013-08-30 21:54:18.759367547 +0200
-+++ gdb-7.6.1/gdb/stack.c	2013-08-30 21:54:20.473368197 +0200
-@@ -174,7 +174,7 @@ print_stack_frame (struct frame_info *fr
+--- gdb-7.6.1.orig/gdb/stack.c	2016-03-13 22:01:55.869942508 +0100
++++ gdb-7.6.1/gdb/stack.c	2016-03-13 22:29:06.600640819 +0100
+@@ -174,7 +174,7 @@
     argument (not just the first nameless argument).  */
  
  static void
@@ -3207,7 +3207,7 @@ Index: gdb-7.6.1/gdb/stack.c
  			   int first, struct ui_file *stream)
  {
    struct gdbarch *gdbarch = get_frame_arch (frame);
-@@ -519,7 +519,7 @@ print_frame_args (struct symbol *func, s
+@@ -519,7 +519,7 @@
    /* Offset of next stack argument beyond the one we have seen that is
       at the highest offset, or -1 if we haven't come to a stack
       argument yet.  */
@@ -3216,7 +3216,7 @@ Index: gdb-7.6.1/gdb/stack.c
    /* Number of ints of arguments that we have printed so far.  */
    int args_printed = 0;
    struct cleanup *old_chain;
-@@ -557,8 +557,8 @@ print_frame_args (struct symbol *func, s
+@@ -557,8 +557,8 @@
  	    case LOC_ARG:
  	    case LOC_REF_ARG:
  	      {
@@ -3227,7 +3227,7 @@ Index: gdb-7.6.1/gdb/stack.c
  
  		/* Compute address of next argument by adding the size of
  		   this argument and rounding to an int boundary.  */
-@@ -693,7 +693,7 @@ print_frame_args (struct symbol *func, s
+@@ -693,7 +693,7 @@
       enough about the stack to find them.  */
    if (num != -1)
      {
@@ -3238,9 +3238,9 @@ Index: gdb-7.6.1/gdb/stack.c
  	start = gdbarch_frame_args_skip (get_frame_arch (frame));
 Index: gdb-7.6.1/gdb/symmisc.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/symmisc.c	2013-08-30 21:54:18.760367547 +0200
-+++ gdb-7.6.1/gdb/symmisc.c	2013-08-30 21:54:20.473368197 +0200
-@@ -527,11 +527,11 @@ print_symbol (void *args)
+--- gdb-7.6.1.orig/gdb/symmisc.c	2016-03-13 22:01:56.586947656 +0100
++++ gdb-7.6.1/gdb/symmisc.c	2016-03-13 22:01:57.841956667 +0100
+@@ -527,11 +527,11 @@
  
  	case LOC_CONST_BYTES:
  	  {
@@ -3257,9 +3257,9 @@ Index: gdb-7.6.1/gdb/symmisc.c
  				(unsigned) SYMBOL_VALUE_BYTES (symbol)[i]);
 Index: gdb-7.6.1/gdb/target.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/target.c	2013-08-30 21:54:18.761367547 +0200
-+++ gdb-7.6.1/gdb/target.c	2013-08-30 21:54:20.474368197 +0200
-@@ -51,7 +51,7 @@ static void default_terminal_info (char
+--- gdb-7.6.1.orig/gdb/target.c	2016-03-13 22:01:57.586954836 +0100
++++ gdb-7.6.1/gdb/target.c	2016-03-13 22:29:09.740663243 +0100
+@@ -51,7 +51,7 @@
  static int default_watchpoint_addr_within_range (struct target_ops *,
  						 CORE_ADDR, CORE_ADDR, int);
  
@@ -3268,7 +3268,7 @@ Index: gdb-7.6.1/gdb/target.c
  
  static void tcomplain (void) ATTRIBUTE_NORETURN;
  
-@@ -127,7 +127,7 @@ static int debug_to_stopped_data_address
+@@ -127,7 +127,7 @@
  static int debug_to_watchpoint_addr_within_range (struct target_ops *,
  						  CORE_ADDR, CORE_ADDR, int);
  
@@ -3277,7 +3277,7 @@ Index: gdb-7.6.1/gdb/target.c
  
  static int debug_to_can_accel_watchpoint_condition (CORE_ADDR, int, int,
  						    struct expression *);
-@@ -3577,7 +3577,7 @@ target_fileio_read_stralloc (const char
+@@ -3577,7 +3577,7 @@
  
  
  static int
@@ -3286,7 +3286,7 @@ Index: gdb-7.6.1/gdb/target.c
  {
    return (len <= gdbarch_ptr_bit (target_gdbarch ()) / TARGET_CHAR_BIT);
  }
-@@ -4600,7 +4600,7 @@ debug_to_can_use_hw_breakpoint (int type
+@@ -4600,7 +4600,7 @@
  }
  
  static int
@@ -3297,9 +3297,9 @@ Index: gdb-7.6.1/gdb/target.c
  
 Index: gdb-7.6.1/gdb/target.h
 ===================================================================
---- gdb-7.6.1.orig/gdb/target.h	2013-08-30 21:54:18.761367547 +0200
-+++ gdb-7.6.1/gdb/target.h	2013-08-30 21:54:20.475368197 +0200
-@@ -485,7 +485,7 @@ struct target_ops
+--- gdb-7.6.1.orig/gdb/target.h	2016-03-13 22:01:57.586954836 +0100
++++ gdb-7.6.1/gdb/target.h	2016-03-13 22:29:09.740663243 +0100
+@@ -485,7 +485,7 @@
  
      /* Documentation of this routine is provided with the corresponding
         target_* macro.  */
@@ -3310,9 +3310,9 @@ Index: gdb-7.6.1/gdb/target.h
  					      struct expression *);
 Index: gdb-7.6.1/gdb/tracepoint.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/tracepoint.c	2013-08-30 21:54:18.763367548 +0200
-+++ gdb-7.6.1/gdb/tracepoint.c	2013-08-30 21:54:20.475368197 +0200
-@@ -959,13 +959,13 @@ add_register (struct collection_list *co
+--- gdb-7.6.1.orig/gdb/tracepoint.c	2013-03-12 18:39:44.000000000 +0100
++++ gdb-7.6.1/gdb/tracepoint.c	2016-03-13 22:01:57.843956681 +0100
+@@ -959,13 +959,13 @@
  static void
  add_memrange (struct collection_list *memranges, 
  	      int type, bfd_signed_vma base,
@@ -3328,7 +3328,7 @@ Index: gdb-7.6.1/gdb/tracepoint.c
      }
  
    /* type: memrange_absolute == memory, other n == basereg */
-@@ -994,7 +994,7 @@ collect_symbol (struct collection_list *
+@@ -994,7 +994,7 @@
  		long frame_regno, long frame_offset,
  		CORE_ADDR scope)
  {
@@ -3337,7 +3337,7 @@ Index: gdb-7.6.1/gdb/tracepoint.c
    unsigned int reg;
    bfd_signed_vma offset;
    int treat_as_expr = 0;
-@@ -1018,8 +1018,8 @@ collect_symbol (struct collection_list *
+@@ -1018,8 +1018,8 @@
  	  char tmp[40];
  
  	  sprintf_vma (tmp, offset);
@@ -3348,7 +3348,7 @@ Index: gdb-7.6.1/gdb/tracepoint.c
  			   tmp /* address */);
  	}
        /* A struct may be a C++ class with static fields, go to general
-@@ -1051,8 +1051,8 @@ collect_symbol (struct collection_list *
+@@ -1051,8 +1051,8 @@
        offset = frame_offset + SYMBOL_VALUE (sym);
        if (info_verbose)
  	{
@@ -3359,7 +3359,7 @@ Index: gdb-7.6.1/gdb/tracepoint.c
  	  printf_vma (offset);
  	  printf_filtered (" from frame ptr reg %d\n", reg);
  	}
-@@ -1063,8 +1063,8 @@ collect_symbol (struct collection_list *
+@@ -1063,8 +1063,8 @@
        offset = 0;
        if (info_verbose)
  	{
@@ -3370,7 +3370,7 @@ Index: gdb-7.6.1/gdb/tracepoint.c
  	  printf_vma (offset);
  	  printf_filtered (" from reg %d\n", reg);
  	}
-@@ -1075,8 +1075,8 @@ collect_symbol (struct collection_list *
+@@ -1075,8 +1075,8 @@
        offset = frame_offset + SYMBOL_VALUE (sym);
        if (info_verbose)
  	{
@@ -3381,7 +3381,7 @@ Index: gdb-7.6.1/gdb/tracepoint.c
  	  printf_vma (offset);
  	  printf_filtered (" from frame ptr reg %d\n", reg);
  	}
-@@ -2657,7 +2657,8 @@ scope_info (char *args, int from_tty)
+@@ -2657,7 +2657,8 @@
    const char *symname;
    char *save_args = args;
    struct block_iterator iter;
@@ -3391,7 +3391,7 @@ Index: gdb-7.6.1/gdb/tracepoint.c
    struct gdbarch *gdbarch;
    int regno;
  
-@@ -2787,8 +2788,11 @@ scope_info (char *args, int from_tty)
+@@ -2787,8 +2788,11 @@
  	      break;
  	    }
  	  if (SYMBOL_TYPE (sym))
@@ -3407,9 +3407,9 @@ Index: gdb-7.6.1/gdb/tracepoint.c
  	break;
 Index: gdb-7.6.1/gdb/typeprint.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/typeprint.c	2013-08-30 21:54:18.763367548 +0200
-+++ gdb-7.6.1/gdb/typeprint.c	2013-08-30 21:54:20.476368198 +0200
-@@ -409,7 +409,7 @@ whatis_exp (char *exp, int show)
+--- gdb-7.6.1.orig/gdb/typeprint.c	2016-03-13 22:01:55.877942566 +0100
++++ gdb-7.6.1/gdb/typeprint.c	2016-03-13 22:01:57.844956688 +0100
+@@ -409,7 +409,7 @@
    struct type *real_type = NULL;
    struct type *type;
    int full = 0;
@@ -3420,9 +3420,9 @@ Index: gdb-7.6.1/gdb/typeprint.c
    struct type_print_options flags = default_ptype_flags;
 Index: gdb-7.6.1/gdb/valarith.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/valarith.c	2013-08-30 21:54:18.764367548 +0200
-+++ gdb-7.6.1/gdb/valarith.c	2013-08-30 21:54:20.476368198 +0200
-@@ -190,15 +190,15 @@ value_subscript (struct value *array, LO
+--- gdb-7.6.1.orig/gdb/valarith.c	2016-03-13 22:01:55.879942580 +0100
++++ gdb-7.6.1/gdb/valarith.c	2016-03-13 22:01:57.844956688 +0100
+@@ -190,15 +190,15 @@
     to doubles, but no longer does.  */
  
  struct value *
@@ -3442,7 +3442,7 @@ Index: gdb-7.6.1/gdb/valarith.c
    struct value *v;
  
    if (index < lowerbound || (!TYPE_ARRAY_UPPER_BOUND_IS_UNDEFINED (array_type)
-@@ -635,7 +635,7 @@ value_concat (struct value *arg1, struct
+@@ -635,7 +635,7 @@
    struct value *inval1;
    struct value *inval2;
    struct value *outval = NULL;
@@ -3451,7 +3451,7 @@ Index: gdb-7.6.1/gdb/valarith.c
    int count, idx;
    char *ptr;
    char inchar;
-@@ -1488,7 +1488,7 @@ value_binop (struct value *arg1, struct
+@@ -1488,7 +1488,7 @@
  int
  value_logical_not (struct value *arg1)
  {
@@ -3460,7 +3460,7 @@ Index: gdb-7.6.1/gdb/valarith.c
    const gdb_byte *p;
    struct type *type1;
  
-@@ -1519,11 +1519,11 @@ value_logical_not (struct value *arg1)
+@@ -1519,11 +1519,11 @@
  static int
  value_strcmp (struct value *arg1, struct value *arg2)
  {
@@ -3477,9 +3477,9 @@ Index: gdb-7.6.1/gdb/valarith.c
      {
 Index: gdb-7.6.1/gdb/valops.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/valops.c	2013-08-30 21:54:18.766367549 +0200
-+++ gdb-7.6.1/gdb/valops.c	2013-08-30 21:54:20.477368198 +0200
-@@ -54,11 +54,11 @@ static int typecmp (int staticp, int var
+--- gdb-7.6.1.orig/gdb/valops.c	2016-03-13 22:01:57.016950743 +0100
++++ gdb-7.6.1/gdb/valops.c	2016-03-13 22:29:09.785663564 +0100
+@@ -54,11 +54,11 @@
  		    struct field t1[], struct value *t2[]);
  
  static struct value *search_struct_field (const char *, struct value *, 
@@ -3493,7 +3493,7 @@ Index: gdb-7.6.1/gdb/valops.c
  
  static int find_oload_champ_namespace (struct value **, int,
  				       const char *, const char *,
-@@ -86,7 +86,7 @@ oload_classification classify_oload_matc
+@@ -86,7 +86,7 @@
  					   int, int);
  
  static struct value *value_struct_elt_for_reference (struct type *,
@@ -3502,7 +3502,7 @@ Index: gdb-7.6.1/gdb/valops.c
  						     char *,
  						     struct type *,
  						     int, enum noside);
-@@ -103,8 +103,8 @@ static CORE_ADDR allocate_space_in_infer
+@@ -103,8 +103,8 @@
  static struct value *cast_into_complex (struct type *, struct value *);
  
  static struct fn_field *find_method_list (struct value **, const char *,
@@ -3513,7 +3513,7 @@ Index: gdb-7.6.1/gdb/valops.c
  
  void _initialize_valops (void);
  
-@@ -189,7 +189,7 @@ find_function_in_inferior (const char *n
+@@ -189,7 +189,7 @@
     space.  */
  
  struct value *
@@ -3522,7 +3522,7 @@ Index: gdb-7.6.1/gdb/valops.c
  {
    struct objfile *objf;
    struct value *val = find_function_in_inferior ("malloc", &objf);
-@@ -262,7 +262,8 @@ value_cast_structs (struct type *type, s
+@@ -262,7 +262,8 @@
    if (TYPE_NAME (t2) != NULL)
      {
        /* Try downcasting using the run-time type of the value.  */
@@ -3532,7 +3532,7 @@ Index: gdb-7.6.1/gdb/valops.c
        struct type *real_type;
  
        real_type = value_rtti_type (v2, &full, &top, &using_enc);
-@@ -401,12 +402,12 @@ value_cast (struct type *type, struct va
+@@ -401,12 +402,12 @@
    if (code1 == TYPE_CODE_ARRAY)
      {
        struct type *element_type = TYPE_TARGET_TYPE (type);
@@ -3547,7 +3547,7 @@ Index: gdb-7.6.1/gdb/valops.c
  	  LONGEST low_bound, high_bound, new_length;
  
  	  if (get_discrete_bounds (range_type, &low_bound, &high_bound) < 0)
-@@ -640,7 +641,7 @@ value_reinterpret_cast (struct type *typ
+@@ -640,7 +641,7 @@
  static int
  dynamic_cast_check_1 (struct type *desired_type,
  		      const gdb_byte *valaddr,
@@ -3556,7 +3556,7 @@ Index: gdb-7.6.1/gdb/valops.c
  		      CORE_ADDR address,
  		      struct value *val,
  		      struct type *search_type,
-@@ -652,8 +653,8 @@ dynamic_cast_check_1 (struct type *desir
+@@ -652,8 +653,8 @@
  
    for (i = 0; i < TYPE_N_BASECLASSES (search_type) && result_count < 2; ++i)
      {
@@ -3567,7 +3567,7 @@ Index: gdb-7.6.1/gdb/valops.c
  
        if (class_types_same_p (desired_type, TYPE_BASECLASS (search_type, i)))
  	{
-@@ -687,7 +688,7 @@ dynamic_cast_check_1 (struct type *desir
+@@ -687,7 +688,7 @@
  static int
  dynamic_cast_check_2 (struct type *desired_type,
  		      const gdb_byte *valaddr,
@@ -3576,7 +3576,7 @@ Index: gdb-7.6.1/gdb/valops.c
  		      CORE_ADDR address,
  		      struct value *val,
  		      struct type *search_type,
-@@ -697,7 +698,7 @@ dynamic_cast_check_2 (struct type *desir
+@@ -697,7 +698,7 @@
  
    for (i = 0; i < TYPE_N_BASECLASSES (search_type) && result_count < 2; ++i)
      {
@@ -3585,7 +3585,7 @@ Index: gdb-7.6.1/gdb/valops.c
  
        if (! BASETYPE_VIA_PUBLIC (search_type, i))
  	continue;
-@@ -728,7 +729,8 @@ dynamic_cast_check_2 (struct type *desir
+@@ -728,7 +729,8 @@
  struct value *
  value_dynamic_cast (struct type *type, struct value *arg)
  {
@@ -3595,7 +3595,7 @@ Index: gdb-7.6.1/gdb/valops.c
    struct type *resolved_type = check_typedef (type);
    struct type *arg_type = check_typedef (value_type (arg));
    struct type *class_type, *rtti_type;
-@@ -1181,7 +1183,7 @@ value_fetch_lazy (struct value *val)
+@@ -1181,7 +1183,7 @@
  }
  
  void
@@ -3604,7 +3604,7 @@ Index: gdb-7.6.1/gdb/valops.c
  		   int stack, CORE_ADDR memaddr,
  		   gdb_byte *buffer, size_t length)
  {
-@@ -1332,7 +1334,7 @@ value_assign (struct value *toval, struc
+@@ -1332,7 +1334,7 @@
        {
  	const gdb_byte *dest_buffer;
  	CORE_ADDR changed_addr;
@@ -3613,7 +3613,7 @@ Index: gdb-7.6.1/gdb/valops.c
          gdb_byte buffer[sizeof (LONGEST)];
  
  	if (value_bitsize (toval))
-@@ -1411,7 +1413,7 @@ value_assign (struct value *toval, struc
+@@ -1411,7 +1413,7 @@
  	    if (value_bitsize (toval))
  	      {
  		struct value *parent = value_parent (toval);
@@ -3622,7 +3622,7 @@ Index: gdb-7.6.1/gdb/valops.c
  		int changed_len;
  		gdb_byte buffer[sizeof (LONGEST)];
  		int optim, unavail;
-@@ -1891,7 +1893,7 @@ value_array (int lowbound, int highbound
+@@ -1891,7 +1893,7 @@
  {
    int nelem;
    int idx;
@@ -3631,7 +3631,7 @@ Index: gdb-7.6.1/gdb/valops.c
    struct value *val;
    struct type *arraytype;
  
-@@ -2066,7 +2068,7 @@ typecmp (int staticp, int varargs, int n
+@@ -2066,7 +2068,7 @@
  
  static void
  update_search_result (struct value **result_ptr, struct value *v,
@@ -3640,7 +3640,7 @@ Index: gdb-7.6.1/gdb/valops.c
  		      const char *name, struct type *type)
  {
    if (v != NULL)
-@@ -2090,10 +2092,10 @@ update_search_result (struct value **res
+@@ -2090,10 +2092,10 @@
     lookup is ambiguous.  */
  
  static void
@@ -3653,7 +3653,7 @@ Index: gdb-7.6.1/gdb/valops.c
  			struct type *outermost_type)
  {
    int i;
-@@ -2148,7 +2150,7 @@ do_search_struct_field (const char *name
+@@ -2148,7 +2150,7 @@
  		   <variant field>.  */
  
  		struct value *v = NULL;
@@ -3662,7 +3662,7 @@ Index: gdb-7.6.1/gdb/valops.c
  
  		/* This is pretty gross.  In G++, the offset in an
  		   anonymous union is relative to the beginning of the
-@@ -2187,7 +2189,7 @@ do_search_struct_field (const char *name
+@@ -2187,7 +2189,7 @@
  			     && (strcmp_iw (name, 
  					    TYPE_BASECLASS_NAME (type, 
  								 i)) == 0));
@@ -3671,7 +3671,7 @@ Index: gdb-7.6.1/gdb/valops.c
  
        if (BASETYPE_VIA_VIRTUAL (type, i))
  	{
-@@ -2262,11 +2264,11 @@ do_search_struct_field (const char *name
+@@ -2262,11 +2264,11 @@
     fields, look for a baseclass named NAME.  */
  
  static struct value *
@@ -3685,7 +3685,7 @@ Index: gdb-7.6.1/gdb/valops.c
  
    do_search_struct_field (name, arg1, offset, type, looking_for_baseclass,
  			  &result, &boffset, type);
-@@ -2283,7 +2285,7 @@ search_struct_field (const char *name, s
+@@ -2283,7 +2285,7 @@
  
  static struct value *
  search_struct_method (const char *name, struct value **arg1p,
@@ -3694,7 +3694,7 @@ Index: gdb-7.6.1/gdb/valops.c
  		      int *static_memfuncp, struct type *type)
  {
    int i;
-@@ -2347,8 +2349,8 @@ search_struct_method (const char *name,
+@@ -2347,8 +2349,8 @@
  
    for (i = TYPE_N_BASECLASSES (type) - 1; i >= 0; i--)
      {
@@ -3705,7 +3705,7 @@ Index: gdb-7.6.1/gdb/valops.c
  
        if (BASETYPE_VIA_VIRTUAL (type, i))
  	{
-@@ -2530,8 +2532,8 @@ value_struct_elt (struct value **argp, s
+@@ -2530,8 +2532,8 @@
  
  static struct fn_field *
  find_method_list (struct value **argp, const char *method,
@@ -3716,7 +3716,7 @@ Index: gdb-7.6.1/gdb/valops.c
  {
    int i;
    struct fn_field *f;
-@@ -2564,7 +2566,7 @@ find_method_list (struct value **argp, c
+@@ -2564,7 +2566,7 @@
    /* Not found in object, check in base subobjects.  */
    for (i = TYPE_N_BASECLASSES (type) - 1; i >= 0; i--)
      {
@@ -3725,7 +3725,7 @@ Index: gdb-7.6.1/gdb/valops.c
  
        if (BASETYPE_VIA_VIRTUAL (type, i))
  	{
-@@ -2600,7 +2602,7 @@ find_method_list (struct value **argp, c
+@@ -2600,7 +2602,7 @@
  static struct fn_field *
  value_find_oload_method_list (struct value **argp, const char *method,
  			      int offset, int *num_fns, 
@@ -3734,7 +3734,7 @@ Index: gdb-7.6.1/gdb/valops.c
  {
    struct type *t;
  
-@@ -2690,7 +2692,7 @@ find_overload_match (struct value **args
+@@ -2690,7 +2692,7 @@
    /* Number of overloaded instances being considered.  */
    int num_fns = 0;
    struct type *basetype = NULL;
@@ -3743,7 +3743,7 @@ Index: gdb-7.6.1/gdb/valops.c
  
    struct cleanup *all_cleanups = make_cleanup (null_cleanup, NULL);
  
-@@ -3360,7 +3362,7 @@ compare_parameters (struct type *t1, str
+@@ -3360,7 +3362,7 @@
     the form "DOMAIN::NAME".  */
  
  static struct value *
@@ -3752,7 +3752,7 @@ Index: gdb-7.6.1/gdb/valops.c
  				struct type *curtype, char *name,
  				struct type *intype, 
  				int want_address,
-@@ -3397,7 +3399,7 @@ value_struct_elt_for_reference (struct t
+@@ -3397,7 +3399,7 @@
  	  if (want_address)
  	    return value_from_longest
  	      (lookup_memberptr_type (TYPE_FIELD_TYPE (t, i), domain),
@@ -3761,7 +3761,7 @@ Index: gdb-7.6.1/gdb/valops.c
  	  else if (noside == EVAL_AVOID_SIDE_EFFECTS)
  	    return allocate_value (TYPE_FIELD_TYPE (t, i));
  	  else
-@@ -3540,7 +3542,7 @@ value_struct_elt_for_reference (struct t
+@@ -3540,7 +3542,7 @@
    for (i = TYPE_N_BASECLASSES (t) - 1; i >= 0; i--)
      {
        struct value *v;
@@ -3770,7 +3770,7 @@ Index: gdb-7.6.1/gdb/valops.c
  
        if (BASETYPE_VIA_VIRTUAL (t, i))
  	base_offset = 0;
-@@ -3630,7 +3632,7 @@ value_maybe_namespace_elt (const struct
+@@ -3630,7 +3632,7 @@
  
  struct type *
  value_rtti_indirect_type (struct value *v, int *full, 
@@ -3779,7 +3779,7 @@ Index: gdb-7.6.1/gdb/valops.c
  {
    struct value *target;
    struct type *type, *real_type, *target_type;
-@@ -3680,12 +3682,12 @@ value_rtti_indirect_type (struct value *
+@@ -3680,12 +3682,12 @@
  struct value *
  value_full_object (struct value *argp, 
  		   struct type *rtype, 
@@ -3796,9 +3796,9 @@ Index: gdb-7.6.1/gdb/valops.c
  
 Index: gdb-7.6.1/gdb/valprint.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/valprint.c	2013-08-30 21:54:18.767367550 +0200
-+++ gdb-7.6.1/gdb/valprint.c	2013-08-30 21:54:20.477368198 +0200
-@@ -299,7 +299,7 @@ scalar_type_p (struct type *type)
+--- gdb-7.6.1.orig/gdb/valprint.c	2016-03-13 22:01:55.880942587 +0100
++++ gdb-7.6.1/gdb/valprint.c	2016-03-13 22:01:57.846956703 +0100
+@@ -299,7 +299,7 @@
  int
  valprint_check_validity (struct ui_file *stream,
  			 struct type *type,
@@ -3807,7 +3807,7 @@ Index: gdb-7.6.1/gdb/valprint.c
  			 const struct value *val)
  {
    CHECK_TYPEDEF (type);
-@@ -363,7 +363,7 @@ val_print_invalid_address (struct ui_fil
+@@ -363,7 +363,7 @@
  
  void
  generic_val_print (struct type *type, const gdb_byte *valaddr,
@@ -3816,7 +3816,7 @@ Index: gdb-7.6.1/gdb/valprint.c
  		   struct ui_file *stream, int recurse,
  		   const struct value *original_value,
  		   const struct value_print_options *options,
-@@ -725,7 +725,7 @@ generic_val_print (struct type *type, co
+@@ -725,7 +725,7 @@
     RECURSE.  */
  
  void
@@ -3825,7 +3825,7 @@ Index: gdb-7.6.1/gdb/valprint.c
  	   CORE_ADDR address, struct ui_file *stream, int recurse,
  	   const struct value *val,
  	   const struct value_print_options *options,
-@@ -937,7 +937,7 @@ val_print_type_code_flags (struct type *
+@@ -937,7 +937,7 @@
  
  void
  val_print_scalar_formatted (struct type *type,
@@ -3834,7 +3834,7 @@ Index: gdb-7.6.1/gdb/valprint.c
  			    const struct value *val,
  			    const struct value_print_options *options,
  			    int size,
-@@ -1478,7 +1478,7 @@ print_decimal_chars (struct ui_file *str
+@@ -1478,7 +1478,7 @@
  
  void
  print_hex_chars (struct ui_file *stream, const gdb_byte *valaddr,
@@ -3843,7 +3843,7 @@ Index: gdb-7.6.1/gdb/valprint.c
  {
    const gdb_byte *p;
  
-@@ -1595,23 +1595,23 @@ maybe_print_array_index (struct type *in
+@@ -1595,23 +1595,23 @@
  
  void
  val_print_array_elements (struct type *type,
@@ -3873,7 +3873,7 @@ Index: gdb-7.6.1/gdb/valprint.c
    LONGEST low_bound, high_bound;
    struct cleanup *back_to;
    CORE_ADDR saved_address = address;
-@@ -1706,7 +1706,7 @@ val_print_array_elements (struct type *t
+@@ -1706,7 +1706,7 @@
  		     address, stream, recurse + 1, val, options,
  		     current_language);
  	  annotate_elt_rep (reps);
@@ -3882,7 +3882,7 @@ Index: gdb-7.6.1/gdb/valprint.c
  	  annotate_elt_rep_end ();
  
  	  i = rep1 - 1;
-@@ -2357,7 +2357,7 @@ print_converted_chars_to_obstack (struct
+@@ -2357,7 +2357,7 @@
  
  void
  generic_printstr (struct ui_file *stream, struct type *type, 
@@ -3893,9 +3893,9 @@ Index: gdb-7.6.1/gdb/valprint.c
  		  const struct value_print_options *options)
 Index: gdb-7.6.1/gdb/valprint.h
 ===================================================================
---- gdb-7.6.1.orig/gdb/valprint.h	2013-08-30 21:54:18.768367550 +0200
-+++ gdb-7.6.1/gdb/valprint.h	2013-08-30 21:54:20.477368198 +0200
-@@ -113,11 +113,11 @@ extern void maybe_print_array_index (str
+--- gdb-7.6.1.orig/gdb/valprint.h	2013-01-08 03:00:34.000000000 +0100
++++ gdb-7.6.1/gdb/valprint.h	2016-03-13 22:01:57.846956703 +0100
+@@ -113,11 +113,11 @@
                                       struct ui_file *stream,
  				     const struct value_print_options *);
  
@@ -3909,7 +3909,7 @@ Index: gdb-7.6.1/gdb/valprint.h
  
  extern void val_print_type_code_int (struct type *, const gdb_byte *,
  				     struct ui_file *);
-@@ -127,7 +127,7 @@ extern void val_print_type_code_flags (s
+@@ -127,7 +127,7 @@
  				       struct ui_file *stream);
  
  extern void val_print_scalar_formatted (struct type *,
@@ -3918,7 +3918,7 @@ Index: gdb-7.6.1/gdb/valprint.h
  					const struct value *,
  					const struct value_print_options *,
  					int,
-@@ -143,7 +143,7 @@ extern void print_decimal_chars (struct
+@@ -143,7 +143,7 @@
  				 unsigned int, enum bfd_endian);
  
  extern void print_hex_chars (struct ui_file *, const gdb_byte *,
@@ -3927,7 +3927,7 @@ Index: gdb-7.6.1/gdb/valprint.h
  
  extern void print_char_chars (struct ui_file *, struct type *,
  			      const gdb_byte *, unsigned int, enum bfd_endian);
-@@ -188,7 +188,7 @@ struct generic_val_print_decorations
+@@ -188,7 +188,7 @@
  
  
  extern void generic_val_print (struct type *type, const gdb_byte *valaddr,
@@ -3936,7 +3936,7 @@ Index: gdb-7.6.1/gdb/valprint.h
  			       struct ui_file *stream, int recurse,
  			       const struct value *original_value,
  			       const struct value_print_options *options,
-@@ -198,7 +198,7 @@ extern void generic_emit_char (int c, st
+@@ -198,7 +198,7 @@
  			       int quoter, const char *encoding);
  
  extern void generic_printstr (struct ui_file *stream, struct type *type, 
@@ -3947,9 +3947,9 @@ Index: gdb-7.6.1/gdb/valprint.h
  			      const struct value_print_options *options);
 Index: gdb-7.6.1/gdb/value.c
 ===================================================================
---- gdb-7.6.1.orig/gdb/value.c	2013-08-30 21:54:18.770367551 +0200
-+++ gdb-7.6.1/gdb/value.c	2013-08-30 21:54:20.478368199 +0200
-@@ -68,10 +68,10 @@ struct internal_function
+--- gdb-7.6.1.orig/gdb/value.c	2016-03-13 22:01:57.181951928 +0100
++++ gdb-7.6.1/gdb/value.c	2016-03-13 22:29:09.785663564 +0100
+@@ -68,10 +68,10 @@
  struct range
  {
    /* Lowest offset in the range.  */
@@ -3962,7 +3962,7 @@ Index: gdb-7.6.1/gdb/value.c
  };
  
  typedef struct range range_s;
-@@ -82,8 +82,8 @@ DEF_VEC_O(range_s);
+@@ -82,8 +82,8 @@
     [offset2, offset2+len2) overlap.  */
  
  static int
@@ -3973,7 +3973,7 @@ Index: gdb-7.6.1/gdb/value.c
  {
    ULONGEST h, l;
  
-@@ -107,7 +107,7 @@ range_lessthan (const range_s *r1, const
+@@ -107,7 +107,7 @@
     OFFSET+LENGTH).  */
  
  static int
@@ -3982,7 +3982,7 @@ Index: gdb-7.6.1/gdb/value.c
  {
    range_s what;
    int i;
-@@ -240,7 +240,7 @@ struct value
+@@ -240,7 +240,7 @@
       lval == lval_register, this is a further offset from
       location.address within the registers structure.  Note also the
       member embedded_offset below.  */
@@ -3991,7 +3991,7 @@ Index: gdb-7.6.1/gdb/value.c
  
    /* Only used for bitfields; number of bits contained in them.  */
    int bitsize;
-@@ -310,8 +310,8 @@ struct value
+@@ -310,8 +310,8 @@
       `type', and `embedded_offset' is zero, so everything works
       normally.  */
    struct type *enclosing_type;
@@ -4002,7 +4002,7 @@ Index: gdb-7.6.1/gdb/value.c
  
    /* Values are stored in a chain, so that they can be deleted easily
       over calls to the inferior.  Values assigned to internal
-@@ -333,7 +333,8 @@ struct value
+@@ -333,7 +333,8 @@
  };
  
  int
@@ -4012,7 +4012,7 @@ Index: gdb-7.6.1/gdb/value.c
  {
    gdb_assert (!value->lazy);
  
-@@ -354,7 +355,8 @@ value_entirely_available (struct value *
+@@ -354,7 +355,8 @@
  }
  
  void
@@ -4022,7 +4022,7 @@ Index: gdb-7.6.1/gdb/value.c
  {
    range_s newr;
    int i;
-@@ -525,7 +527,7 @@ mark_value_bytes_unavailable (struct val
+@@ -525,7 +527,7 @@
  
  static int
  find_first_range_overlap (VEC(range_s) *ranges, int pos,
@@ -4031,7 +4031,7 @@ Index: gdb-7.6.1/gdb/value.c
  {
    range_s *r;
    int i;
-@@ -538,9 +540,9 @@ find_first_range_overlap (VEC(range_s) *
+@@ -538,9 +540,9 @@
  }
  
  int
@@ -4044,7 +4044,7 @@ Index: gdb-7.6.1/gdb/value.c
  {
    int idx1 = 0, idx2 = 0;
  
-@@ -766,13 +768,13 @@ deprecated_set_value_type (struct value
+@@ -766,13 +768,13 @@
    value->type = type;
  }
  
@@ -4060,7 +4060,7 @@ Index: gdb-7.6.1/gdb/value.c
  {
    value->offset = offset;
  }
-@@ -926,8 +928,9 @@ value_contents_all (struct value *value)
+@@ -926,8 +928,9 @@
     DST_OFFSET+LENGTH) range are wholly available.  */
  
  void
@@ -4072,7 +4072,7 @@ Index: gdb-7.6.1/gdb/value.c
  {
    range_s *r;
    int i;
-@@ -975,8 +978,8 @@ value_contents_copy_raw (struct value *d
+@@ -975,8 +978,8 @@
     DST_OFFSET+LENGTH) range are wholly available.  */
  
  void
@@ -4083,7 +4083,7 @@ Index: gdb-7.6.1/gdb/value.c
  {
    require_not_optimized_out (src);
  
-@@ -1070,7 +1073,7 @@ value_entirely_optimized_out (const stru
+@@ -1070,7 +1073,7 @@
  }
  
  int
@@ -4092,7 +4092,7 @@ Index: gdb-7.6.1/gdb/value.c
  {
    if (!value->optimized_out)
      return 1;
-@@ -1083,7 +1086,7 @@ value_bits_valid (const struct value *va
+@@ -1083,7 +1086,7 @@
  
  int
  value_bits_synthetic_pointer (const struct value *value,
@@ -4101,7 +4101,7 @@ Index: gdb-7.6.1/gdb/value.c
  {
    if (value->lval != lval_computed
        || !value->location.computed.funcs->check_synthetic_pointer)
-@@ -1093,26 +1096,26 @@ value_bits_synthetic_pointer (const stru
+@@ -1093,26 +1096,26 @@
  								  length);
  }
  
@@ -4132,7 +4132,7 @@ Index: gdb-7.6.1/gdb/value.c
  {
    value->pointed_to_offset = val;
  }
-@@ -1967,7 +1970,7 @@ get_internalvar_function (struct interna
+@@ -1967,7 +1970,7 @@
  }
  
  void
@@ -4141,7 +4141,7 @@ Index: gdb-7.6.1/gdb/value.c
  			   int bitsize, struct value *newval)
  {
    gdb_byte *addr;
-@@ -2674,7 +2677,7 @@ set_value_enclosing_type (struct value *
+@@ -2674,7 +2677,7 @@
     FIELDNO says which field.  */
  
  struct value *
@@ -4150,7 +4150,7 @@ Index: gdb-7.6.1/gdb/value.c
  		       int fieldno, struct type *arg_type)
  {
    struct value *v;
-@@ -2704,7 +2707,7 @@ value_primitive_field (struct value *arg
+@@ -2704,7 +2707,7 @@
  	 bit.  Assume that the address, offset, and embedded offset
  	 are sufficiently aligned.  */
  
@@ -4159,7 +4159,7 @@ Index: gdb-7.6.1/gdb/value.c
        int container_bitsize = TYPE_LENGTH (type) * 8;
  
        v = allocate_value_lazy (type);
-@@ -2727,7 +2730,7 @@ value_primitive_field (struct value *arg
+@@ -2727,7 +2730,7 @@
        /* This field is actually a base subobject, so preserve the
  	 entire object's contents for later references to virtual
  	 bases, etc.  */
@@ -4168,7 +4168,7 @@ Index: gdb-7.6.1/gdb/value.c
  
        /* Lazy register values with offsets are not supported.  */
        if (VALUE_LVAL (arg1) == lval_register && value_lazy (arg1))
-@@ -2804,7 +2807,7 @@ value_field (struct value *arg1, int fie
+@@ -2804,7 +2807,7 @@
  struct value *
  value_fn_field (struct value **arg1p, struct fn_field *f,
  		int j, struct type *type,
@@ -4177,7 +4177,7 @@ Index: gdb-7.6.1/gdb/value.c
  {
    struct value *v;
    struct type *ftype = TYPE_FN_FIELD_TYPE (f, j);
-@@ -2864,8 +2867,8 @@ value_fn_field (struct value **arg1p, st
+@@ -2864,8 +2867,8 @@
  
  static int
  unpack_value_bits_as_long_1 (struct type *field_type, const gdb_byte *valaddr,
@@ -4188,7 +4188,7 @@ Index: gdb-7.6.1/gdb/value.c
  			     LONGEST *result)
  {
    enum bfd_endian byte_order = gdbarch_byte_order (get_type_arch (field_type));
-@@ -2873,7 +2876,7 @@ unpack_value_bits_as_long_1 (struct type
+@@ -2873,7 +2876,7 @@
    ULONGEST valmask;
    int lsbcount;
    int bytes_read;
@@ -4197,7 +4197,7 @@ Index: gdb-7.6.1/gdb/value.c
  
    /* Read the minimum number of bytes required; there may not be
       enough bytes to read an entire ULONGEST.  */
-@@ -2943,7 +2946,7 @@ unpack_value_bits_as_long_1 (struct type
+@@ -2943,7 +2946,7 @@
  
  int
  unpack_value_bits_as_long (struct type *field_type, const gdb_byte *valaddr,
@@ -4206,7 +4206,7 @@ Index: gdb-7.6.1/gdb/value.c
  			   const struct value *original_value,
  			   LONGEST *result)
  {
-@@ -2961,10 +2964,10 @@ unpack_value_bits_as_long (struct type *
+@@ -2961,10 +2964,10 @@
  
  static int
  unpack_value_field_as_long_1 (struct type *type, const gdb_byte *valaddr,
@@ -4219,7 +4219,7 @@ Index: gdb-7.6.1/gdb/value.c
    int bitsize = TYPE_FIELD_BITSIZE (type, fieldno);
    struct type *field_type = TYPE_FIELD_TYPE (type, fieldno);
  
-@@ -2980,7 +2983,7 @@ unpack_value_field_as_long_1 (struct typ
+@@ -2980,7 +2983,7 @@
  
  int
  unpack_value_field_as_long (struct type *type, const gdb_byte *valaddr,
@@ -4228,7 +4228,7 @@ Index: gdb-7.6.1/gdb/value.c
  			    const struct value *val, LONGEST *result)
  {
    gdb_assert (val != NULL);
-@@ -3012,7 +3015,7 @@ unpack_field_as_long (struct type *type,
+@@ -3012,7 +3015,7 @@
  struct value *
  value_field_bitfield (struct type *type, int fieldno,
  		      const gdb_byte *valaddr,
@@ -4237,7 +4237,7 @@ Index: gdb-7.6.1/gdb/value.c
  {
    LONGEST l;
  
-@@ -3039,12 +3042,12 @@ value_field_bitfield (struct type *type,
+@@ -3039,12 +3042,12 @@
  
  void
  modify_field (struct type *type, gdb_byte *addr,
@@ -4254,9 +4254,9 @@ Index: gdb-7.6.1/gdb/value.c
    addr += bitpos / 8;
 Index: gdb-7.6.1/gdb/value.h
 ===================================================================
---- gdb-7.6.1.orig/gdb/value.h	2013-08-30 21:54:18.771367551 +0200
-+++ gdb-7.6.1/gdb/value.h	2013-08-30 21:55:01.872384221 +0200
-@@ -82,8 +82,8 @@ extern void set_value_parent (struct val
+--- gdb-7.6.1.orig/gdb/value.h	2016-03-13 22:01:55.881942594 +0100
++++ gdb-7.6.1/gdb/value.h	2016-03-13 22:01:57.848956717 +0100
+@@ -82,8 +82,8 @@
     within the registers structure.  Note also the member
     embedded_offset below.  */
  
@@ -4267,7 +4267,7 @@ Index: gdb-7.6.1/gdb/value.h
  
  /* The comment from "struct value" reads: ``Is it modifiable?  Only
     relevant if lval != not_lval.''.  Shouldn't the value instead be
-@@ -152,10 +152,10 @@ extern struct type *value_actual_type (s
+@@ -152,10 +152,10 @@
  				       int resolve_simple_types,
  				       int *real_type_found);
  
@@ -4282,7 +4282,7 @@ Index: gdb-7.6.1/gdb/value.h
  
  /* For lval_computed values, this structure holds functions used to
     retrieve and set the value (or portions of the value).
-@@ -183,7 +183,8 @@ struct lval_funcs
+@@ -183,7 +183,8 @@
    /* Check the validity of some bits in VALUE.  This should return 1
       if all the bits starting at OFFSET and extending for LENGTH bits
       are valid, or 0 if any bit is invalid.  */
@@ -4292,7 +4292,7 @@ Index: gdb-7.6.1/gdb/value.h
  
    /* Return 1 if any bit in VALUE is valid, 0 if they are all invalid.  */
    int (*check_any_valid) (const struct value *value);
-@@ -201,7 +202,7 @@ struct lval_funcs
+@@ -201,7 +202,7 @@
    /* If non-NULL, this is used to determine whether the indicated bits
       of VALUE are a synthetic pointer.  */
    int (*check_synthetic_pointer) (const struct value *value,
@@ -4301,7 +4301,7 @@ Index: gdb-7.6.1/gdb/value.h
  
    /* Return a duplicate of VALUE's closure, for use in a new value.
       This may simply return the same closure, if VALUE's is
-@@ -238,7 +239,7 @@ extern struct value *allocate_computed_v
+@@ -238,7 +239,7 @@
     Otherwise, return 1.  */
  
  extern int valprint_check_validity (struct ui_file *stream, struct type *type,
@@ -4310,7 +4310,7 @@ Index: gdb-7.6.1/gdb/value.h
  				    const struct value *val);
  
  extern struct value *allocate_optimized_out_value (struct type *type);
-@@ -409,13 +410,13 @@ extern struct value *coerce_array (struc
+@@ -409,13 +410,13 @@
     bits in the given range are valid, zero if any bit is invalid.  */
  
  extern int value_bits_valid (const struct value *value,
@@ -4326,7 +4326,7 @@ Index: gdb-7.6.1/gdb/value.h
  
  /* Given a value, determine whether the contents bytes starting at
     OFFSET and extending for LENGTH bytes are available.  This returns
-@@ -423,7 +424,7 @@ extern int value_bits_synthetic_pointer
+@@ -423,7 +424,7 @@
     byte is unavailable.  */
  
  extern int value_bytes_available (const struct value *value,
@@ -4335,7 +4335,7 @@ Index: gdb-7.6.1/gdb/value.h
  
  /* Like value_bytes_available, but return false if any byte in the
     whole object is unavailable.  */
-@@ -433,7 +434,7 @@ extern int value_entirely_available (str
+@@ -433,7 +434,7 @@
     LENGTH bytes as unavailable.  */
  
  extern void mark_value_bytes_unavailable (struct value *value,
@@ -4344,7 +4344,7 @@ Index: gdb-7.6.1/gdb/value.h
  
  /* Compare LENGTH bytes of VAL1's contents starting at OFFSET1 with
     LENGTH bytes of VAL2's contents starting at OFFSET2.
-@@ -443,7 +444,7 @@ extern void mark_value_bytes_unavailable
+@@ -443,7 +444,7 @@
     example, to compare a complete object value with itself, including
     its enclosing type chunk, you'd do:
  
@@ -4353,7 +4353,7 @@ Index: gdb-7.6.1/gdb/value.h
       value_available_contents (val, 0, val, 0, len);
  
     Returns true iff the set of available contents match.  Unavailable
-@@ -470,9 +471,10 @@ extern void mark_value_bytes_unavailable
+@@ -470,9 +471,10 @@
     gone, it works with const values.  Therefore, this routine must not
     be called with lazy values.  */
  
@@ -4367,7 +4367,7 @@ Index: gdb-7.6.1/gdb/value.h
  
  /* Read LENGTH bytes of memory starting at MEMADDR into BUFFER, which
     is (or will be copied to) VAL's contents buffer offset by
-@@ -481,7 +483,7 @@ extern int value_available_contents_eq (
+@@ -481,7 +483,7 @@
     memory is likewise unavailable.  STACK indicates whether the memory
     is known to be stack memory.  */
  
@@ -4376,7 +4376,7 @@ Index: gdb-7.6.1/gdb/value.h
  			       int stack, CORE_ADDR memaddr,
  			       gdb_byte *buffer, size_t length);
  
-@@ -515,7 +517,7 @@ extern CORE_ADDR unpack_pointer (struct
+@@ -515,7 +517,7 @@
  
  extern int unpack_value_bits_as_long (struct type *field_type,
  				      const gdb_byte *valaddr,
@@ -4385,7 +4385,7 @@ Index: gdb-7.6.1/gdb/value.h
  				      int bitsize,
  				      const struct value *original_value,
  				      LONGEST *result);
-@@ -524,12 +526,12 @@ extern LONGEST unpack_field_as_long (str
+@@ -524,12 +526,12 @@
  				     const gdb_byte *valaddr,
  				     int fieldno);
  extern int unpack_value_field_as_long (struct type *type, const gdb_byte *valaddr,
@@ -4400,7 +4400,7 @@ Index: gdb-7.6.1/gdb/value.h
  					   const struct value *val);
  
  extern void pack_long (gdb_byte *buf, struct type *type, LONGEST num);
-@@ -588,12 +590,12 @@ extern struct value *default_read_var_va
+@@ -588,12 +590,12 @@
  extern struct value *allocate_value (struct type *type);
  extern struct value *allocate_value_lazy (struct type *type);
  extern void allocate_value_contents (struct value *value);
@@ -4419,7 +4419,7 @@ Index: gdb-7.6.1/gdb/value.h
  
  extern struct value *allocate_repeat_value (struct type *type, int count);
  
-@@ -665,16 +667,16 @@ extern int find_overload_match (struct v
+@@ -665,16 +667,16 @@
  
  extern struct value *value_field (struct value *arg1, int fieldno);
  
@@ -4439,7 +4439,7 @@ Index: gdb-7.6.1/gdb/value.h
  
  extern struct value *value_cast_pointers (struct type *, struct value *, int);
  
-@@ -768,7 +770,7 @@ extern void set_internalvar_string (stru
+@@ -768,7 +770,7 @@
  extern void clear_internalvar (struct internalvar *var);
  
  extern void set_internalvar_component (struct internalvar *var,
@@ -4448,7 +4448,7 @@ Index: gdb-7.6.1/gdb/value.h
  				       int bitpos, int bitsize,
  				       struct value *newvalue);
  
-@@ -850,7 +852,7 @@ extern struct value *value_x_unop (struc
+@@ -850,7 +852,7 @@
  				   enum noside noside);
  
  extern struct value *value_fn_field (struct value **arg1p, struct fn_field *f,
@@ -4457,7 +4457,7 @@ Index: gdb-7.6.1/gdb/value.h
  
  extern int binop_types_user_defined_p (enum exp_opcode op,
  				       struct type *type1,
-@@ -878,7 +880,8 @@ extern void release_value_or_incref (str
+@@ -878,7 +880,8 @@
  extern int record_latest_value (struct value *val);
  
  extern void modify_field (struct type *type, gdb_byte *addr,
@@ -4467,7 +4467,7 @@ Index: gdb-7.6.1/gdb/value.h
  
  extern void type_print (struct type *type, const char *varstring,
  			struct ui_file *stream, int show);
-@@ -908,7 +911,7 @@ extern void value_print_array_elements (
+@@ -908,7 +911,7 @@
  extern struct value *value_release_to_mark (struct value *mark);
  
  extern void val_print (struct type *type, const gdb_byte *valaddr,
@@ -4476,7 +4476,7 @@ Index: gdb-7.6.1/gdb/value.h
  		       struct ui_file *stream, int recurse,
  		       const struct value *val,
  		       const struct value_print_options *options,
-@@ -957,10 +960,11 @@ extern struct value *value_literal_compl
+@@ -957,10 +960,11 @@
  extern struct value *find_function_in_inferior (const char *,
  						struct objfile **);
  
@@ -4490,3 +4490,167 @@ Index: gdb-7.6.1/gdb/value.h
  
  /* User function handler.  */
  
+Index: gdb-7.6.1/gdb/aarch64-linux-nat.c
+===================================================================
+--- gdb-7.6.1.orig/gdb/aarch64-linux-nat.c	2016-03-13 22:01:55.936942989 +0100
++++ gdb-7.6.1/gdb/aarch64-linux-nat.c	2016-03-13 22:29:39.228873825 +0100
+@@ -427,14 +427,14 @@
+ static void
+ aarch64_show_debug_reg_state (struct aarch64_debug_reg_state *state,
+ 			      const char *func, CORE_ADDR addr,
+-			      int len, int type)
++			      LONGEST len, int type)
+ {
+   int i;
+ 
+   fprintf_unfiltered (gdb_stdlog, "%s", func);
+   if (addr || len)
+-    fprintf_unfiltered (gdb_stdlog, " (addr=0x%08lx, len=%d, type=%s)",
+-			(unsigned long) addr, len,
++    fprintf_unfiltered (gdb_stdlog, " (addr=0x%08lx, len=%s, type=%s)",
++			(unsigned long) addr, plongest (len),
+ 			type == hw_write ? "hw-write-watchpoint"
+ 			: (type == hw_read ? "hw-read-watchpoint"
+ 			   : (type == hw_access ? "hw-access-watchpoint"
+@@ -866,9 +866,9 @@
+    gdbserver/linux-aarch64-low.c for more information.  */
+ 
+ static void
+-aarch64_align_watchpoint (CORE_ADDR addr, int len, CORE_ADDR *aligned_addr_p,
++aarch64_align_watchpoint (CORE_ADDR addr, LONGEST len, CORE_ADDR *aligned_addr_p,
+ 			  int *aligned_len_p, CORE_ADDR *next_addr_p,
+-			  int *next_len_p)
++			  LONGEST *next_len_p)
+ {
+   int aligned_len;
+   unsigned int offset;
+@@ -988,7 +988,7 @@
+    breakpoint/watchpoint control register.  */
+ 
+ static unsigned int
+-aarch64_point_encode_ctrl_reg (int type, int len)
++aarch64_point_encode_ctrl_reg (int type, LONGEST len)
+ {
+   unsigned int ctrl, ttype;
+ 
+@@ -1034,7 +1034,7 @@
+    Return 0 for any non-compliant ADDR and/or LEN; return 1 otherwise.  */
+ 
+ static int
+-aarch64_point_is_aligned (int is_watchpoint, CORE_ADDR addr, int len)
++aarch64_point_is_aligned (int is_watchpoint, CORE_ADDR addr, LONGEST len)
+ {
+   unsigned int alignment = is_watchpoint ? AARCH64_HWP_ALIGNMENT
+     : AARCH64_HBP_ALIGNMENT;
+@@ -1053,7 +1053,7 @@
+ 
+ static int
+ aarch64_dr_state_insert_one_point (struct aarch64_debug_reg_state *state,
+-				   int type, CORE_ADDR addr, int len)
++				   int type, CORE_ADDR addr, LONGEST len)
+ {
+   int i, idx, num_regs, is_watchpoint;
+   unsigned int ctrl, *dr_ctrl_p, *dr_ref_count;
+@@ -1125,7 +1125,7 @@
+ 
+ static int
+ aarch64_dr_state_remove_one_point (struct aarch64_debug_reg_state *state,
+-				   int type, CORE_ADDR addr, int len)
++				   int type, CORE_ADDR addr, LONGEST len)
+ {
+   int i, num_regs, is_watchpoint;
+   unsigned int ctrl, *dr_ctrl_p, *dr_ref_count;
+@@ -1264,7 +1264,7 @@
+    from that it is an aligned watchpoint to be handled.  */
+ 
+ static int
+-aarch64_handle_aligned_watchpoint (int type, CORE_ADDR addr, int len,
++aarch64_handle_aligned_watchpoint (int type, CORE_ADDR addr, LONGEST len,
+ 				   int is_insert)
+ {
+   struct aarch64_debug_reg_state *state
+@@ -1284,7 +1284,7 @@
+    Return 0 if succeed.  */
+ 
+ static int
+-aarch64_handle_unaligned_watchpoint (int type, CORE_ADDR addr, int len,
++aarch64_handle_unaligned_watchpoint (int type, CORE_ADDR addr, LONGEST len,
+ 				     int is_insert)
+ {
+   struct aarch64_debug_reg_state *state
+@@ -1309,8 +1309,8 @@
+ 	fprintf_unfiltered (gdb_stdlog,
+ "handle_unaligned_watchpoint: is_insert: %d\n"
+ "                             aligned_addr: 0x%08lx, aligned_len: %d\n"
+-"                                next_addr: 0x%08lx,    next_len: %d\n",
+-		 is_insert, aligned_addr, aligned_len, addr, len);
++"                                next_addr: 0x%08lx,    next_len: %s\n",
++		 is_insert, aligned_addr, aligned_len, addr, plongest (len));
+ 
+       if (ret != 0)
+ 	return ret;
+@@ -1322,7 +1322,7 @@
+ /* Implements insertion and removal of a single watchpoint.  */
+ 
+ static int
+-aarch64_handle_watchpoint (int type, CORE_ADDR addr, int len, int is_insert)
++aarch64_handle_watchpoint (int type, CORE_ADDR addr, LONGEST len, int is_insert)
+ {
+   if (aarch64_point_is_aligned (1 /* is_watchpoint */ , addr, len))
+     return aarch64_handle_aligned_watchpoint (type, addr, len, is_insert);
+@@ -1337,15 +1337,15 @@
+    of the type TYPE.  Return 0 on success, -1 on failure.  */
+ 
+ static int
+-aarch64_linux_insert_watchpoint (CORE_ADDR addr, int len, int type,
++aarch64_linux_insert_watchpoint (CORE_ADDR addr, LONGEST len, int type,
+ 				 struct expression *cond)
+ {
+   int ret;
+ 
+   if (debug_hw_points)
+     fprintf_unfiltered (gdb_stdlog,
+-			"insert_watchpoint on entry (addr=0x%08lx, len=%d)\n",
+-			(unsigned long) addr, len);
++			"insert_watchpoint on entry (addr=0x%08lx, len=%s)\n",
++			(unsigned long) addr, plongest (len));
+ 
+   gdb_assert (type != hw_execute);
+ 
+@@ -1369,15 +1369,15 @@
+    type TYPE.  Return 0 on success, -1 on failure.  */
+ 
+ static int
+-aarch64_linux_remove_watchpoint (CORE_ADDR addr, int len, int type,
++aarch64_linux_remove_watchpoint (CORE_ADDR addr, LONGEST len, int type,
+ 				 struct expression *cond)
+ {
+   int ret;
+ 
+   if (debug_hw_points)
+     fprintf_unfiltered (gdb_stdlog,
+-			"remove_watchpoint on entry (addr=0x%08lx, len=%d)\n",
+-			(unsigned long) addr, len);
++			"remove_watchpoint on entry (addr=0x%08lx, len=%s)\n",
++			(unsigned long) addr, plongest (len));
+ 
+   gdb_assert (type != hw_execute);
+ 
+@@ -1398,7 +1398,7 @@
+ /* Implement the "to_region_ok_for_hw_watchpoint" target_ops method.  */
+ 
+ static int
+-aarch64_linux_region_ok_for_hw_watchpoint (CORE_ADDR addr, int len)
++aarch64_linux_region_ok_for_hw_watchpoint (CORE_ADDR addr, LONGEST len)
+ {
+   CORE_ADDR aligned_addr;
+ 
+@@ -1488,7 +1488,7 @@
+ static int
+ aarch64_linux_watchpoint_addr_within_range (struct target_ops *target,
+ 					    CORE_ADDR addr,
+-					    CORE_ADDR start, int length)
++					    CORE_ADDR start, LONGEST length)
+ {
+   return start <= addr && start + length - 1 >= addr;
+ }
