@@ -278,8 +278,8 @@ Index: gdb-7.6.1/gdb/dwarf2read.c
 +        .4byte        .Labbrev1_begin   /* Abbrevs */
 +        .byte        4                  /* Pointer size */
 +        .uleb128        2               /* Abbrev (DW_TAG_compile_unit) */
-+        .4byte        main
-+        .4byte        main+0x10000
++        .4byte        main_label
++        .4byte        main_label+0x10000
 +.Llabel1:
 +        .uleb128        3               /* Abbrev (DW_TAG_base_type) */
 +        .sleb128        4
@@ -288,8 +288,8 @@ Index: gdb-7.6.1/gdb/dwarf2read.c
 +        .uleb128        4               /* Abbrev (DW_TAG_subprogram) */
 +        .ascii        "main\0"
 +        .byte        1
-+        .4byte        main
-+        .4byte        main+0x10000
++        .4byte        main_label
++        .4byte        main_label+0x10000
 +        .uleb128        5               /* Abbrev (DW_TAG_lexical_block) */
 +        .uleb128        6               /* Abbrev (DW_TAG_variable) */
 +        .ascii        "testvar\0"
@@ -359,3 +359,13 @@ Index: gdb-7.6.1/gdb/dwarf2read.c
 +        .byte        0x0                /* Terminator */
 +        .byte        0x0                /* Terminator */
 +        .byte        0x0                /* Terminator */
+diff -dup -rup gdb-7.6.1/gdb/testsuite/gdb.dwarf2/main.c gdb-7.6.1-orig/gdb/testsuite/gdb.dwarf2/main.c
+--- gdb-7.6.1/gdb/testsuite/gdb.dwarf2/main.c	2013-01-01 07:41:22.000000000 +0100
++++ gdb-7.6.1-orig/gdb/testsuite/gdb.dwarf2/main.c	2017-03-08 22:20:21.085438961 +0100
+@@ -20,5 +20,6 @@
+ int
+ main()
+ {
++  asm ("main_label: .globl main_label");
+   return 0;
+ }

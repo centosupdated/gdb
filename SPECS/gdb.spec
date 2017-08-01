@@ -18,6 +18,9 @@
 %global el5 1
 %endif
 
+# Fix RHEL GDB build with devtoolset-*-build installed (RH BZ 1422193).
+%undefine scl
+
 %{?scl:%scl_package gdb}
 %{!?scl:
  %global pkg_name %{name}
@@ -39,7 +42,7 @@ Version: 7.6.1
 
 # The release always contains a leading reserved number, start it at 1.
 # `upstream' is not a part of `name' to stay fully rpm dependencies compatible for the testing.
-Release: 94%{?dist}
+Release: 100%{?dist}
 
 License: GPLv3+ and GPLv3+ with exceptions and GPLv2+ and GPLv2+ with exceptions and GPL+ and LGPLv2+ and BSD and Public Domain
 Group: Development/Debuggers
@@ -833,6 +836,58 @@ Patch992: gdb-rhbz1350436-type-printers-error.patch
 # (Andrew Pinski, RH BZ 1363635).
 Patch1141: gdb-rhbz1363635-aarch64-armv8182.patch
 
+# [ppc*] IBM Power9 and __float128 backport (RH BZ 1320945).
+Patch1156: gdb-rhbz1320945-float128-1of9.patch
+Patch1157: gdb-rhbz1320945-float128-2of9.patch
+Patch1158: gdb-rhbz1320945-float128-3of9.patch
+Patch1159: gdb-rhbz1320945-float128-4of9.patch
+Patch1160: gdb-rhbz1320945-float128-5of9.patch
+Patch1161: gdb-rhbz1320945-float128-6of9.patch
+Patch1162: gdb-rhbz1320945-float128-7of9.patch
+Patch1163: gdb-rhbz1320945-float128-8of9.patch
+Patch1164: gdb-rhbz1320945-float128-9of9.patch
+Patch1165: gdb-rhbz1320945-power9pre-1of3.patch
+Patch1166: gdb-rhbz1320945-power9pre-2of3.patch
+Patch1167: gdb-rhbz1320945-power9pre-3of3.patch
+Patch1172: gdb-rhbz1320945-power9-01of38.patch
+Patch1173: gdb-rhbz1320945-power9-02of38.patch
+Patch1174: gdb-rhbz1320945-power9-03of38.patch
+Patch1175: gdb-rhbz1320945-power9-04of38.patch
+Patch1176: gdb-rhbz1320945-power9-05of38.patch
+Patch1177: gdb-rhbz1320945-power9-06of38.patch
+Patch1178: gdb-rhbz1320945-power9-07of38.patch
+Patch1179: gdb-rhbz1320945-power9-08of38.patch
+Patch1180: gdb-rhbz1320945-power9-09of38.patch
+Patch1181: gdb-rhbz1320945-power9-10of38.patch
+Patch1182: gdb-rhbz1320945-power9-11of38.patch
+Patch1183: gdb-rhbz1320945-power9-12of38.patch
+Patch1184: gdb-rhbz1320945-power9-13of38.patch
+Patch1185: gdb-rhbz1320945-power9-14of38.patch
+Patch1186: gdb-rhbz1320945-power9-15of38.patch
+Patch1187: gdb-rhbz1320945-power9-16of38.patch
+Patch1188: gdb-rhbz1320945-power9-17of38.patch
+Patch1189: gdb-rhbz1320945-power9-18of38.patch
+Patch1190: gdb-rhbz1320945-power9-19of38.patch
+Patch1191: gdb-rhbz1320945-power9-20of38.patch
+Patch1192: gdb-rhbz1320945-power9-21of38.patch
+Patch1193: gdb-rhbz1320945-power9-22of38.patch
+Patch1194: gdb-rhbz1320945-power9-23of38.patch
+Patch1195: gdb-rhbz1320945-power9-24of38.patch
+Patch1196: gdb-rhbz1320945-power9-25of38.patch
+Patch1197: gdb-rhbz1320945-power9-26of38.patch
+Patch1198: gdb-rhbz1320945-power9-27of38.patch
+Patch1199: gdb-rhbz1320945-power9-28of38.patch
+Patch1200: gdb-rhbz1320945-power9-29of38.patch
+Patch1201: gdb-rhbz1320945-power9-30of38.patch
+Patch1202: gdb-rhbz1320945-power9-31of38.patch
+Patch1203: gdb-rhbz1320945-power9-32of38.patch
+Patch1204: gdb-rhbz1320945-power9-33of38.patch
+Patch1205: gdb-rhbz1320945-power9-34of38.patch
+Patch1206: gdb-rhbz1320945-power9-35of38.patch
+Patch1207: gdb-rhbz1320945-power9-36of38.patch
+Patch1208: gdb-rhbz1320945-power9-37of38.patch
+Patch1209: gdb-rhbz1320945-power9-38of38.patch
+
 %if 0%{!?rhel:1} || 0%{?rhel} > 6
 # RL_STATE_FEDORA_GDB would not be found for:
 # Patch642: gdb-readline62-ask-more-rh.patch
@@ -1172,6 +1227,9 @@ find -name "*.info*"|xargs rm -f
 %patch850 -p1
 %patch851 -p1
 %patch852 -p1
+%patch1165 -p1
+%patch1166 -p1
+%patch1167 -p1
 %patch928 -p1
 %patch929 -p1
 %patch930 -p1
@@ -1309,6 +1367,53 @@ find -name "*.info*"|xargs rm -f
 %patch1128 -p1
 %patch1129 -p1
 %patch1141 -p1
+%patch1156 -p1
+%patch1157 -p1
+%patch1158 -p1
+%patch1159 -p1
+%patch1160 -p1
+%patch1161 -p1
+%patch1162 -p1
+%patch1163 -p1
+%patch1164 -p1
+%patch1172 -p1
+%patch1173 -p1
+%patch1174 -p1
+%patch1175 -p1
+%patch1176 -p1
+%patch1177 -p1
+%patch1178 -p1
+%patch1179 -p1
+%patch1180 -p1
+%patch1181 -p1
+%patch1182 -p1
+%patch1183 -p1
+%patch1184 -p1
+%patch1185 -p1
+%patch1186 -p1
+%patch1187 -p1
+%patch1188 -p1
+%patch1189 -p1
+%patch1190 -p1
+%patch1191 -p1
+%patch1192 -p1
+%patch1193 -p1
+%patch1194 -p1
+%patch1195 -p1
+%patch1196 -p1
+%patch1197 -p1
+%patch1198 -p1
+%patch1199 -p1
+%patch1200 -p1
+%patch1201 -p1
+%patch1202 -p1
+%patch1203 -p1
+%patch1204 -p1
+%patch1205 -p1
+%patch1206 -p1
+%patch1207 -p1
+%patch1208 -p1
+%patch1209 -p1
 
 %if 0%{?scl:1}
 %patch836 -p1 -R
@@ -1834,6 +1939,25 @@ fi
 %endif # 0%{!?el5:1} || "%{_target_cpu}" == "noarch"
 
 %changelog
+* Tue Jun 13 2017 Jan Kratochvil <jan.kratochvil@redhat.com> - 7.6.1-100.el7
+- [ppc*] IBM Power9 backport extension (RH BZ 1320945).
+
+* Fri Apr 21 2017 Jan Kratochvil <jan.kratochvil@redhat.com> - 7.6.1-99.el7
+- [ppc*] Fix gdb.arch/powerpc-power7.exp testcase regression (RH BZ 1440044).
+
+* Sun Mar 19 2017 Jan Kratochvil <jan.kratochvil@redhat.com> - 7.6.1-98.el7
+- [ppc*] IBM Power9 and __float128 backport (RH BZ 1320945).
+
+* Fri Mar 10 2017 Jan Kratochvil <jan.kratochvil@redhat.com> - 7.6.1-97.el7
+- [testsuite] [ppc*,s390*] Do not FAIL rhbz1261564-aarch64-watchpoint.exp
+  (RH BZ 1352563).
+
+* Wed Mar  8 2017 Jan Kratochvil <jan.kratochvil@redhat.com> - 7.6.1-96.el7
+- [testsuite] Fix ppc64 run of dw2-lexical-block-bare.exp (RH BZ 1357079).
+
+* Mon Mar  6 2017 Jan Kratochvil <jan.kratochvil@redhat.com> - 7.6.1-95.el7
+- Fix RHEL GDB build with devtoolset-*-build installed (RH BZ 1422193).
+
 * Wed Aug  3 2016 Jan Kratochvil <jan.kratochvil@redhat.com> - 7.6.1-94.el7
 - [aarch64] Fix ARMv8.1/v8.2 for hw watchpoint and breakpoint
   (Andrew Pinski, RH BZ 1363635).
