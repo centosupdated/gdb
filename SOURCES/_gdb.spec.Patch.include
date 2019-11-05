@@ -575,7 +575,75 @@ Patch140: gdb-rhbz1560010-fix-assertion-symbol-language-dict-language-4of5.patch
 # Keith Seitz, RHBZ#1560010.
 Patch141: gdb-rhbz1560010-fix-assertion-symbol-language-dict-language-5of5.patch
 
+# Fix 'gdb suggests using "dnf debuginfo-install'
+# Keith Seitz, RHBZ 1666249
+Patch142: gdb-rhbz1666249-suggest-yum-instead-of-dnf.patch
+
+# Fix 'libiberty: Memory leak in demangle_template function resulting in a denial of service"
+# Simon Marchi, RH BZ 1668635
+Patch143: gdb-rhbz1668635-libiberty-demangle_template-memleak.patch
+
 # Fix 'gdb fails to read zN registers from corefile with aarch64 SVE'
 # Alan Hayward, RH BZ 1669953
-Patch142: gdb-rhbz1669953-aarch64-sve-binutils.patch
+Patch144: gdb-rhbz1669953-aarch64-sve-binutils.patch
+
+# Fix remote.c build failure
+# Szabolcs Nagy, RH BZ 1187581
+Patch145: gdb-rhbz1187581-power8-regs-not-in-8.2-01of15.patch
+
+# Add grok/write functions for new ppc core note sections
+# Edjunior Barbosa Machado, RH BZ 1187581
+Patch146: gdb-rhbz1187581-power8-regs-not-in-8.2-02of15.patch
+
+# Zero-initialize linux note sections
+# Pedro Franco de Carvalho, RH BZ 1187581
+Patch147: gdb-rhbz1187581-power8-regs-not-in-8.2-03of15.patch
+
+# [PowerPC] Don't zero-initialize vector register buffers
+# Pedro Franco de Carvalho, RH BZ 1187581
+Patch148: gdb-rhbz1187581-power8-regs-not-in-8.2-04of15.patch
+
+# Add decfloat registers to float reggroup
+# Pedro Franco de Carvalho, RH BZ 1187581
+Patch149: gdb-rhbz1187581-power8-regs-not-in-8.2-05of15.patch
+
+# [PowerPC] Remove rs6000_pseudo_register_reggroup_p
+# Pedro Franco de Carvalho, RH BZ 1187581
+Patch150: gdb-rhbz1187581-power8-regs-not-in-8.2-06of15.patch
+
+# [PowerPC] Fix two if statements in gdb/ppc-linux-nat.c
+# Pedro Franco de Carvalho, RH BZ 1187581
+Patch151: gdb-rhbz1187581-power8-regs-not-in-8.2-07of15.patch
+
+# [PowerPC] Fix indentation in arch/ppc-linux-common.c
+# Pedro Franco de Carvalho, RH BZ 1187581
+Patch152: gdb-rhbz1187581-power8-regs-not-in-8.2-08of15.patch
+
+# [PowerPC] Refactor have_ initializers in rs6000-tdep.c
+# Pedro Franco de Carvalho, RH BZ 1187581
+Patch153: gdb-rhbz1187581-power8-regs-not-in-8.2-09of15.patch
+
+# [PowerPC] Add support for PPR and DSCR
+# Edjunior Barbosa Machado and Pedro Franco de Carvalho, RH BZ 1187581
+Patch154: gdb-rhbz1187581-power8-regs-not-in-8.2-10of15.patch
+
+# [PowerPC] Add support for TAR
+# Edjunior Barbosa Machado and Pedro Franco de Carvalho, RH BZ 1187581
+Patch155: gdb-rhbz1187581-power8-regs-not-in-8.2-11of15.patch
+
+# [PowerPC] Add support for EBB and PMU registers
+# Edjunior Barbosa Machado and Pedro Franco de Carvalho, RH BZ 1187581m
+Patch156: gdb-rhbz1187581-power8-regs-not-in-8.2-12of15.patch
+
+# [PowerPC] Reject tdescs with VSX and no FPU or Altivec
+# Pedro Franco de Carvalho, RH BZ 1187581
+Patch157: gdb-rhbz1187581-power8-regs-not-in-8.2-13of15.patch
+
+# [PowerPC] Add support for HTM registers
+# Edjunior Barbosa Machado and Pedro Franco de Carvalho, RH BZ 1187581
+Patch158: gdb-rhbz1187581-power8-regs-not-in-8.2-14of15.patch
+
+# [PowerPC] Document requirements for VSX feature
+# Pedro Franco de Carvalho, RH BZ 1187581
+Patch159: gdb-rhbz1187581-power8-regs-not-in-8.2-15of15.patch
 

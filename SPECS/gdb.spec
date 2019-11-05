@@ -506,7 +506,9 @@ cd %{gdb_build}$fprofile
 export CFLAGS="$RPM_OPT_FLAGS %{?_with_asan:-fsanitize=address}"
 export LDFLAGS="%{?__global_ldflags} %{?_with_asan:-fsanitize=address}"
 
-%if 0%{!?rhel:1} || 0%{?rhel} > 7
+# Messaging on RHEL8 is still to use yum (even though that only
+# redirects to dnf).  rhbz1666249
+%if 0%{!?rhel:1}
 CFLAGS="$CFLAGS -DDNF_DEBUGINFO_INSTALL"
 %endif
 
@@ -1032,9 +1034,15 @@ fi
 %endif
 
 %changelog
-* Thu Apr 25 2019 Keith Seitz <keiths@redhat.com> - 8.2-6.el8
-- Backport "Fix 'gdb fails to read zN registers from corefile with aarc64 SVE'"
-  (Alan Hayward, RH BZ 1699376)
+* Wed Apr  3 2019 Keith Seitz <keiths@redhat.com> 8.2-6.el8
+- Fix yum vs dnf messaging for RHEL8 (RH BZ 1666249):
+  Add gdb-rhbz1666249-suggest-yum-instead-of-dnf.pattch
+  Do not define DNF_DEBUGINFO_INSTALL for RHEL.
+- Backport "Remove support for old mangling schemes"
+  (Simon Marchi, RH BZ 1668635)
+- Backport "Add checks for the NT_ARM_SVE section in a core file."
+  (Alan Hayward, RH BZ 1669953)
+- Backport more Power8 support (IBM, RH BZ 1187581)
 
 * Fri Jan 11 2019 Keith Seitz <keiths@redhat.com> - 8.2-5.el8
 - Merge from Fedora 29:
