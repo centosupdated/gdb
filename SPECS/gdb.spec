@@ -26,7 +26,7 @@ Version: 8.2
 
 # The release always contains a leading reserved number, start it at 1.
 # `upstream' is not a part of `name' to stay fully rpm dependencies compatible for the testing.
-Release: 6%{?dist}
+Release: 8%{?dist}
 
 License: GPLv3+ and GPLv3+ with exceptions and GPLv2+ and GPLv2+ with exceptions and GPL+ and LGPLv2+ and LGPLv3+ and BSD and Public Domain and GFDL
 Group: Development/Debuggers
@@ -1034,6 +1034,15 @@ fi
 %endif
 
 %changelog
+* Tue Oct 22 2019 Keith Seitz <keiths@redhat.com> - 8.2-8.el8
+- Fix buffer overflow reading sections with invalid sizes
+  (Keith Seitz, RH BZ 1742099)
+
+* Thu Oct 17 2019 Keith Seitz <keiths@redhat.com> - 8.2-7.el8
+- Fix segfault that happens on parse_macro_definition because
+  debugedit corrupts the .debug_macro section (Sergio Durigan Junior,
+  RH BZ 1708192).
+
 * Wed Apr  3 2019 Keith Seitz <keiths@redhat.com> 8.2-6.el8
 - Fix yum vs dnf messaging for RHEL8 (RH BZ 1666249):
   Add gdb-rhbz1666249-suggest-yum-instead-of-dnf.pattch
