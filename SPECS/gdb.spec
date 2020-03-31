@@ -42,7 +42,7 @@ Version: 7.6.1
 
 # The release always contains a leading reserved number, start it at 1.
 # `upstream' is not a part of `name' to stay fully rpm dependencies compatible for the testing.
-Release: 115%{?dist}
+Release: 119%{?dist}
 
 License: GPLv3+ and GPLv3+ with exceptions and GPLv2+ and GPLv2+ with exceptions and GPL+ and LGPLv2+ and BSD and Public Domain
 Group: Development/Debuggers
@@ -301,10 +301,6 @@ Patch235: gdb-6.3-bz231832-obstack-2gb.patch
 # Allow running `/usr/bin/gcore' with provided but inaccessible tty (BZ 229517).
 #=fedoratest
 Patch245: gdb-6.6-bz229517-gcore-without-terminal.patch
-
-# Notify user of a child forked process being detached (BZ 235197).
-#=push: This is more about discussion if/what should be printed.
-Patch247: gdb-6.6-bz235197-fork-detach-info.patch
 
 # Avoid too long timeouts on failing cases of "annota1.exp annota3.exp".
 #=fedoratest
@@ -941,6 +937,9 @@ Patch1278: gdb-rhbz1347993-aarch64-hw-watchpoint.patch
 # Backport symtab/23853 symlinked default symtab (RH BZ 1639077)
 Patch1280: gdb-rhbz1639077-symlink-default-symtab.patch
 
+# Backport print inferior-events (RH BZ 1677918)
+Patch1281: gdb-rhbz1677918-print-inferior-events.patch
+
 %if 0%{!?rhel:1} || 0%{?rhel} > 6
 # RL_STATE_FEDORA_GDB would not be found for:
 # Patch642: gdb-readline62-ask-more-rh.patch
@@ -1195,7 +1194,6 @@ find -name "*.info*"|xargs rm -f
 %patch234 -p1
 %patch235 -p1
 %patch245 -p1
-%patch247 -p1
 %patch254 -p1
 %patch258 -p1
 %patch260 -p1
@@ -1496,6 +1494,7 @@ find -name "*.info*"|xargs rm -f
 %patch1276 -p1
 %patch1277 -p1
 %patch1280 -p1
+%patch1281 -p2
 
 %if 0%{?scl:1}
 %patch836 -p1 -R
@@ -2023,6 +2022,21 @@ fi
 %endif # 0%{!?el5:1} || "%{_target_cpu}" == "noarch"
 
 %changelog
+* Sun Dec  1 2019 Jan Kratochvil <jan.kratochvil@redhat.com> - 7.6.1-119.el7
+- Fix the source files symlinks (Jan Kratochvil, RH BZ 1639077 and RH BZ 1750470).
+
+* Mon Nov 18 2019 Keith Seitz <keiths@redhat.com> - 7.6.1-118.el7
+- Really fix breakpoint reset error when symtab is symlinked
+  (Keith Seitz, RH BZ 1750470)
+
+* Mon Nov 11 2019 Keith Seitz <keiths@redhat.com> - 7.6.1-117.el7
+- Fix breakpoint reset error when symtab is symlinked
+  (Keith Seitz, RH BZ 1750470)
+
+* Wed Jul 24 2019 Keith Seitz <keiths@redhat.com> - 7.6.1-116.el7
+- Backport print inferior-events patch
+  (Sergio Durigan et al, RH BZ 1677918)
+
 * Fri Mar  1 2019 Keith Seitz <keiths@redhat.com> - 7.6.1-115.el7
 - Fix symlinked default symtab bug (RH BZ 1639077).
 
