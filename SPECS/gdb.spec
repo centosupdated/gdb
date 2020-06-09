@@ -26,7 +26,7 @@ Version: 8.2
 
 # The release always contains a leading reserved number, start it at 1.
 # `upstream' is not a part of `name' to stay fully rpm dependencies compatible for the testing.
-Release: 11%{?dist}
+Release: 12%{?dist}
 
 License: GPLv3+ and GPLv3+ with exceptions and GPLv2+ and GPLv2+ with exceptions and GPL+ and LGPLv2+ and LGPLv3+ and BSD and Public Domain and GFDL
 Group: Development/Debuggers
@@ -1034,6 +1034,9 @@ fi
 %endif
 
 %changelog
+* Tue May 12 2020 Keith Seitz <keiths@redhat.com> - 8.2-12.el8
+- Include support for z15 record/replay (RH BZ 1659535)
+
 * Thu Jan 23 2020 Sergio Durigan Junior <sergiodj@redhat.com> - 8.2-11.el8
 - Revert previous change (RH BZ 1786466).
 
