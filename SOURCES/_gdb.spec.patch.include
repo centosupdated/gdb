@@ -159,3 +159,7 @@
 %patch159 -p1
 %patch160 -p1
 %patch161 -p1
+%patch162 -p1
+%patch163 -p1
+%patch164 -p1
+%patch165 -p1

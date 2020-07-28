@@ -26,7 +26,7 @@ Version: 8.2
 
 # The release always contains a leading reserved number, start it at 1.
 # `upstream' is not a part of `name' to stay fully rpm dependencies compatible for the testing.
-Release: 8%{?dist}
+Release: 12%{?dist}
 
 License: GPLv3+ and GPLv3+ with exceptions and GPLv2+ and GPLv2+ with exceptions and GPL+ and LGPLv2+ and LGPLv3+ and BSD and Public Domain and GFDL
 Group: Development/Debuggers
@@ -1034,6 +1034,19 @@ fi
 %endif
 
 %changelog
+* Tue May 12 2020 Keith Seitz <keiths@redhat.com> - 8.2-12.el8
+- Include support for z15 record/replay (RH BZ 1659535)
+
+* Thu Jan 23 2020 Sergio Durigan Junior <sergiodj@redhat.com> - 8.2-11.el8
+- Revert previous change (RH BZ 1786466).
+
+* Thu Jan 16 2020 Sergio Durigan Junior <sergiodj@redhat.com> - 8.2-10.el8
+- Do not build i686 RPMs.  Make the x86_64 RPMs Obsoletes/Provides
+  previous i686 RPMs (RH BZ 1786466).
+
+* Wed Jan  8 2020 Sergio Durigan Junior <sergiodj@redhat.com> - 8.2-9.el8
+- Implement s390x arch13 support (Andreas Krebbel, RH BZ 1768593).
+
 * Tue Oct 22 2019 Keith Seitz <keiths@redhat.com> - 8.2-8.el8
 - Fix buffer overflow reading sections with invalid sizes
   (Keith Seitz, RH BZ 1742099)
