@@ -42,7 +42,7 @@ Version: 7.6.1
 
 # The release always contains a leading reserved number, start it at 1.
 # `upstream' is not a part of `name' to stay fully rpm dependencies compatible for the testing.
-Release: 119%{?dist}
+Release: 120%{?dist}
 
 License: GPLv3+ and GPLv3+ with exceptions and GPLv2+ and GPLv2+ with exceptions and GPL+ and LGPLv2+ and BSD and Public Domain
 Group: Development/Debuggers
@@ -940,6 +940,13 @@ Patch1280: gdb-rhbz1639077-symlink-default-symtab.patch
 # Backport print inferior-events (RH BZ 1677918)
 Patch1281: gdb-rhbz1677918-print-inferior-events.patch
 
+# Update C parser so that it doesn't classify struct members as
+# filenames (RH BZ 1815690)
+Patch1282: gdb-rhbz1815690-structop-filename.patch
+
+# Fix comma handling in path names (RH BZ 1779246)
+Patch1283: gdb-rhbz1779246-comma-handling.patch
+
 %if 0%{!?rhel:1} || 0%{?rhel} > 6
 # RL_STATE_FEDORA_GDB would not be found for:
 # Patch642: gdb-readline62-ask-more-rh.patch
@@ -1495,6 +1502,8 @@ find -name "*.info*"|xargs rm -f
 %patch1277 -p1
 %patch1280 -p1
 %patch1281 -p2
+%patch1282 -p1
+%patch1283 -p1
 
 %if 0%{?scl:1}
 %patch836 -p1 -R
@@ -2022,6 +2031,10 @@ fi
 %endif # 0%{!?el5:1} || "%{_target_cpu}" == "noarch"
 
 %changelog
+* Tue May 12 2020 Keith Seitz <keiths@redhat.com> - 7.6.120.el7
+- Don't classify struct members as filenames (numerous, RH BZ 1815690)
+- Fix commas in source paths bugs (Keith Seitz, RH BZ 1779246)
+
 * Sun Dec  1 2019 Jan Kratochvil <jan.kratochvil@redhat.com> - 7.6.1-119.el7
 - Fix the source files symlinks (Jan Kratochvil, RH BZ 1639077 and RH BZ 1750470).
 
