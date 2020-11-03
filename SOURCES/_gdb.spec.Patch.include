@@ -670,3 +670,7 @@ Patch163: gdb-rhbz1768593-s390x-arch13-02.patch
 # RHBZ 1768593, Andreas Krebbel
 Patch164: gdb-rhbz1768593-s390x-arch13-03.patch
 
+# Backport z15 record/replay
+# Andreas Arnaz, RH BZ 1659535
+Patch165: gdb-rhbz1659535-z15-record-replay.patch
+
