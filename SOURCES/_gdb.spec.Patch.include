@@ -674,3 +674,72 @@ Patch164: gdb-rhbz1768593-s390x-arch13-03.patch
 # Andreas Arnaz, RH BZ 1659535
 Patch165: gdb-rhbz1659535-z15-record-replay.patch
 
+# Fix terminal problems when error() is called
+# Alan Hayward (RH BZ 1852580)
+Patch166: gdb-rhbz1852580-terminal-woes.patch
+
+# Remove hack for GDB which sets the section size to 0
+# Kevin Buettner, RH BZ 1842691
+Patch167: gdb-rhbz1842691-corefile-mem-access-1of15.patch
+
+# Adjust corefile.exp test to show regression after bfd hack removal
+# Kevin Buettner, RH BZ 1842691
+Patch168: gdb-rhbz1842691-corefile-mem-access-2of15.patch
+
+# section_table_xfer_memory: Replace section name with callback predicate
+# Kevin Buettner, RH BZ 1842691
+Patch169: gdb-rhbz1842691-corefile-mem-access-3of15.patch
+
+# Provide access to non SEC_HAS_CONTENTS core file sections
+# Kevin Buettner, RH BZ 1842961
+Patch170: gdb-rhbz1842691-corefile-mem-access-4of15.patch
+
+# Test ability to access unwritten-to mmap data in core file
+# Kevin Buettner, RH BZ 1842961
+Patch171: gdb-rhbz1842691-corefile-mem-access-5of15.patch
+
+# Update binary_get_section_contents to seek using section's file position
+# Kevin Buettner, RH BZ 1842961
+Patch172: gdb-rhbz1842691-corefile-mem-access-6of15.patch
+
+# Add new gdbarch method, read_core_file_mappings
+# Kevin Buettner, RH BZ 1842961
+Patch173: gdb-rhbz1842691-corefile-mem-access-7of15.patch
+
+# Use NT_FILE note section for reading core target memory
+# Kevin Buettner, RH BZ 1842961
+Patch174: gdb-rhbz1842691-corefile-mem-access-8of15.patch
+
+# Add test for accessing read-only mmapped data in a core file
+# Kevin Buettner, RH BZ 1842691
+Patch175: gdb-rhbz1842691-corefile-mem-access-9of15.patch
+
+# gcore command: Place all file-backed mappings in NT_FILE note
+# Kevin Buettner, RH BZ 1842961
+Patch176: gdb-rhbz1842691-corefile-mem-access-10of15.patch
+
+# Adjust coredump-filter.exp to account for NT_FILE note handling
+# Kevin Buettner, RH BZ 1842961
+Patch177: gdb-rhbz1842691-corefile-mem-access-11of15.patch
+
+# Add new command "maint print core-file-backed-mappings"
+# Kevin Buettner, RH BZ 1842961
+Patch178: gdb-rhbz1842691-corefile-mem-access-12of15.patch
+
+# Add documentation for "maint print core-file-backed-mappings"
+# Kevin Buettner, RH BZ 1842961
+Patch179: gdb-rhbz1842691-corefile-mem-access-13of15.patch
+
+# New core file tests with mappings over existing program memory
+# Kevin Buettner, RH BZ 1842961
+Patch180: gdb-rhbz1842691-corefile-mem-access-14of15.patch
+
+# Add period to help text for maint print core-file-backed-mappings
+# Kevin Buettner, RH BZ 1842961
+Patch181: gdb-rhbz1842691-corefile-mem-access-15of15.patch
+
+# Backport "Stop the BFD library from issuing a warning message when
+# processing allocated sections in debuginfo files that lie outside of
+# Nick Clifton and Keith Seitz, RH BZ 1878810
+Patch182: gdb-rhbz1878810-bfd-suppress-loadable-section-outside-ELF-sections.patch
+

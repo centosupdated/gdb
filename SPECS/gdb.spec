@@ -26,7 +26,7 @@ Version: 8.2
 
 # The release always contains a leading reserved number, start it at 1.
 # `upstream' is not a part of `name' to stay fully rpm dependencies compatible for the testing.
-Release: 12%{?dist}
+Release: 14%{?dist}
 
 License: GPLv3+ and GPLv3+ with exceptions and GPLv2+ and GPLv2+ with exceptions and GPL+ and LGPLv2+ and LGPLv3+ and BSD and Public Domain and GFDL
 Group: Development/Debuggers
@@ -57,8 +57,21 @@ Recommends: dnf-command(debuginfo-install)
 # below, but it cannot hurt either -- rdieter
 Conflicts: gdb-headless < 7.12-29
 
+# Do not permit installations of 32-bit package. RH BZ 1853140
+%ifarch %{ix86}
+Conflicts: libc.so.6()(64bit)
+%endif
+
 Summary: A stub package for GNU source-level debugger
 Requires: gdb-headless%{?_isa} = %{version}-%{release}
+# Obsolete previous versions with this version, which should force users
+# of the i686 package to update/install the x86_64 version.
+# RH BZ 1853140
+%ifarch x86_64
+Provides: gdb = %{version}-%{release}
+Obsoletes: gdb < %{version}-%{release}
+%endif
+%endif
 
 %description
 'gdb' package is only a stub to install gcc-gdb-plugin for 'compile' commands.
@@ -66,6 +79,13 @@ See package 'gdb-headless'.
 
 %package headless
 Group: Development/Debuggers
+
+# Obsolete previous versions with this version, which should force users
+# of the i686 package to update/install the x86_64 version.
+# RH BZ 1853140
+%ifarch x86_64
+Provides: gdb-headless = %{version}-%{release}
+Obsoletes: gdb-headless < %{version}-%{release}
 %endif
 
 Summary: A GNU source-level debugger for C, C++, Fortran, Go and other languages
@@ -378,6 +398,14 @@ and printing their data.
 %package gdbserver
 Summary: A standalone server for GDB (the GNU source-level debugger)
 Group: Development/Debuggers
+
+# Obsolete previous versions with this version, which should force users
+# of the i686 package to update/install the x86_64 version.
+# RH BZ 1853140
+%ifarch x86_64
+Provides: gdb-gdbserver = %{version}-%{release}
+Obsoletes: gdb-gdbserver < %{version}-%{release}
+%endif
 
 %description gdbserver
 GDB, the GNU debugger, allows you to debug programs written in C, C++,
@@ -1034,6 +1062,19 @@ fi
 %endif
 
 %changelog
+* Fri Nov  13 2020 Keith Seitz <keiths@redhat.com> - 8.2-14.el8
+- Obsolete earlier versions on x86_64 and conflict with 64-bit
+  glibc on ix86. (Keith Seitz, RH BZ 1853140)
+- Really fix 1878810 (Keith Seitz, RH BZ 1878810)
+
+* Wed Nov  4 2020 Keith Seitz <keiths@redhat.com> - 8.2-13.el8
+- Backport "Fix terminal problems when error() is called."
+  (Alan Hayward RH BZ 1852580)
+- Backport "core file memory access problem."
+  (Kevin Buettner, RH BZ 1785126)
+- Backport "Stop the BFD library from issuing a warning message..."
+  (Nick Clifton, RH BZ 1878810)
+
 * Tue May 12 2020 Keith Seitz <keiths@redhat.com> - 8.2-12.el8
 - Include support for z15 record/replay (RH BZ 1659535)
 
