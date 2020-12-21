@@ -180,3 +180,5 @@
 %patch180 -p1
 %patch181 -p1
 %patch182 -p1
+%patch183 -p1
+%patch184 -p1

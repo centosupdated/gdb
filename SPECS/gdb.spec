@@ -26,7 +26,7 @@ Version: 8.2
 
 # The release always contains a leading reserved number, start it at 1.
 # `upstream' is not a part of `name' to stay fully rpm dependencies compatible for the testing.
-Release: 14%{?dist}
+Release: 15%{?dist}
 
 License: GPLv3+ and GPLv3+ with exceptions and GPLv2+ and GPLv2+ with exceptions and GPL+ and LGPLv2+ and LGPLv3+ and BSD and Public Domain and GFDL
 Group: Development/Debuggers
@@ -1062,6 +1062,12 @@ fi
 %endif
 
 %changelog
+* Fri Dec 11 2020 Keith Seitz <keiths@redhat.com> - 8.2-15.el8
+- Backport "Correct recording of 'store on condition' insns"
+  (Andreas Arnaz, RH BZ 1903374)
+- Backport "Fortran dynamic type related fixes"
+  (Andrew Burgess, RH BZ 1905701)
+
 * Fri Nov  13 2020 Keith Seitz <keiths@redhat.com> - 8.2-14.el8
 - Obsolete earlier versions on x86_64 and conflict with 64-bit
   glibc on ix86. (Keith Seitz, RH BZ 1853140)
