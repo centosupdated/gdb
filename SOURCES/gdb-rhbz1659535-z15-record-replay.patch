@@ -1,10 +1,14 @@
+From FEDORA_PATCHES Mon Sep 17 00:00:00 2001
+From: Keith Seitz <keiths@redhat.com>
+Date: Tue, 12 May 2020 15:38:27 -0400
+Subject: gdb-rhbz1659535-z15-record-replay.patch
+
 ;; Backport z15 record/replay
 ;; Andreas Arnaz, RH BZ 1659535
 
-commit 6d9d6da48e84a65871a9d72fa785105d603990a6
-Author: Andreas Arnez <arnez@linux.ibm.com>
-Date:   Wed Oct 9 11:09:22 2019 +0200
-
+   commit 6d9d6da48e84a65871a9d72fa785105d603990a6
+   Author: Andreas Arnez <arnez@linux.ibm.com>
+   Date: Wed Oct 9 11:09:22 2019 +0200
     s390: Add record/replay support for arch13 instructions
 
     Enable recording most of the new "arch13" instructions on z/Architecture
