@@ -751,3 +751,35 @@ Patch183: gdb-rhbz1905701-DWARF-data_location.patch
 # Andreas Arnaz (RH BZ 1903374)
 Patch184: gdb-rhbz1903374-s390x-store-on-condition.patch
 
+# Fix segfault with nameless fortran modules.
+# Bernhard Heckel, RH BZ 1943673
+Patch185: gdb-rhbz1934673-fortran-nameless-modules.patch
+
+# Backport "Add low_new_clone method to linux_nat_target."
+# (Pedro Franco de Carvalho, RH BZ 1854784)
+Patch186: gdb-rhbz1854784-powerpc-remove-region-limit-dawr-1of7.patch
+
+# Backport "Add linux_get_hwcap"
+# (Alan Hayward, RH BZ 1854784)
+Patch187: gdb-rhbz1854784-powerpc-remove-region-limit-dawr-2of7.patch
+
+# Backport "[PowerPC] Move up some register access routines"
+# (Pedro Franco de Carvalho, RH BZ 1854784)
+Patch188: gdb-rhbz1854784-powerpc-remove-region-limit-dawr-3of7.patch
+
+# Backport "[PowerPC] Fix debug register issues in ppc-linux-nat"
+# (Pedro Franco de Carvalho, RH BZ 1854784)
+Patch189: gdb-rhbz1854784-powerpc-remove-region-limit-dawr-4of7.patch
+
+# Backport "[PowerPC] Use < 0 and >= 0 for watchpoint ptrace calls"
+# (Pedro Franco de Carvalho, RH BZ 1854784)
+Patch190: gdb-rhbz1854784-powerpc-remove-region-limit-dawr-5of7.patch
+
+# Backport "[PowerPC] Always clear watchpoint with PTRACE_SET_DEBUGREG"
+# (Pedro Franco de Carvalho, RH BZ 1854784)
+Patch191: gdb-rhbz1854784-powerpc-remove-region-limit-dawr-6of7.patch
+
+# Backport "PowerPC remove 512 bytes region limit if 2nd DAWR is available."
+# (Rogerio Alves, RH BZ 1854784)
+Patch192: gdb-rhbz1854784-powerpc-remove-region-limit-dawr-7of7.patch
+

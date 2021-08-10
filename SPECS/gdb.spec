@@ -26,7 +26,7 @@ Version: 8.2
 
 # The release always contains a leading reserved number, start it at 1.
 # `upstream' is not a part of `name' to stay fully rpm dependencies compatible for the testing.
-Release: 15%{?dist}
+Release: 16%{?dist}
 
 License: GPLv3+ and GPLv3+ with exceptions and GPLv2+ and GPLv2+ with exceptions and GPL+ and LGPLv2+ and LGPLv3+ and BSD and Public Domain and GFDL
 Group: Development/Debuggers
@@ -1062,6 +1062,13 @@ fi
 %endif
 
 %changelog
+* Wed Jul 14 2021 Keith Seitz <keiths@redhat.com> - 8.2-16.el8
+- Backport "Fix segfault with nameless fortran modules."
+  (Bernhard Heckel, RH BZ 1934673)
+- Backport "PowerPC remove 512 bytes region limit if 2nd DAWR is available"
+  and related patches.
+  (Rogerio Alves et al RH BZ 1854784)
+
 * Fri Dec 11 2020 Keith Seitz <keiths@redhat.com> - 8.2-15.el8
 - Backport "Correct recording of 'store on condition' insns"
   (Andreas Arnaz, RH BZ 1903374)
