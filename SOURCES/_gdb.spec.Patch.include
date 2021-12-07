@@ -434,3 +434,24 @@ Patch104: gdb-rhbz1870031-p10-prefixed-insn-2of3.patch
 # Backport "Fix build failure for 32-bit targets with..."
 # (Luis Machado, RHBZ 1870031)
 Patch105: gdb-rhbz1870031-p10-prefixed-insn-3of3.patch
+
+# IBM Z: Add support for HLASM extended mnemonics
+# (Andreas Krebbel, RHBZ 2012819)
+Patch106: gdb-rhbz2012819-ibmz-update-1of5.patch
+
+# IBM Z: Add risbgz and risbgnz extended mnemonics
+# (Andreas Krebbel, RHBZ 2012819)
+Patch107: gdb-rhbz2012819-ibmz-update-2of5.patch
+
+# IBM Z: Implement instruction set extensions
+# (Andreas Krebbel, RHBZ 2012819)
+Patch108: gdb-rhbz2012819-ibmz-update-3of5.patch
+
+# IBM Z: Remove lpswey parameter
+# (Andreas Krebbel, RH BZ 2012819)
+Patch109: gdb-rhbz2012819-ibmz-update-4of5.patch
+
+# IBM Z: Add another arch14 instruction
+# (Andreas Krebbel, RHBZ 2012819)
+Patch110: gdb-rhbz2012819-ibmz-update-5of5.patch
+
