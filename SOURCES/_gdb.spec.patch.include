@@ -195,3 +195,4 @@
 %patch195 -p1
 %patch196 -p1
 %patch197 -p1
+%patch198 -p1

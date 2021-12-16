@@ -803,3 +803,7 @@ Patch196: gdb-rhbz2012818-ibmz-update-4of5.patch
 # (Andreas Krebbel, RHBZ 2012818)
 Patch197: gdb-rhbz2012818-ibmz-update-5of5.patch
 
+# Backport gdb/20948 (--write option to GDB causes segfault)
+# (Jozef Lawrynowicz, RHBZ 2018504)
+Patch198: gdb-rhbz2018504-do-not-update-elf-headers.patch
+
