@@ -26,7 +26,7 @@ Version: 8.2
 
 # The release always contains a leading reserved number, start it at 1.
 # `upstream' is not a part of `name' to stay fully rpm dependencies compatible for the testing.
-Release: 16%{?dist}
+Release: 18%{?dist}
 
 License: GPLv3+ and GPLv3+ with exceptions and GPLv2+ and GPLv2+ with exceptions and GPL+ and LGPLv2+ and LGPLv3+ and BSD and Public Domain and GFDL
 Group: Development/Debuggers
@@ -1062,6 +1062,14 @@ fi
 %endif
 
 %changelog
+* Wed Dec  8 2021 Keith Seitz <keiths@redhat.com> - 8.2-18.el8
+- Backport "Fix avx512 -m32 support in gdbserver"
+- (Tom de Vries, RH BZ 2011520)
+
+* Mon Nov  1 2021 Keith Seitz <keiths@redhat.com> - 8.2-17.el8
+- Backport IBM arch14 updates.
+  (Andreas Krebbel, RHBZ 2012818)
+
 * Wed Jul 14 2021 Keith Seitz <keiths@redhat.com> - 8.2-16.el8
 - Backport "Fix segfault with nameless fortran modules."
   (Bernhard Heckel, RH BZ 1934673)

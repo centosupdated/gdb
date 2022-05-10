@@ -783,3 +783,27 @@ Patch191: gdb-rhbz1854784-powerpc-remove-region-limit-dawr-6of7.patch
 # (Rogerio Alves, RH BZ 1854784)
 Patch192: gdb-rhbz1854784-powerpc-remove-region-limit-dawr-7of7.patch
 
+# IBM Z: Add support for HLASM extended mnemonics
+# (Andreas Krebbel, RHBZ 2012818)
+Patch193: gdb-rhbz2012818-ibmz-update-1of5.patch
+
+# IBM Z: Add risbgz and risbgnz extended mnemonics
+# (Andreas Krebbel, RHBZ 2012818)
+Patch194: gdb-rhbz2012818-ibmz-update-2of5.patch
+
+# IBM Z: Implement instruction set extensions
+# (Andreas Krebbel, RHBZ 2012818)
+Patch195: gdb-rhbz2012818-ibmz-update-3of5.patch
+
+# IBM Z: Remove lpswey parameter
+# (Andreas Krebbel, RHBZ 2012818)
+Patch196: gdb-rhbz2012818-ibmz-update-4of5.patch
+
+# IBM Z: Add another arch14 instruction
+# (Andreas Krebbel, RHBZ 2012818)
+Patch197: gdb-rhbz2012818-ibmz-update-5of5.patch
+
+# Backport gdb/20948 (--write option to GDB causes segfault)
+# (Jozef Lawrynowicz, RHBZ 2018504)
+Patch198: gdb-rhbz2018504-do-not-update-elf-headers.patch
+
