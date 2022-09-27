@@ -26,7 +26,7 @@ Version: 8.2
 
 # The release always contains a leading reserved number, start it at 1.
 # `upstream' is not a part of `name' to stay fully rpm dependencies compatible for the testing.
-Release: 18%{?dist}
+Release: 19%{?dist}
 
 License: GPLv3+ and GPLv3+ with exceptions and GPLv2+ and GPLv2+ with exceptions and GPL+ and LGPLv2+ and LGPLv3+ and BSD and Public Domain and GFDL
 Group: Development/Debuggers
@@ -1062,6 +1062,12 @@ fi
 %endif
 
 %changelog
+* Tue May 24 2022 Keith Seitz <keiths@redhat.com> - 8.2-19.el8
+- Backport "Fix restoring of inferior terminal settings"
+- Backport "Avoid GDB SIGTTOU on catch exec + set follow-exec-mode
+  new (PR 23368)"
+  (Simon Marchi, RH BZ 2015131)
+
 * Wed Dec  8 2021 Keith Seitz <keiths@redhat.com> - 8.2-18.el8
 - Backport "Fix avx512 -m32 support in gdbserver"
 - (Tom de Vries, RH BZ 2011520)

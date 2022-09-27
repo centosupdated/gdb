@@ -807,3 +807,11 @@ Patch197: gdb-rhbz2012818-ibmz-update-5of5.patch
 # (Jozef Lawrynowicz, RHBZ 2018504)
 Patch198: gdb-rhbz2018504-do-not-update-elf-headers.patch
 
+# Fix restoring of inferior terminal settings
+# (Simon Marchi, RHBZ 2015131)
+Patch199: gdb-rhbz2015131-restore-inferior-terminal-1of2.patch
+
+# Avoid GDB SIGTTOU on catch exec + set follow-exec-mode new (PR 23368)
+# (Simon Marchi, related to RHBZ 2015131)
+Patch200: gdb-rhbz2015131-avoid-sigttou-forks-2of2.patch
+
