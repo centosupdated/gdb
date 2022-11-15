@@ -455,3 +455,11 @@ Patch109: gdb-rhbz2012819-ibmz-update-4of5.patch
 # (Andreas Krebbel, RHBZ 2012819)
 Patch110: gdb-rhbz2012819-ibmz-update-5of5.patch
 
+# Backport "Add Power 10 PLT instruction patterns"
+# (Carl Love, RHBZ 1870017)
+Patch111: gdb-rhbz1870017-p10-plt-prologue-skipping.patch
+
+# Backport "fix logic of find_comp_unit and set_comp_unit"
+# (Simon Marchi, RHBZ 2086761)
+Patch112: gdb-rhbz2086761-unknown-cfa-rule.patch
+
